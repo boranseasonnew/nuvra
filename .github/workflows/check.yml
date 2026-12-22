@@ -1,35 +1,76 @@
-name: Manual cross-platform checks
+name: Desktop checks
 
 on:
+  push:
+    branches: ['**']
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest, windows-11-arm]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-latest","macos-15-intel","windows-latest","windows-11-arm"]' || '["ubuntu-24.04","macos-latest","macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 45
     env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
       TOOLCHAIN: ${{ matrix.os == 'windows-11-arm' && 'stable-aarch64-pc-windows-msvc' || 'stable' }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install Linux build and font dependencies
+      - name: Linux window and font dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libwayland-dev libfontconfig1-dev libxcb1-dev fonts-dejavu-core
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libfontconfig1-dev libxcb1-dev fonts-dejavu-core xvfb xauth
       - name: Select stable Rust
         run: |
           rustup toolchain install ${{ env.TOOLCHAIN }} --profile minimal
           rustc +${{ env.TOOLCHAIN }} -vV
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: nuvra-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml') }}
+          restore-keys: nuvra-${{ runner.os }}-${{ runner.arch }}-
       - name: Build
         run: cargo +${{ env.TOOLCHAIN }} build --locked
       - name: Test
         run: cargo +${{ env.TOOLCHAIN }} test --locked
+      - name: Exercise workspaces and settings
+        if: runner.os != 'Windows'
+        timeout-minutes: 4
+        shell: bash
+        env:
+          NUVRA_TEST_SNAPSHOTS: ${{ runner.temp }}/nuvra-screens
+        run: |
+          mkdir -p "$NUVRA_TEST_SNAPSHOTS"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a -s "-screen 0 1440x900x24" ./target/debug/nuvra
+          else
+            ./target/debug/nuvra
+          fi
+          for screen in page{0..9} section{0..5} finder canvas-dark; do
+            test -s "$NUVRA_TEST_SNAPSHOTS/$screen.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os != 'Windows'
+        with:
+          name: screens-${{ runner.os }}-${{ runner.arch }}
+          path: ${{ runner.temp }}/nuvra-screens/*.png
+          if-no-files-found: ignore
+          retention-days: 7

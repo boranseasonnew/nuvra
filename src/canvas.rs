@@ -7,6 +7,7 @@ use tiny_skia::{
 
 const W: u32 = 1280;
 const H: u32 = 720;
+const MAX_WIDTH: f32 = 150.;
 type Point = (f32, f32);
 
 fn system_font() -> Option<&'static fontdue::Font> {
@@ -284,7 +285,7 @@ impl Drawing {
                     (
                         m.tool,
                         [c.red(), c.green(), c.blue()],
-                        (m.width / self.scale()).clamp(0.5, 80.),
+                        (m.width / self.scale()).clamp(0.5, MAX_WIDTH),
                         m.hand,
                         (*m.label).clone(),
                         points,
@@ -365,7 +366,7 @@ impl Drawing {
                 || link.is_some_and(|[a, b]| {
                     tool != 4 || a == b || a >= count || b >= count || linked[a] || linked[b]
                 })
-                || !(0.5..=80.).contains(&width)
+                || !(0.5..=MAX_WIDTH).contains(&width)
                 || (tool != 10 && label.chars().count() > 512)
                 || points.is_empty()
                 || !points.iter().copied().all(valid)
@@ -544,10 +545,23 @@ impl Drawing {
         true
     }
     fn preview(&mut self) -> Pixmap {
-        if self.draft.is_none()
-            && let Some(base) = &self.cache
-        {
-            return base.clone();
+        // Keep the committed white page intact. An in-progress stroke can
+        // be composited once over it without replaying every existing layer.
+        if let Some(base) = &self.cache {
+            let Some(draft) = &self.draft else {
+                return base.clone();
+            };
+            if draft.target.is_none() && draft.style.link.is_none() {
+                let mut surface = base.clone();
+                let mut mark = draft.clone();
+                let z = self.scale();
+                for point in &mut mark.points {
+                    *point = (point.0 * z + self.offset.0, point.1 * z + self.offset.1);
+                }
+                mark.width *= z;
+                mark.render(&mut surface);
+                return surface;
+            }
         }
         let mut surface = Pixmap::new(W, H).unwrap();
         surface.fill(Color::WHITE);
@@ -732,6 +746,16 @@ fn write_recovery(file: &std::path::Path, data: &[u8]) -> std::io::Result<()> {
     drop(f);
     std::fs::rename(tmp, file)
 }
+fn parse_ink(input: &str) -> Option<slint::Color> {
+    let value = input.trim();
+    let value = value.strip_prefix('#').unwrap_or(value);
+    if value.len() != 6 || !value.bytes().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    let [_, r, g, b] = u32::from_str_radix(value, 16).ok()?.to_be_bytes();
+    Some(slint::Color::from_rgb_u8(r, g, b))
+}
+
 pub fn setup(window: &AppWindow) -> impl FnOnce() {
     let state = Rc::new(RefCell::new(Drawing::default()));
     let recovery_active = Rc::new(std::cell::Cell::new(false));
@@ -739,6 +763,25 @@ pub fn setup(window: &AppWindow) -> impl FnOnce() {
     let closing = state.clone();
     let win = window.as_weak();
     let bridge = window.global::<CanvasBridge>();
+    bridge.on_hex(|ink| format!("#{:02X}{:02X}{:02X}", ink.red(), ink.green(), ink.blue()).into());
+    bridge.on_parse_ink(|s| parse_ink(&s).unwrap_or_default());
+    let paint_state = state.clone();
+    let target = window.as_weak();
+    bridge.on_recolor(move |ink| {
+        let Some(window) = target.upgrade() else {
+            return;
+        };
+        let mut d = paint_state.borrow_mut();
+        if d.selection.is_empty() {
+            return;
+        }
+        let mut cmd = d.command(28);
+        cmd.color = Color::from_rgba8(ink.red(), ink.green(), ink.blue(), 255);
+        d.history.push(Some(cmd));
+        d.future.clear();
+        d.cache = None;
+        d.show(&window);
+    });
     let auto = state.clone();
     let timer = slint::Timer::default();
     let weak = window.as_weak();
@@ -864,6 +907,7 @@ pub fn setup(window: &AppWindow) -> impl FnOnce() {
     });
     let pen = state.clone();
     let weak = window.as_weak();
+    let last_frame = std::cell::Cell::new(std::time::Instant::now());
     bridge.on_draw(move |phase, x, y, tool, ink, width| {
         let Some(window) = weak.upgrade() else { return };
         let pos = (x.clamp(0., 1.) * W as f32, y.clamp(0., 1.) * H as f32);
@@ -952,11 +996,7 @@ pub fn setup(window: &AppWindow) -> impl FnOnce() {
                 }
             }
         }
-        let width = match tool {
-            18 => (width * 2.).min(80.),
-            19 => (width * 4.).clamp(14., 80.),
-            _ => width,
-        };
+        let width = width.clamp(1., MAX_WIDTH);
         drawing.pointer(phase, point, tool, color, width);
         if phase == 0
             && let Some(m) = drawing.draft.as_mut()
@@ -978,7 +1018,11 @@ pub fn setup(window: &AppWindow) -> impl FnOnce() {
                 mark.hand = bridge.get_hand();
             }
         }
-        drawing.show(&window);
+        // Keep every point. Only limit expensive intermediate repaints.
+        if phase != 1 || last_frame.get().elapsed() >= std::time::Duration::from_millis(12) {
+            drawing.show(&window);
+            last_frame.set(std::time::Instant::now());
+        }
     });
     let weak = window.as_weak();
     bridge.on_action(move |op| {
@@ -1099,6 +1143,66 @@ pub fn setup(window: &AppWindow) -> impl FnOnce() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn custom_ink_is_reversible() {
+        assert!(parse_ink("#bad").is_none());
+        assert!(parse_ink("12345g").is_none());
+        assert_eq!(parse_ink(" #Ff6601 ").unwrap().green(), 102);
+        let mut d = Drawing::default();
+        drag(&mut d, 2);
+        let old = d.preview();
+        d.selection = vec![0];
+        let mut cmd = d.command(28);
+        cmd.color = Color::from_rgba8(90, 171, 234, 255);
+        d.history.push(Some(cmd));
+        d.cache = None;
+        let changed = d.preview();
+        assert_ne!(changed, old);
+        assert_eq!(
+            Drawing::decode(&d.encode().unwrap()).unwrap().preview(),
+            changed
+        );
+        d.edit(0);
+        assert_eq!(d.preview(), old);
+    }
+    #[test]
+    fn wide_strokes_keep_opaque_white_paper_and_roundtrip() {
+        for tool in [0, 18, 19] {
+            let mut d = Drawing::default();
+            let blank = d.preview();
+            d.pointer(0, (230., 360.), tool, Color::BLACK, 150.);
+            d.draft.as_mut().unwrap().style.opacity = if tool == 19 { 88 } else { 255 };
+            for i in 1..=8 {
+                d.pointer(1, (230. + i as f32 * 80., 360.), tool, Color::BLACK, 150.);
+                let frame = d.decorated(true);
+                assert_eq!(frame.pixel(10, 10), blank.pixel(10, 10));
+                assert_eq!(frame.pixel(270, 360).unwrap().alpha(), 255);
+            }
+            d.pointer(2, (960., 360.), tool, Color::BLACK, 150.);
+            assert!(d.hit((450., 424.)).is_some());
+            let saved = d.encode().unwrap();
+            let mut loaded = Drawing::decode(&saved).unwrap();
+            assert_eq!(loaded.scene()[0].1.width, 150.);
+            assert_eq!(loaded.preview(), d.preview());
+            assert_eq!(loaded.preview().pixel(450, 436), blank.pixel(450, 436));
+            d.edit(0);
+            assert_eq!(d.preview(), blank);
+        }
+    }
+    #[test]
+    fn cancelled_overlay_keeps_previous_strokes() {
+        let mut d = Drawing::default();
+        drag(&mut d, 2);
+        d.zoom(5);
+        let before = d.preview();
+        d.pointer(0, (100., 120.), 0, Color::BLACK, 1.);
+        d.pointer(1, (480., 320.), 0, Color::BLACK, 1.);
+        let fast = d.preview();
+        d.cache = None;
+        assert_eq!(fast, d.preview());
+        d.pointer(3, (0., 0.), 0, Color::BLACK, 1.);
+        assert_eq!(before, d.preview());
+    }
     #[test]
     fn move_undo_pan_zoom() {
         let mut d = Drawing::default();

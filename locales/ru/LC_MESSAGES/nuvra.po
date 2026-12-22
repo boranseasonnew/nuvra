@@ -634,3 +634,11 @@ msgstr "Окно"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Автоскрытие"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Поиск инструментов"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Использовать результат"

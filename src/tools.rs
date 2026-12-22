@@ -799,6 +799,7 @@ pub fn setup(window: &AppWindow) {
             match transform(op, &b.get_source_text()) {
                 Ok(s) => {
                     win.react([38, 39, 35, 36, 42, 33, 22, 16, 37, 40][op as usize]);
+                    b.set_result_length(s.chars().count() as i32);
                     b.set_result_text(s.into());
                     b.set_text_note("Done.".into());
                 }

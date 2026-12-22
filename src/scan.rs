@@ -97,6 +97,37 @@ pub fn ocr(_: &DynamicImage, _: &str) -> Result<String, String> {
 
 pub fn setup(ui: &AppWindow) {
     let weak = ui.as_weak();
+    ui.global::<ToolsBridge>().on_copy_qr(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        let bridge = ui.global::<ToolsBridge>();
+        let result = make_qr(&bridge.get_qr_text()).and_then(|gray| {
+            let img = DynamicImage::ImageLuma8(gray).into_rgba8();
+            let data = arboard::ImageData {
+                width: img.width() as usize,
+                height: img.height() as usize,
+                bytes: img.into_raw().into(),
+            };
+            arboard::Clipboard::new()
+                .and_then(|mut c| {
+                    let writer = c.set();
+                    #[cfg(windows)]
+                    let writer = {
+                        use arboard::SetExtWindows;
+                        writer.exclude_from_monitoring()
+                    };
+                    writer.image(data)
+                })
+                .map_err(|_| String::from("Clipboard unavailable."))
+        });
+        ui.react(if result.is_ok() { 29 } else { 34 });
+        bridge.set_qr_note(
+            result
+                .err()
+                .unwrap_or_else(|| "Copied to clipboard.".into())
+                .into(),
+        );
+    });
+    let weak = ui.as_weak();
     ui.global::<ToolsBridge>().on_qr(move |save| {
         let Some(ui) = weak.upgrade() else { return };
         let t = ui.global::<ToolsBridge>();

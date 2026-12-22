@@ -574,6 +574,7 @@ pub fn setup(window: &AppWindow) {
                 .find(|e| e.key == key && e.kind != "Image")
             {
                 let text = win.global::<crate::ToolsBridge>();
+                text.set_previous(Default::default());
                 text.set_source_text(item.text.clone().into());
                 text.invoke_count(item.text.clone().into());
                 text.set_result_text("".into());

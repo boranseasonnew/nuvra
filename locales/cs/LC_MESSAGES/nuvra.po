@@ -634,3 +634,11 @@ msgstr "Okno"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Skrýt"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Hledat nástroje"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Použít výsledek"

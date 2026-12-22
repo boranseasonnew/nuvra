@@ -634,3 +634,11 @@ msgstr "विंडो"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "अपने आप छिपाएँ"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "टूल खोजें"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "परिणाम इस्तेमाल करें"

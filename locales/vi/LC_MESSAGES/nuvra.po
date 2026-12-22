@@ -634,3 +634,11 @@ msgstr "Cửa sổ"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Tự ẩn"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Tìm công cụ"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Dùng kết quả"

@@ -2,6 +2,7 @@
 mod canvas;
 mod clipboard;
 mod desktop;
+mod finder;
 mod media;
 mod motion;
 #[cfg(windows)]
@@ -26,7 +27,11 @@ fn main() -> Result<(), slint::PlatformError> {
     #[cfg(windows)]
     let path = std::env::current_exe().ok();
     let window = AppWindow::new()?;
+    // On X11 the process must retain ownership after a copy operation.
+    #[cfg(target_os = "linux")]
+    let _clipboard_owner = arboard::Clipboard::new().ok();
     window.set_version(env!("CARGO_PKG_VERSION").into());
+    finder::setup(&window);
     status::setup(&window);
     let flush_canvas = canvas::setup(&window);
 
@@ -81,7 +86,11 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
             let Some(ui) = weak.upgrade() else { return };
             let page = ui.get_page();
             let frame = ui.window().take_snapshot().unwrap();
-            let path = std::path::Path::new(&dir).join(format!("page{page}.png"));
+            let path = std::path::Path::new(&dir).join(if ui.get_searching() {
+                "finder.png".to_string()
+            } else {
+                format!("page{page}.png")
+            });
             image::save_buffer(
                 path,
                 frame.as_bytes(),
@@ -138,6 +147,43 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 }
             }
             if page == 2 {
+                // Sample live frames while drawing on both themes. The central
+                // band contains paper even on a HiDPI window.
+                let drawing = ui.global::<CanvasBridge>();
+                for dark in [false, true] {
+                    ui.set_dark(dark);
+                    let ink = slint::Color::from_rgb_u8(0x42, 0x63, 0xdb);
+                    drawing.invoke_draw(0, 0.1, 0.86, 18, ink, 150.);
+                    for step in 1..=6 {
+                        for i in 0..12 {
+                            let x = 0.1 + (step * 12 + i) as f32 / 110.;
+                            drawing.invoke_draw(1, x, 0.86 + 0.03 * (x * 20.).sin(), 18, ink, 150.);
+                        }
+                        let shot = ui.window().take_snapshot().unwrap();
+                        let (w, h) = (shot.width() as usize, shot.height() as usize);
+                        let white = shot
+                            .as_slice()
+                            .chunks_exact(w)
+                            .skip(h * 4 / 10)
+                            .take(h / 5)
+                            .flat_map(|row| &row[w / 3..w * 2 / 3])
+                            .filter(|p| p.r > 235 && p.g > 235 && p.b > 235)
+                            .count();
+                        assert!(white > w * h / 60, "paper went dark during stroke");
+                        if dark && step == 6 {
+                            image::save_buffer(
+                                std::path::Path::new(&dir).join("canvas-dark.png"),
+                                shot.as_bytes(),
+                                shot.width(),
+                                shot.height(),
+                                image::ColorType::Rgba8,
+                            )
+                            .unwrap();
+                        }
+                    }
+                    drawing.invoke_draw(3, 0.8, 0.86, 18, ink, 150.);
+                }
+                ui.set_dark(false);
                 let t = ui.global::<ToolsBridge>();
                 let logo =
                     slint::Image::load_from_path(std::path::Path::new("assets/nuvra.png")).unwrap();
@@ -150,6 +196,14 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 t.set_preview(logo);
             }
             if page == 4 {
+                let t = ui.global::<ToolsBridge>();
+                let original = t.get_source_text();
+                let cleaned = t.get_result_text();
+                t.invoke_apply_result();
+                assert_eq!(t.get_source_text(), cleaned);
+                assert!(t.get_result_text().is_empty());
+                t.invoke_restore_text();
+                assert_eq!(t.get_source_text(), original);
                 let motion = ui.get_motion();
                 ui.set_motion(false);
                 ui.invoke_dropped("assets/nuvra.png".into());
@@ -162,6 +216,7 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 let tools = ui.global::<ToolsBridge>();
                 tools
                     .set_source_text("https://example.org/ideas?utm_source=share&view=grid".into());
+                tools.invoke_count(tools.get_source_text());
                 tools.invoke_transform(5);
                 assert_eq!(
                     tools.get_result_text().as_str(),
@@ -201,6 +256,13 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 ui.set_quick(true);
             }
             if page == 9 {
+                if !ui.get_searching() {
+                    ui.invoke_show_finder();
+                    return;
+                }
+                ui.invoke_run_command(13);
+                assert_eq!((ui.get_page(), ui.get_section()), (7, 2));
+                assert!(!ui.get_searching());
                 std::fs::write(
                     std::path::Path::new(&dir).join("desktop-check.txt"),
                     format!(
