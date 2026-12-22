@@ -8,9 +8,9 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
   <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-> **Development preview** · Rust + Slint · English by default
+> **0.8.0** · Rust + Slint · English by default
 >
-> [Download the latest Windows release](https://github.com/boranseasonnew/nuvra/releases/latest). The features below describe the current source and may be newer than the packaged version.
+> [Download the latest Windows release](https://github.com/boranseasonnew/nuvra/releases/latest). Choose the Windows x64 installer or extract the portable ZIP. The source archive is also available on the release page.
 
 ![Nuvra on Windows](docs/media/home.png)
 

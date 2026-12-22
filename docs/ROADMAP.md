@@ -1,5 +1,12 @@
 # Nuvra roadmap
 
+## 0.8 · Canvas and desktop usability
+
+- White drawing paper in both themes, a 28-color palette, HEX entry and 1–150 px controls
+- Recoloring, brush previews, reusable text results and QR image copy
+- Searchable commands and settings with Ctrl + P
+- Automated Linux and macOS builds, tests and drawing checks
+
 ## 0.7 · Windows preview
 
 - Onboarding, window controls, optional edge hiding, Explorer drag detection and a compact clipboard shortcut

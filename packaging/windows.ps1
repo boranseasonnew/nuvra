@@ -20,6 +20,7 @@ New-Item -ItemType Directory -Path $folder | Out-Null
 Copy-Item -LiteralPath $Executable -Destination "$folder/Nuvra.exe"
 Copy-Item -LiteralPath $Notices -Destination "$folder/NOTICES.txt"
 Copy-Item -Path "$root/assets/fonts/*LICENSE.txt" -Destination $folder
+Copy-Item -LiteralPath "$root/LICENSE" -Destination "$folder/LICENSE.txt"
 Copy-Item -LiteralPath "$root/README.md" -Destination "$folder/README.txt"
 Compress-Archive -LiteralPath $folder -DestinationPath "$folder.zip"
 $compiler = Join-Path $env:WINDIR "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
