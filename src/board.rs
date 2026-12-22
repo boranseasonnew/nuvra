@@ -36,7 +36,7 @@ impl Mark {
     fn accurate_hit(&self, p: Point) -> bool {
         let (x, y) = rotate(p, self.center(), -self.style.angle);
         let (l, t, r, b) = self.bounds();
-        let fuzz = 7. + self.width.min(12.) * 0.5;
+        let fuzz = 7. + if matches!(self.tool, 6|9|10) {0.} else {self.width * 0.5};
         if x < l - fuzz || y < t - fuzz || x > r + fuzz || y > b + fuzz {
             return false;
         }
@@ -115,7 +115,7 @@ impl Drawing {
                 .link
                 .and_then(|[a, b]| Some([*map.get(&a)?, *map.get(&b)?]));
             m.batch = Some(start);
-            m.width = (m.width / self.scale()).clamp(0.5, 80.);
+            m.width = (m.width / self.scale()).clamp(0.5, MAX_WIDTH);
             for p in &mut m.points {
                 *p = self.world((p.0 + 20., p.1 + 20.));
             }
@@ -318,6 +318,7 @@ impl Drawing {
                         23 if m.style.link.is_none() => {
                             m.style.angle = (m.style.angle + 15.) % 360.
                         }
+                        28 if m.tool != 10 => m.color = cmd.color,
                         24 => m.style.fill = cmd.style.fill,
                         25 => m.style.opacity = cmd.style.opacity,
                         26 if m.style.link.is_none() => m.shift((
@@ -338,11 +339,11 @@ impl Drawing {
                                 (m.center(), if cmd.tool == 15 { 1.15 } else { 1. / 1.15 })
                             };
                             if matches!(m.tool, 6 | 9)
-                                && !(0.51..=79.99).contains(&(m.width * scale))
+                                && !(0.5..=MAX_WIDTH).contains(&(m.width * scale))
                             {
                                 continue;
                             }
-                            m.width = (m.width * scale).clamp(0.51, 79.99);
+                            m.width = (m.width * scale).clamp(0.5, MAX_WIDTH);
                             for p in &mut m.points {
                                 p.0 = c.0 + (p.0 - c.0) * scale;
                                 p.1 = c.1 + (p.1 - c.1) * scale;
@@ -381,6 +382,9 @@ impl Drawing {
             }
         }
         paint.set_color_rgba8(37, 115, 222, 255);
+        if self.selection.is_empty() && self.marquee.is_none() && self.guides.is_empty() {
+            return surface;
+        }
         for (id, m) in self.scene() {
             if !self.selection.contains(&id) {
                 continue;

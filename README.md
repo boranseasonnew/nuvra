@@ -8,7 +8,9 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
   <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-> **0.7.0 preview** · Rust + Slint · Windows first · English by default
+> **Development preview** · Rust + Slint · English by default
+>
+> [Download the latest Windows release](https://github.com/boranseasonnew/nuvra/releases/latest). The features below describe the current source and may be newer than the packaged version.
 
 ![Nuvra on Windows](docs/media/home.png)
 
@@ -63,6 +65,20 @@ Use **Ctrl + K** inside Nuvra to open the radial menu. Press a number to switch 
 ![Cleaning a link in Text](docs/media/text.png)
 
 </details>
+
+## Drawing in Canvas
+
+Pick a color from the 28 swatches or enter a six-digit HEX color and press Enter. To recolor existing strokes, select them first. Use the bottom slider, presets or numeric field to choose **1–150 px**. Pen, brush, highlighter and text each remember their own size while Canvas stays open. The sheet stays white in both themes.
+
+| With the drawing area focused | Keys |
+| --- | --- |
+| Pen, brush, highlighter, eraser | P, B, H, E |
+| Rectangle, ellipse, line, arrow | R, O, L, A |
+| Text, select | T, V |
+| Decrease or increase width by 1 px | [ or ] |
+| Undo or redo | Ctrl + Z or Ctrl + Y |
+
+Older builds through 0.7.0 cannot open projects containing widths above 80 px. Keep an editable copy for older clients or export a PNG, SVG or PDF for sharing.
 
 ## Windows shortcuts and theme
 

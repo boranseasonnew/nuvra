@@ -354,7 +354,7 @@ export component AppWindow inherits Window {
         }
         Rectangle {
             vertical-stretch: 1;
-            opacity:0.72+0.28 * root.arrived;
+            opacity:root.page==2 ? 1 : 0.72+0.28 * root.arrived;
             if root.page==0 || root.page==9: VerticalLayout {
                 padding-left:36px; padding-right:36px; padding-bottom:24px; spacing:20px;
                 Rectangle {

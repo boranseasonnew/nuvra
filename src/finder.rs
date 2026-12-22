@@ -20,7 +20,7 @@ const ALIASES: &[&str] = &[
     "choose files",
     "add from clipboard",
     "appearance theme language dil tema",
-    "keyboard shortcuts kısayol",
+    "keyboard shortcuts kisayol",
     "clipboard settings",
     "canvas settings",
     "mini window",

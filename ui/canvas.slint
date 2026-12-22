@@ -1,6 +1,6 @@
 import { IconButton } from "icons.slint";
 import { Theme } from "theme.slint";
-import { LineEdit, ListView } from "std-widgets.slint";
+import { LineEdit, ListView, Slider, SpinBox } from "std-widgets.slint";
 
 export global CanvasBridge {
     in-out property <int> count;
@@ -20,6 +20,9 @@ export global CanvasBridge {
     in-out property <bool> can-undo;
     in-out property <bool> can-redo;
     in-out property <string> notice;
+    pure callback hex(color)->string;
+    pure callback parse-ink(string)->color;
+    callback recolor(color);
     callback draw(int, float, float, int, color, float);
     in-out property <int> selected:-1; callback revise();
     callback action(int); callback insert-image(string);
@@ -60,10 +63,33 @@ export component CanvasPage inherits Rectangle {
     private property <int> tool: 0;
     private property <color> ink: #392923;
     private property <int> thickness: 5;
+    function choose(c:color) {
+        if c!=transparent {
+            root.ink=c;
+            if root.tool==5 {root.tool=0;}
+            if (root.tool==7 || root.tool==12) && CanvasBridge.count>0 {CanvasBridge.recolor(c);}
+            shortcuts.focus();
+        }
+        hex-field.text=CanvasBridge.hex(root.ink);
+    }
+    private property <int> brush: 18;
+    private property <int> marker: 32;
+    private property <bool> writing:tool==6 || tool==9;
+    private property <int> size: writing ? text-size : tool==18 ? brush : tool==19 ? marker : thickness;
+    function resize-ink(n:int) {
+        if root.writing {root.text-size=clamp(n,1,150);}
+        else if root.tool==18 {root.brush=clamp(n,1,150);}
+        else if root.tool==19 {root.marker=clamp(n,1,150);}
+        else {root.thickness=clamp(n,1,150);}
+    }
+    private property <[color]> colors:[
+        #252832,#596374,#b5bcc9,#ffffff,#8d5441,#e5454f,#ff843c,#ffca36,#62b849,#12a089,#239ad1,#4263db,#8153d6,#d83b96,
+        #392923,#82786e,#d4ccc2,#fff6df,#dba07e,#ff9caa,#ffbf80,#ffe694,#bfdf89,#83e1c6,#9adefa,#9cadfa,#cfb4fa,#f9b4dd
+    ];
     private property <int> text-size: 32;
     background: Theme.cfaf7f3;
     VerticalLayout {
-        padding: 18px;
+        padding-left:18px;padding-right:18px;padding-bottom:12px;padding-top:4px;
         spacing: 7px;
         HorizontalLayout {
             height: 34px;
@@ -74,8 +100,13 @@ export component CanvasPage inherits Rectangle {
                 font-weight: 700;
                 color: Theme.c392923;
                 vertical-alignment: center;
-                horizontal-stretch: 1;
+                width:120px;overflow:elide;
             }
+            Chip {label:"‹"; available:CanvasBridge.page>1;select=>{CanvasBridge.action(30);}}
+            Text {text:@tr("Nuvra" => "Page")+" "+CanvasBridge.page+" / "+CanvasBridge.pages;color:Theme.c392923;vertical-alignment:center;font-size:13px;}
+            Chip {label:"›"; available:CanvasBridge.page<CanvasBridge.pages;select=>{CanvasBridge.action(31);}}
+            Chip {label:"+"; available:CanvasBridge.pages<64;select=>{CanvasBridge.action(32);}}
+            Rectangle {horizontal-stretch:1;}
             IconButton {side:34px;icon:5;label:@tr("Nuvra" => "Open"); pressed => {CanvasBridge.action(8);} }
             IconButton {side:34px;icon:15;label:@tr("Nuvra" => "Save"); pressed => {CanvasBridge.action(7);} }
             IconButton {side:34px;icon:16;label:@tr("Nuvra" => "Move"); active: root.tool == 7; pressed => {root.tool=7;} }
@@ -104,34 +135,29 @@ export component CanvasPage inherits Rectangle {
                 IconButton {side:34px;icon:18;label:@tr("Nuvra" => "Note");active:root.tool==9;pressed=>{root.tool=9;}}
                 IconButton {side:34px;icon:41;label:@tr("Nuvra" => "Select");active:root.tool==12;pressed=>{root.tool=12;}}
                 for name[i] in [@tr("Nuvra" => "Pen"), @tr("Nuvra" => "Line"), @tr("Nuvra" => "Rectangle"), @tr("Nuvra" => "Ellipse"), @tr("Nuvra" => "Arrow"), @tr("Nuvra" => "Eraser"), @tr("Nuvra" => "Text")]: IconButton {
-                    side:34px; icon:[2,19,20,21,22,23,4][i];label: name;
+                    side:34px; icon:[2,19,20,21,22,23,4][i];label: name+"   "+["P","L","R","O","A","E","T"][i];
                     active: root.tool == i;
-                    pressed => { root.tool = i; }
+                    pressed => { root.tool = i;shortcuts.focus(); }
                 }
                 IconButton {side:34px;icon:38;label:@tr("Nuvra" => "Text")+" / "+@tr("Nuvra" => "Note");active:root.tool==11;pressed=>{root.tool=11;CanvasBridge.selected=-1;}}
-                Chip { label:@tr("Nuvra" => "Brush");active:root.tool==18;select=>{root.tool=18;} }
-                Chip { label:@tr("Nuvra" => "Highlight");active:root.tool==19;select=>{root.tool=19;} }
+                Chip { label:@tr("Nuvra" => "Brush");active:root.tool==18;select=>{root.tool=18;shortcuts.focus();} }
+                Chip { label:@tr("Nuvra" => "Highlight");active:root.tool==19;select=>{root.tool=19;shortcuts.focus();} }
                 Rectangle { horizontal-stretch: 1; }
-                for swatch in [#392923, #d55645, #ed9142, #ebc039, #35806c, #477ac4, #955bb4, #d85e92]: Rectangle {
-                    width: 29px;
-                    height: 29px;
-                    border-radius: 15px;
-                    border-width: 2px;
-                    border-color: root.ink == swatch ? swatch : hover.has-hover ? #e9ddd3 : transparent;
-                    Rectangle {
-                        width: 21px;
-                        height: 21px;
-                        border-radius: 11px;
-                        background: swatch;
-                    }
-                    hover := TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => {
-                            root.ink = swatch;
-                            if root.tool == 5 { root.tool = 0; }
-                        }
+                Rectangle {width:24px;height:34px;
+                    Rectangle {width:20px;height:20px;border-radius:6px;background:root.ink;border-width:1px;border-color:#80808060;}
+                }
+                Rectangle {width:103px;height:34px;
+                    hex-field:=LineEdit {
+                        width:100%;text:CanvasBridge.hex(root.ink);placeholder-text:"#RRGGBB";
+                        accepted(s)=>{root.choose(CanvasBridge.parse-ink(s));}
+                        edited(s)=>{if CanvasBridge.parse-ink(s)!=transparent {root.ink=CanvasBridge.parse-ink(s);}}
                     }
                 }
+                IconButton {side:34px;icon:33;label:@tr("Nuvra" => "Pen")+" · HEX";pressed=>{root.choose(CanvasBridge.parse-ink(hex-field.text));}}
+                Rectangle {horizontal-stretch:1;}
+                Chip {label:@tr("Nuvra" => "Fill");active:CanvasBridge.filled;select=>{CanvasBridge.filled=!CanvasBridge.filled;if root.tool==12 || root.tool==7 {CanvasBridge.action(24);}}}
+            Chip {label:@tr("Nuvra" => "Opacity")+"  "+CanvasBridge.alpha+"%";select=>{CanvasBridge.alpha=CanvasBridge.alpha<=25?100:CanvasBridge.alpha - 25;if root.tool==12 || root.tool==7 {CanvasBridge.action(25);}}}
+            Chip {label:@tr("Nuvra" => "Layers");active:root.panel;select=>{root.panel=!root.panel;}}
             }
         }
         if (root.tool == 6 || root.tool == 9): HorizontalLayout {
@@ -148,17 +174,6 @@ export component CanvasPage inherits Rectangle {
             Text {text:@tr("Nuvra" => "Text")+" / "+@tr("Nuvra" => "Note");color:Theme.c392923;}
             LineEdit {enabled:CanvasBridge.selected>=0;text <=> CanvasBridge.lettering;accepted(s)=>{if CanvasBridge.selected>=0 {CanvasBridge.revise();}}}
             IconButton {side:34px;icon:33;label:@tr("Nuvra" => "Save");available:CanvasBridge.selected>=0;pressed=>{CanvasBridge.revise();}}
-        }
-        HorizontalLayout {
-            height:34px;spacing:4px;
-            Chip {label:"‹"; available:CanvasBridge.page>1;select=>{CanvasBridge.action(30);}}
-            Text {text:@tr("Nuvra" => "Page")+" "+CanvasBridge.page+" / "+CanvasBridge.pages;color:Theme.c392923;vertical-alignment:center;font-size:13px;}
-            Chip {label:"›"; available:CanvasBridge.page<CanvasBridge.pages;select=>{CanvasBridge.action(31);}}
-            Chip {label:"+"; available:CanvasBridge.pages<64;select=>{CanvasBridge.action(32);}}
-            Rectangle {horizontal-stretch:1;}
-            Chip {label:@tr("Nuvra" => "Fill");active:CanvasBridge.filled;select=>{CanvasBridge.filled=!CanvasBridge.filled;if root.tool==12 || root.tool==7 {CanvasBridge.action(24);}}}
-            Chip {label:@tr("Nuvra" => "Opacity")+"  "+CanvasBridge.alpha+"%";select=>{CanvasBridge.alpha=CanvasBridge.alpha<=25?100:CanvasBridge.alpha - 25;if root.tool==12 || root.tool==7 {CanvasBridge.action(25);}}}
-            Chip {label:@tr("Nuvra" => "Layers");active:root.panel;select=>{root.panel=!root.panel;}}
         }
         if root.tool==12 || root.tool==7: HorizontalLayout {
             height:36px;spacing:2px;alignment:center;
@@ -177,12 +192,12 @@ export component CanvasPage inherits Rectangle {
         spacing:6px;
         board := Rectangle { min-height: 180px; preferred-height: 360px; min-width: 320px; preferred-width: 640px;
             vertical-stretch: 1; horizontal-stretch:1;
-            background: Theme.cf0e9e2;
+            background: #e9edf2;
             border-radius: 14px;
             paper := Rectangle {
-                width: min(board.width - 28px, (board.height - 28px) * 16 / 9);
+                width: min(board.width - 12px, (board.height - 12px) * 16 / 9);
                 height: self.width * 9 / 16;
-                background: white;
+                background: white;clip:true;
                 drop-shadow-color: #3929231a;
                 drop-shadow-blur: 12px;
                 drop-shadow-offset-y: 3px;
@@ -194,6 +209,20 @@ export component CanvasPage inherits Rectangle {
                 }
                 shortcuts := FocusScope {
                     key-pressed(ev) => {
+                        if !ev.modifiers.control && !ev.modifiers.alt {
+                            if ev.text=="t" {root.tool=6;return accept;}
+                            if ev.text=="l" {root.tool=1;return accept;}
+                            if ev.text=="[" {root.resize-ink(root.size - 1);return accept;}
+                            if ev.text=="]" {root.resize-ink(root.size + 1);return accept;}
+                            if ev.text=="p" {root.tool=0;return accept;}
+                            if ev.text=="v" || ev.text==Key.Escape {root.tool=12;return accept;}
+                            if ev.text=="e" {root.tool=5;return accept;}
+                            if ev.text=="b" {root.tool=18;return accept;}
+                            if ev.text=="h" {root.tool=19;return accept;}
+                            if ev.text=="r" {root.tool=2;return accept;}
+                            if ev.text=="o" {root.tool=3;return accept;}
+                            if ev.text=="a" {root.tool=4;return accept;}
+                        }
                         if ev.text==Key.Delete { CanvasBridge.action(12);return accept; }
                         if ev.modifiers.control && !ev.modifiers.shift {
                             if ev.text=="c" { CanvasBridge.action(20);return accept; }
@@ -206,11 +235,17 @@ export component CanvasPage inherits Rectangle {
                         return reject;
                     }
                 }
+                if pad.has-hover && !pad.pressed && (root.tool==0 || root.tool==18 || root.tool==19): Rectangle {
+                    property <length> diameter:max(4px,root.size * paper.width / 1280 * CanvasBridge.zoom / 100);
+                    x:pad.mouse-x - self.width / 2;y:pad.mouse-y - self.height / 2;
+                    width:self.diameter;height:self.width;border-radius:self.width/2;
+                    background:root.ink.with-alpha(0.16);border-width:1px;border-color:root.ink;
+                }
                 pad := TouchArea {
-                    mouse-cursor: crosshair;
+                    mouse-cursor: root.tool==8 ? grab : root.tool==12 || root.tool==7 ? default : crosshair;
                     function send(phase: int) {
                         CanvasBridge.draw(phase, self.mouse-x / self.width, self.mouse-y / self.height,
-                            root.tool, root.ink, (root.tool == 6 || root.tool == 9) ? root.text-size : root.thickness);
+                            root.tool, root.ink, root.size);
                     }
                     scroll-event(e) => {
                         if e.delta-y != 0px { CanvasBridge.wheel(self.mouse-x/self.width,self.mouse-y/self.height,e.delta-y>0px); }
@@ -241,27 +276,43 @@ export component CanvasPage inherits Rectangle {
             }
         }
         }
-        HorizontalLayout {
-            height: 34px;
-            spacing: 4px;
-            Text { text: (root.tool == 6 || root.tool == 9) ? @tr("Nuvra" => "Size") : @tr("Nuvra" => "Width"); color: Theme.c715e52; font-size: 13px; vertical-alignment: center; }
-            for size in ((root.tool == 6 || root.tool == 9) ? [16, 24, 32, 48, 72] : [2, 5, 10, 20, 40]): Chip {
-                label: size + " px";
-                active: ((root.tool == 6 || root.tool == 9) ? root.text-size : root.thickness) == size;
-                select => {
-                    if (root.tool == 6 || root.tool == 9) { root.text-size = size; }
-                    else { root.thickness = size; }
+        Rectangle {
+            height:78px;background:Theme.cfffdfb;border-radius:18px;border-width:1px;border-color:Theme.ceae2da;
+            HorizontalLayout {
+                padding-left:16px;padding-right:16px;spacing:14px;
+                Rectangle {
+                    width:420px;
+                    for swatch[i] in root.colors:Rectangle {
+                        x:mod(i,14)*30px;y:9px+floor(i/14)*30px;
+                        width:30px;height:30px;border-radius:15px;
+                        border-width:2px;border-color:root.ink==swatch ? Theme.c392923 : hit.has-hover || key.has-focus ? #168171 : transparent;
+                        Rectangle {width:21px;height:21px;border-radius:11px;background:swatch;border-width:1px;border-color:#0000001c;}
+                        accessible-role:button;accessible-label:CanvasBridge.hex(swatch);accessible-action-default=>{root.choose(swatch);}
+                        key:=FocusScope {key-pressed(e)=>{if e.text==Key.Return || e.text==" " {root.choose(swatch);return accept;}return reject;}}
+                        hit:=TouchArea {mouse-cursor:pointer;clicked=>{root.choose(swatch);}}
+                    }
                 }
-            }
-            Text {
-                horizontal-stretch: 1;
-                horizontal-alignment: right;
-                vertical-alignment: center;
-                font-size: 12px;
-                color: Theme.c715e52;
-                overflow: elide;
-                text: CanvasBridge.notice == "" ? "PNG   ·   1280 × 720" : Theme.status(CanvasBridge.notice);
+                Rectangle {width:1px;Rectangle {height:46px;background:Theme.ceae2da;}}
+                Rectangle {width:48px;Rectangle {width:48px;height:48px;border-radius:13px;background:#f2f4f7;
+                    Rectangle {width:min(42px,max(2px,root.size * 1px));height:self.width;border-radius:self.width/2;background:root.ink;border-width:1px;border-color:#00000024;}}
+                }
+                VerticalLayout {padding-top:9px;padding-bottom:9px;spacing:1px;
+                    HorizontalLayout {height:25px;spacing:3px;
+                        Text {text:root.writing ? @tr("Nuvra" => "Size") : @tr("Nuvra" => "Width");font-size:13px;font-weight:600;horizontal-stretch:1;color:Theme.c392923;overflow:elide;vertical-alignment:center;}
+                        for n in [1,5,12,24,50,100,150]:Rectangle {
+                            width:32px;height:25px;border-radius:7px;
+                            background:root.size==n ? Theme.cffdec2 : choice.has-hover ? Theme.ceee9e5 : transparent;
+                            Text {text:n;font-size:12px;color:root.size==n ? Theme.c99512a : Theme.c715d52;horizontal-alignment:center;vertical-alignment:center;}
+                            accessible-role:button;accessible-label:n+" px";accessible-action-default=>{root.resize-ink(n);}
+                            choice:=TouchArea {mouse-cursor:pointer;clicked=>{root.resize-ink(n);shortcuts.focus();}}
+                        }
+                    }
+                    Slider {minimum:1;maximum:150;value:root.size;changed(v)=>{root.resize-ink(round(v));}}
+                }
+                Rectangle {width:110px;SpinBox {width:100%;minimum:1;maximum:150;value:root.size;edited(n)=>{root.resize-ink(n);}}}
+                Text {text:"px";color:Theme.c715d52;vertical-alignment:center;font-size:14px;}
             }
         }
+        if CanvasBridge.notice!="":Text {height:18px;color:Theme.c715d52;font-size:13px;overflow:elide;text:Theme.status(CanvasBridge.notice);}
     }
 }

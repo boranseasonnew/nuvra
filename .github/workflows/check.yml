@@ -64,7 +64,7 @@ jobs:
           else
             ./target/debug/nuvra
           fi
-          for screen in page{0..9} section{0..5} finder; do
+          for screen in page{0..9} section{0..5} finder canvas-dark; do
             test -s "$NUVRA_TEST_SNAPSHOTS/$screen.png"
           done
       - uses: actions/upload-artifact@v4
