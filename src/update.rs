@@ -97,7 +97,43 @@ fn install(target: &Path, bytes: &[u8]) -> io::Result<()> {
     result
 }
 
-fn update(progress: impl Fn(i32)) -> Result<i32> {
+fn download(mut src: impl Read, total: u64, progress: impl Fn(i32)) -> Result<Vec<u8>> {
+    const LIMIT: u64 = 128 * 1024 * 1024;
+    if !(1..=LIMIT).contains(&total) {
+        return Err("unexpected size".into());
+    }
+    let mut data = Vec::with_capacity(total as usize);
+    let mut chunk = [0u8; 65536];
+    let mut last = 0;
+    loop {
+        let n = src.read(&mut chunk)?;
+        if n == 0 {
+            break;
+        }
+        if data.len() + n > total as usize {
+            return Err("oversized update".into());
+        }
+        data.extend_from_slice(&chunk[..n]);
+        let percent = (100 * data.len() as u64 / total) as i32;
+        if percent > last {
+            progress(100 + percent);
+            last = percent;
+        }
+    }
+    if data.len() != total as usize {
+        return Err("incomplete download".into());
+    }
+    Ok(data)
+}
+#[test]
+fn measured_download() {
+    let status = std::cell::Cell::new(0);
+    assert!(download(&b"abc"[..], 4, |_| {}).is_err());
+    assert!(download(&b"abc"[..], 2, |_| {}).is_err());
+    assert_eq!(download(&b"abc"[..], 3, |n| status.set(n)).unwrap(), b"abc");
+    assert_eq!(status.get(), 200);
+}
+fn update(install_now: bool, progress: impl Fn(i32), notes: impl Fn(String)) -> Result<i32> {
     let client = Client::builder()
         .https_only(true)
         .user_agent(concat!("Nuvra/", env!("CARGO_PKG_VERSION")))
@@ -129,10 +165,25 @@ fn update(progress: impl Fn(i32)) -> Result<i32> {
     let Some(next) = release(&info)? else {
         return Ok(2);
     };
+    let description = info["body"]
+        .as_str()
+        .unwrap_or_default()
+        .chars()
+        .take(8000)
+        .collect::<String>();
+    notes(format!("v{next}\n{description}"));
+    if !install_now {
+        return Ok(8);
+    }
     progress(3);
     let url = format!("{BASE}/v{next}/{NAME}");
     let sig = read(client.get(format!("{url}.sig")).send()?, 64)?;
-    let bytes = read(client.get(url).send()?, 128 * 1024 * 1024)?;
+    let size = info["assets"]
+        .as_array()
+        .and_then(|a| a.iter().find(|it| it["name"] == NAME))
+        .and_then(|a| a["size"].as_u64())
+        .ok_or("missing size")?;
+    let bytes = download(client.get(url).send()?.error_for_status()?, size, &progress)?;
     if !bytes.starts_with(b"MZ") || !signature::valid(KEY, next, &bytes, &sig) {
         return Ok(6);
     }
@@ -147,21 +198,83 @@ fn update(progress: impl Fn(i32)) -> Result<i32> {
 
 pub fn setup(ui: &AppWindow) {
     let weak = ui.as_weak();
-    ui.on_update_check(move || {
+    ui.on_update_check(move |install_now| {
         let Some(ui) = weak.upgrade() else { return };
+        if !cfg!(target_arch = "x86_64") {
+            ui.set_update_state(7);
+            return;
+        }
         if matches!(ui.get_update_state(), 1 | 3 | 4 | 5) {
             return;
         }
+        ui.set_update_percent(0);
         ui.set_update_state(1);
         let weak = weak.clone();
         std::thread::spawn(move || {
             let report = |state| {
-                let _ = weak.upgrade_in_event_loop(move |ui| ui.set_update_state(state));
+                let _ = weak.upgrade_in_event_loop(move |ui| {
+                    if state >= 100 {
+                        ui.set_update_percent(state - 100);
+                    } else {
+                        ui.set_update_state(state);
+                    }
+                });
             };
-            let status = update(report).unwrap_or(7);
+            let status = update(install_now, report, |s| {
+                let _ = weak.upgrade_in_event_loop(move |w| w.set_release_notes(s.into()));
+            })
+            .unwrap_or(7);
             report(status);
         });
     });
+    if ui.get_auto_check() && cfg!(target_arch = "x86_64") {
+        let weak = ui.as_weak();
+        slint::Timer::single_shot(Duration::from_secs(3), move || {
+            if let Some(ui) = weak.upgrade()
+                && ui.get_auto_check()
+                && ui.get_update_state() == 0
+            {
+                ui.invoke_update_check(false);
+            }
+        });
+    }
+}
+
+// Called only after a verified swap and explicit restart. Retain the currently
+// running binary as a rollback source if the replacement fails immediately.
+pub fn restart(path: &Path) -> io::Result<()> {
+    use std::process::Command;
+    let mut failed = false;
+    match Command::new(path).spawn() {
+        Ok(mut child) => {
+            for _ in 0..60 {
+                std::thread::sleep(Duration::from_millis(100));
+                if let Some(status) = child.try_wait()? {
+                    failed = !status.success();
+                    break;
+                }
+            }
+        }
+        Err(_) => failed = true,
+    }
+    if failed {
+        let backup = path
+            .parent()
+            .unwrap()
+            .join(format!("Nuvra-backup-{CURRENT}"));
+        let old = backup.join("Nuvra.exe");
+        let broken = backup.join("failed.exe");
+        if !old.is_file() || broken.exists() {
+            return Err(io::ErrorKind::AlreadyExists.into());
+        }
+        fs::rename(path, &broken)?;
+        if let Err(err) = fs::rename(&old, path) {
+            fs::rename(&broken, path)?;
+            return Err(err);
+        }
+        Command::new(path).spawn()?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]

@@ -13,10 +13,16 @@ pub(crate) fn prefs() -> Option<PathBuf> {
     Some(base.join("Nuvra").join("preferences.json"))
 }
 fn save(ui: &AppWindow) {
+    use slint::Model;
+    let keys = ui
+        .get_key_labels()
+        .iter()
+        .map(|s| s.to_string())
+        .collect::<String>();
     let result = (|| -> std::io::Result<()> {
         let f = prefs().ok_or(std::io::ErrorKind::NotFound)?;
         std::fs::create_dir_all(f.parent().unwrap())?;
-        let json = serde_json::json!({"modifier":ui.get_modifier(),"startup":ui.get_startup(),"snap":ui.get_snap(),"autoMini":ui.get_auto_mini(),"remember":ui.get_remember(),"closeTray":ui.get_close_tray(),"follow":ui.get_follow_theme(),"top":ui.get_top(),"encrypted":ui.get_encrypted(),"recovery":ui.get_recovery(),"ignored":ui.get_ignored().to_string(),"expire":ui.get_expire(),"shortcut":ui.get_shortcut(),"motion":ui.get_motion(),"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
+        let json = serde_json::json!({"hideEdge":ui.get_hide_edge(),"keys":keys,"welcome":!ui.get_first_run(),"capacity":ui.get_capacity(),"a":ui.get_group_a().to_string(),"b":ui.get_group_b().to_string(),"c":ui.get_group_c().to_string(),"clipKey":ui.get_clip_key(),"autoCheck":ui.get_auto_check(),"modifier":ui.get_modifier(),"startup":ui.get_startup(),"snap":ui.get_snap(),"autoMini":ui.get_auto_mini(),"remember":ui.get_remember(),"closeTray":ui.get_close_tray(),"follow":ui.get_follow_theme(),"top":ui.get_top(),"encrypted":ui.get_encrypted(),"recovery":ui.get_recovery(),"ignored":ui.get_ignored().to_string(),"expire":ui.get_expire(),"shortcut":ui.get_shortcut(),"motion":ui.get_motion(),"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
         std::fs::write(f, json.to_string())
     })();
     ui.react(if result.is_err() { 34 } else { 33 });
@@ -42,11 +48,42 @@ pub(crate) fn select_language(ui: &AppWindow, index: usize) {
         }
     }
 }
+fn keys(raw: &str) -> [u8; 7] {
+    let mut seen = [false; 10];
+    if raw.len() == 7
+        && raw
+            .bytes()
+            .all(|n| n.is_ascii_digit() && !std::mem::replace(&mut seen[(n - b'0') as usize], true))
+    {
+        raw.as_bytes().try_into().unwrap()
+    } else {
+        *b"0123456"
+    }
+}
+fn rebind(map: &mut [u8; 7], idx: usize, key: u8) {
+    if let Some(old) = map.iter().position(|&v| v == key) {
+        map.swap(idx, old)
+    } else {
+        map[idx] = key
+    }
+}
+#[test]
+fn shortcuts_are_unique() {
+    let mut k = keys("0123456");
+    rebind(&mut k, 1, b'5');
+    assert_eq!(k, *b"0523416");
+    assert_eq!(keys("2222222"), *b"0123456");
+}
 pub fn setup(ui: &AppWindow) {
     let settings: serde_json::Value = prefs()
         .and_then(|f| std::fs::read(f).ok())
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
         .unwrap_or_default();
+    let settings = if cfg!(debug_assertions) && std::env::var_os("NUVRA_TEST_SNAPSHOTS").is_some() {
+        serde_json::Value::Null
+    } else {
+        settings
+    };
     let index = LANGUAGES
         .iter()
         .position(|s| Some(*s) == settings["language"].as_str())
@@ -61,10 +98,82 @@ pub fn setup(ui: &AppWindow) {
     });
     let testing = cfg!(debug_assertions) && std::env::var_os("NUVRA_TEST_SNAPSHOTS").is_some();
     let flag = |key: &str| !testing && settings[key].as_bool().unwrap_or(false);
+    let map = std::rc::Rc::new(std::cell::Cell::new(keys(
+        settings["keys"].as_str().unwrap_or(""),
+    )));
+    let labels = |map: [u8; 7]| {
+        slint::ModelRc::new(slint::VecModel::from(
+            map.into_iter()
+                .map(|v| slint::SharedString::from((v as char).to_string()))
+                .collect::<Vec<_>>(),
+        ))
+    };
+    ui.set_key_labels(labels(map.get()));
+    ui.set_key_choice(i32::from(map.get()[0] - b'0'));
+    let hot = map.clone();
+    ui.on_destination(move |s| {
+        hot.get()
+            .iter()
+            .position(|key| s.as_bytes() == [*key])
+            .map_or(-1, |idx| [0, 1, 2, 3, 4, 5, 8][idx])
+    });
+    let weak = ui.as_weak();
+    ui.on_remap(move |i, key| {
+        let Some(w) = weak.upgrade() else { return };
+        if !(0..7).contains(&i) {
+            return;
+        }
+        let mut m = map.get();
+        w.set_key_action(i);
+        if (0..10).contains(&key) {
+            rebind(&mut m, i as usize, b'0' + key as u8);
+            map.set(m);
+            w.set_key_labels(labels(m));
+            save(&w);
+        }
+        w.set_key_choice(i32::from(m[i as usize] - b'0'));
+    });
+    ui.set_first_run(!testing && settings.is_null());
+    ui.set_custom_frame(cfg!(windows));
+    if testing && std::env::var_os("NUVRA_WELCOME").is_some() {
+        ui.set_first_run(true);
+    }
+    let weak = ui.as_weak();
+    ui.on_frame(move |op| {
+        if let Some(ui) = weak.upgrade() {
+            let w = ui.window();
+            match op {
+                0 => {
+                    let _ = w.with_winit_window(|w| w.drag_window());
+                }
+                1 => w.set_minimized(true),
+                2 => w.set_maximized(!w.is_maximized()),
+                _ => {
+                    if ui.get_remember() {
+                        geometry(&ui, true);
+                    }
+                    if ui.get_close_tray() && ui.get_tray() {
+                        ui.invoke_hide_to_tray();
+                        if ui.get_tray() {
+                            return;
+                        }
+                    }
+                    ui.invoke_exit_app();
+                }
+            }
+        }
+    });
+    ui.set_capacity(settings["capacity"].as_u64().unwrap_or(1).min(3) as i32);
+    ui.set_group_a(settings["a"].as_str().unwrap_or("A").into());
+    ui.set_group_b(settings["b"].as_str().unwrap_or("B").into());
+    ui.set_group_c(settings["c"].as_str().unwrap_or("C").into());
+    ui.set_clip_key(flag("clipKey"));
+    ui.set_auto_check(flag("autoCheck"));
     ui.set_close_tray(flag("closeTray"));
     ui.set_follow_theme(flag("follow"));
     ui.set_top(flag("top"));
     ui.set_snap(flag("snap"));
+    ui.set_hide_edge(flag("hideEdge"));
     ui.set_auto_mini(flag("autoMini"));
     ui.set_remember(flag("remember"));
     ui.set_encrypted(flag("encrypted"));
@@ -116,6 +225,8 @@ pub fn setup(ui: &AppWindow) {
     let weak = ui.as_weak();
     ui.on_save_theme(move || {
         if let Some(ui) = weak.upgrade() {
+            #[cfg(windows)]
+            win::watch_drags(&ui);
             if ui.get_follow_theme() {
                 system_theme(&ui);
             }
@@ -133,26 +244,140 @@ pub fn setup(ui: &AppWindow) {
     ui.on_toggle_compact(move || {
         let Some(ui) = small.upgrade() else { return };
         let w = ui.window();
+        if ui.get_tucked() {
+            reveal(&ui);
+        }
         let mini = !ui.get_compact();
         if mini {
             restore.set(w.size().to_logical(w.scale_factor()));
         }
         ui.set_quick(false);
         ui.set_compact(mini);
+        if !mini {
+            ui.set_clips_only(false);
+        }
         w.set_size(if mini {
-            slint::LogicalSize::new(414., 314.)
+            slint::LogicalSize::new(414., if ui.get_clips_only() { 480. } else { 314. })
         } else {
             restore.get()
         });
     });
+    let sleep = std::rc::Rc::new(slint::Timer::default());
+    let last = std::cell::Cell::new(std::time::Instant::now());
+    let reset_idle = |ui: &AppWindow, t: &slint::Timer| {
+        let weak = ui.as_weak();
+        ui.set_sleepy(false);
+        t.start(
+            slint::TimerMode::SingleShot,
+            std::time::Duration::from_secs(30),
+            move || {
+                if let Some(ui) = weak.upgrade()
+                    && ui.get_motion()
+                {
+                    ui.set_sleepy(true)
+                }
+            },
+        );
+    };
+    reset_idle(ui, &sleep);
+    let tuck = slint::Timer::default();
     ui.window().on_winit_window_event(move |_, e| {
         if let Some(ui) = weak.upgrade() {
             match e {
+                WindowEvent::CursorMoved { position, .. } if ui.get_motion() => {
+                    if last.get().elapsed().as_millis() >= 30 {
+                        let factor = ui.window().scale_factor() as f64;
+                        ui.set_gaze_x(((position.x / factor - 56.) / 150.).clamp(-1., 1.) as f32);
+                        ui.set_gaze_y(((position.y / factor - 42.) / 100.).clamp(-1., 1.) as f32);
+                        reset_idle(&ui, &sleep);
+                        last.set(std::time::Instant::now());
+                    }
+                }
+                WindowEvent::KeyboardInput { .. }
+                | WindowEvent::MouseInput { .. }
+                | WindowEvent::Focused(true)
+                    if !ui.get_tucked() =>
+                {
+                    reset_idle(&ui, &sleep)
+                }
                 WindowEvent::ThemeChanged(t) if ui.get_follow_theme() => {
                     ui.set_dark(*t == slint::winit_030::winit::window::Theme::Dark)
                 }
-                WindowEvent::Moved(_) if ui.get_compact() && ui.get_snap() => snap(&ui, false),
+                WindowEvent::CursorLeft { .. }
+                    if ui.get_compact()
+                        && ui.get_snap()
+                        && ui.get_hide_edge()
+                        && !ui.get_clips_only() =>
+                {
+                    let weak = ui.as_weak();
+                    tuck.start(
+                        slint::TimerMode::SingleShot,
+                        std::time::Duration::from_millis(850),
+                        move || {
+                            if let Some(ui) = weak.upgrade()
+                                && ui.get_compact()
+                                && ui.get_snap()
+                                && !ui.get_tucked()
+                                && !ui.get_clips_only()
+                                && ui.get_lift() == 0.
+                            {
+                                let _ = ui.window().with_winit_window(|w| {
+                                    let (Some(m), Ok(p)) =
+                                        (w.current_monitor(), w.outer_position())
+                                    else {
+                                        return;
+                                    };
+                                    let rect = m.position();
+                                    let right = rect.x + m.size().width as i32;
+                                    let width = w.outer_size().width as i32;
+                                    let left = (p.x - rect.x).abs() < 4;
+                                    if !left && (p.x + width - right).abs() >= 4 {
+                                        return;
+                                    }
+                                    // Do not slide onto a neighbouring display.
+                                    if w.available_monitors().any(|other| {
+                                        let q = other.position();
+                                        let size = other.size();
+                                        (if left {
+                                            q.x + size.width as i32 == rect.x
+                                        } else {
+                                            q.x == right
+                                        }) && p.y < q.y + size.height as i32
+                                            && p.y + w.outer_size().height as i32 > q.y
+                                    }) {
+                                        return;
+                                    }
+                                    let peek = (34. * w.scale_factor()) as i32;
+                                    ui.set_tucked(true);
+                                    ui.set_edge_x(p.x);
+                                    w.set_outer_position(
+                                        slint::winit_030::winit::dpi::PhysicalPosition::new(
+                                            if left {
+                                                rect.x - width + peek
+                                            } else {
+                                                right - peek
+                                            },
+                                            p.y,
+                                        ),
+                                    );
+                                });
+                            }
+                        },
+                    );
+                }
+                WindowEvent::CursorEntered { .. } | WindowEvent::Focused(true)
+                    if ui.get_tucked() =>
+                {
+                    tuck.stop();
+                    reveal(&ui);
+                }
+                WindowEvent::CursorEntered { .. } => tuck.stop(),
+                WindowEvent::Moved(_) if ui.get_compact() && ui.get_snap() && !ui.get_tucked() => {
+                    snap(&ui, false)
+                }
                 WindowEvent::HoveredFile(_) => {
+                    tuck.stop();
+                    reveal(&ui);
                     if ui.get_auto_mini() && !ui.get_compact() {
                         ui.invoke_toggle_compact();
                     }
@@ -196,6 +421,20 @@ fn system_theme(ui: &AppWindow) {
     if let Some(Some(t)) = ui.window().with_winit_window(|w| w.theme()) {
         ui.set_dark(t == slint::winit_030::winit::window::Theme::Dark)
     }
+}
+fn reveal(ui: &AppWindow) {
+    if !ui.get_tucked() {
+        return;
+    }
+    ui.set_tucked(false);
+    let _ = ui.window().with_winit_window(|w| {
+        if let Ok(p) = w.outer_position() {
+            w.set_outer_position(slint::winit_030::winit::dpi::PhysicalPosition::new(
+                ui.get_edge_x(),
+                p.y,
+            ));
+        }
+    });
 }
 fn snap(ui: &AppWindow, force: bool) {
     let _ = ui.window().with_winit_window(|w| {
@@ -313,6 +552,71 @@ mod win {
             if rc == 0 { Ok(on) } else { Err(()) }
         }
     }
+    use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
+    thread_local! {static DRAGS:std::cell::Cell<HWINEVENTHOOK>=const{std::cell::Cell::new(std::ptr::null_mut())};}
+    // Only a drag-start notification from Explorer. Never read its data or inputs.
+    unsafe extern "system" fn explorer_drag(
+        _: HWINEVENTHOOK,
+        _: u32,
+        hwnd: HWND,
+        _: i32,
+        _: i32,
+        _: u32,
+        _: u32,
+    ) {
+        unsafe {
+            let source = if hwnd.is_null() {
+                GetForegroundWindow()
+            } else {
+                GetAncestor(hwnd, GA_ROOT)
+            };
+            let mut class = [0u16; 64];
+            let n = GetClassNameW(source, class.as_mut_ptr(), 64);
+            if n <= 0
+                || !matches!(
+                    String::from_utf16_lossy(&class[..n as usize]).as_str(),
+                    "CabinetWClass" | "Progman" | "WorkerW"
+                )
+            {
+                return;
+            }
+        }
+        let _ = slint::invoke_from_event_loop(|| {
+            UI.with(|cell| {
+                if let Some(app) = cell.borrow().as_ref().and_then(|w| w.upgrade())
+                    && app.get_auto_mini()
+                    && !app.global::<crate::ToolsBridge>().get_capturing()
+                    && !app.get_first_run()
+                {
+                    reveal(&app);
+                    if !app.get_compact() {
+                        app.invoke_toggle_compact();
+                    }
+                    let _ = app.window().with_winit_window(|w| w.set_visible(true));
+                }
+            })
+        });
+    }
+    pub fn watch_drags(ui: &AppWindow) {
+        unsafe {
+            if !ui.get_auto_mini() {
+                let old = DRAGS.replace(std::ptr::null_mut());
+                if !old.is_null() {
+                    UnhookWinEvent(old);
+                }
+            } else if DRAGS.get().is_null() {
+                DRAGS.set(SetWinEventHook(
+                    EVENT_SYSTEM_DRAGDROPSTART,
+                    EVENT_SYSTEM_DRAGDROPSTART,
+                    std::ptr::null_mut(),
+                    Some(explorer_drag),
+                    0,
+                    0,
+                    WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
+                ));
+            }
+        }
+    }
     const TRAY: u32 = WM_APP + 170;
     const KEY: i32 = 0x4e56;
     thread_local! {static UI:RefCell<Option<slint::Weak<AppWindow>>>=const{RefCell::new(None)};}
@@ -335,6 +639,32 @@ mod win {
         icon: usize,
     ) -> LRESULT {
         unsafe {
+            if msg == WM_NCHITTEST && IsZoomed(hwnd) == 0 {
+                let mut rect = RECT::default();
+                if GetWindowRect(hwnd, &mut rect) != 0 {
+                    let x = l as i16 as i32;
+                    let y = (l >> 16) as i16 as i32;
+                    let edge = match (
+                        x < rect.left + 5,
+                        x >= rect.right - 5,
+                        y < rect.top + 5,
+                        y >= rect.bottom - 5,
+                    ) {
+                        (true, _, true, _) => HTTOPLEFT,
+                        (true, _, _, true) => HTBOTTOMLEFT,
+                        (_, true, true, _) => HTTOPRIGHT,
+                        (_, true, _, true) => HTBOTTOMRIGHT,
+                        (true, _, _, _) => HTLEFT,
+                        (_, true, _, _) => HTRIGHT,
+                        (_, _, true, _) => HTTOP,
+                        (_, _, _, true) => HTBOTTOM,
+                        _ => 0,
+                    };
+                    if edge != 0 {
+                        return edge as isize;
+                    }
+                }
+            }
             if msg == WM_ACTIVATE && w & 0xffff != 0 {
                 crate::native::previous(l);
             }
@@ -346,7 +676,11 @@ mod win {
                     let _ = slint::invoke_from_event_loop(|| {
                         UI.with(|cell| {
                             if let Some(app) = cell.borrow().as_ref().and_then(|x| x.upgrade()) {
-                                app.invoke_activate();
+                                if app.get_clip_key() {
+                                    app.invoke_clip_popup();
+                                } else {
+                                    app.invoke_activate();
+                                }
                             }
                         })
                     });
@@ -354,6 +688,10 @@ mod win {
                 return 0;
             }
             if msg == WM_NCDESTROY {
+                let old = DRAGS.replace(std::ptr::null_mut());
+                if !old.is_null() {
+                    UnhookWinEvent(old);
+                }
                 Shell_NotifyIconW(NIM_DELETE, &data(hwnd));
                 UnregisterHotKey(hwnd, KEY);
                 if icon != 0 {
@@ -434,6 +772,7 @@ mod win {
                 return;
             }
             ui.set_desktop(true);
+            watch_drags(ui);
             let mut d = data(hwnd);
             d.uFlags = NIF_MESSAGE | NIF_TIP | NIF_ICON;
             d.uCallbackMessage = TRAY;

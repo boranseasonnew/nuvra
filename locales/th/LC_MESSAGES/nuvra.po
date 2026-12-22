@@ -558,3 +558,79 @@ msgstr "ไม่มีการอัปเดต"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "ติดตั้งแล้ว เปิด Nuvra อีกครั้ง"
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "แปรง"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "ตรวจหาการอัปเดตเมื่อเริ่มใช้งาน"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "ทำสำเนา"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "เติมสี"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "จัดกลุ่ม"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "ปากกาเน้นข้อความ"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "เลเยอร์"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "ขยายใหญ่สุด"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "ย่อเล็กสุด"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "ความทึบ"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "หน้า"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "วาง"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "เริ่มใหม่"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "เริ่มต้น"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "ยกเลิกการจัดกลุ่ม"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "มีการอัปเดต"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "ลายน้ำ"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "หน้าต่าง"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "ซ่อนอัตโนมัติ"

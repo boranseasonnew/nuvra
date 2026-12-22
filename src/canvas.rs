@@ -46,7 +46,28 @@ fn typeface(hand: bool) -> Option<&'static fontdue::Font> {
     .or_else(system_font)
 }
 #[derive(Clone)]
+struct Style {
+    angle: f32,
+    fill: bool,
+    opacity: u8,
+    group: Option<usize>,
+    link: Option<[usize; 2]>,
+}
+impl Default for Style {
+    fn default() -> Self {
+        Self {
+            angle: 0.,
+            fill: false,
+            opacity: 255,
+            group: None,
+            link: None,
+        }
+    }
+}
+#[derive(Clone)]
 struct Mark {
+    style: Style,
+    batch: Option<usize>,
     hand: bool,
     target: Option<usize>,
     bitmap: Option<Rc<Pixmap>>,
@@ -93,7 +114,9 @@ impl Mark {
                     continue;
                 }
                 let offset = (row as usize * W as usize + col as usize) * 4;
-                let alpha = u16::from(coverage);
+                let alpha = u16::from(coverage) * u16::from(self.style.opacity) / 255;
+                data[offset + 3] =
+                    (alpha + u16::from(data[offset + 3]) * (255 - alpha) / 255) as u8;
                 for (dst, src) in data[offset..offset + 3].iter_mut().zip(channels) {
                     *dst = ((u16::from(src) * alpha + u16::from(*dst) * (255 - alpha) + 127) / 255)
                         as u8;
@@ -103,42 +126,57 @@ impl Mark {
     }
 
     fn render(&self, surface: &mut Pixmap) {
+        let (cx, cy) = self.center();
+        let transform = Transform::identity().post_rotate_at(self.style.angle, cx, cy);
         let (x, y) = self.points[0];
         let (a, b) = *self.points.last().unwrap();
         if let Some(bmp) = &self.bitmap {
             let transform =
                 Transform::from_scale((a - x) / bmp.width() as f32, (b - y) / bmp.height() as f32)
-                    .post_translate(x, y);
+                    .post_translate(x, y)
+                    .post_rotate_at(self.style.angle, cx, cy);
             surface.draw_pixmap(
                 0,
                 0,
                 bmp.as_ref().as_ref(),
-                &Default::default(),
+                &tiny_skia::PixmapPaint {
+                    opacity: self.style.opacity as f32 / 255.,
+                    ..Default::default()
+                },
                 transform,
                 None,
             );
             return;
         }
-        if self.tool == 9 {
-            let mut paint = Paint::default();
-            paint.set_color_rgba8(255, 228, 130, 255);
-            if let Some(rect) = Rect::from_xywh(a, b, self.width * 11., self.width * 7.) {
-                surface.fill_rect(rect, &paint, Transform::identity(), None);
+        if matches!(self.tool, 6 | 9) {
+            let draw = |dst: &mut Pixmap| {
+                if self.tool == 9 {
+                    let mut paint = Paint::default();
+                    paint.set_color_rgba8(255, 228, 130, self.style.opacity);
+                    if let Some(rect) = Rect::from_xywh(a, b, self.width * 11., self.width * 7.) {
+                        dst.fill_rect(rect, &paint, Transform::identity(), None);
+                    }
+                    self.render_label(dst, a + self.width * 0.5, b + self.width * 0.5);
+                } else {
+                    self.render_label(dst, a, b);
+                }
+            };
+            if self.style.angle == 0. {
+                draw(surface);
+            } else {
+                let mut layer = Pixmap::new(W, H).unwrap();
+                draw(&mut layer);
+                surface.draw_pixmap(0, 0, layer.as_ref(), &Default::default(), transform, None);
             }
-            self.render_label(surface, a + self.width * 0.5, b + self.width * 0.5);
-            return;
-        }
-        if self.tool == 6 {
-            self.render_label(surface, a, b);
             return;
         }
         let mut paint = Paint::default();
         paint.set_color(if self.tool == 5 {
             Color::WHITE
         } else {
-            self.color
+            let c = self.color.to_color_u8();
+            Color::from_rgba8(c.red(), c.green(), c.blue(), self.style.opacity)
         });
-        let transform = Transform::identity();
         if self.points.len() == 1 {
             if let Some(dot) = PathBuilder::from_circle(x, y, self.width / 2.) {
                 surface.fill_path(&dot, &paint, FillRule::Winding, transform, None);
@@ -146,13 +184,14 @@ impl Mark {
             return;
         }
         let path = if self.tool == 2 || self.tool == 3 {
-            let rect = Rect::from_xywh(
+            let Some(rect) = Rect::from_xywh(
                 x.min(a),
                 y.min(b),
                 (a - x).abs().max(0.1),
                 (b - y).abs().max(0.1),
-            )
-            .unwrap();
+            ) else {
+                return;
+            };
             if self.tool == 2 {
                 Some(PathBuilder::from_rect(rect))
             } else {
@@ -161,7 +200,7 @@ impl Mark {
         } else {
             let mut path = PathBuilder::new();
             path.move_to(x, y);
-            if self.tool == 0 && self.points.len() > 2 {
+            if matches!(self.tool, 0 | 18 | 19) && self.points.len() > 2 {
                 for pair in self.points[1..].windows(2) {
                     let (p, q) = (pair[0], pair[1]);
                     path.quad_to(p.0, p.1, (p.0 + q.0) / 2., (p.1 + q.1) / 2.);
@@ -183,6 +222,9 @@ impl Mark {
             path.finish()
         };
         if let Some(path) = path {
+            if self.style.fill && matches!(self.tool, 2 | 3) {
+                surface.fill_path(&path, &paint, FillRule::Winding, transform, None);
+            }
             let stroke = Stroke {
                 width: self.width,
                 line_cap: LineCap::Round,
@@ -197,6 +239,12 @@ impl Mark {
 // Keep vector commands for undo. None represents a reversible clear.
 #[derive(Default)]
 struct Drawing {
+    pages: Vec<Drawing>,
+    page: usize,
+    clipboard: Vec<(usize, Mark)>,
+    marquee: Option<(Point, Point)>,
+    toggle: Option<usize>,
+    gesture: Option<(Point, Option<Point>)>,
     selection: Vec<usize>,
     guides: Vec<Point>,
     offset: Point,
@@ -211,28 +259,47 @@ struct Drawing {
 // The project stores the current vector scene, never undone or cleared marks.
 type StoredMark = (i32, [u8; 3], f32, bool, String, Vec<Point>);
 type Project = (String, Point, i32, Vec<StoredMark>);
+type Extra = (f32, bool, u8, Option<usize>, Option<[usize; 2]>);
+type Sheet = (Point, i32, Vec<(StoredMark, Extra)>);
+type Notebook = (String, usize, Vec<Sheet>);
 const MAX_DOC: usize = 16 * 1024 * 1024;
 impl Drawing {
+    fn sheet(&self) -> Sheet {
+        let items = self.scene();
+        let ids: std::collections::HashMap<_, _> = items
+            .iter()
+            .enumerate()
+            .map(|(idx, (id, _))| (*id, idx))
+            .collect();
+        let objects = items
+            .into_iter()
+            .map(|(_, m)| {
+                let c = m.color.to_color_u8();
+                let points = m.points.into_iter().map(|p| self.world(p)).collect();
+                let style = m.style;
+                let link = style
+                    .link
+                    .and_then(|[a, b]| Some([*ids.get(&a)?, *ids.get(&b)?]));
+                (
+                    (
+                        m.tool,
+                        [c.red(), c.green(), c.blue()],
+                        (m.width / self.scale()).clamp(0.5, 80.),
+                        m.hand,
+                        (*m.label).clone(),
+                        points,
+                    ),
+                    (style.angle, style.fill, style.opacity, style.group, link),
+                )
+            })
+            .collect();
+        (self.offset, self.zoom_steps, objects)
+    }
     fn encode(&self) -> Result<Vec<u8>, String> {
-        let mut objects = Vec::new();
-        for (_, m) in self.scene() {
-            let c = m.color.to_color_u8();
-            let points = m
-                .points
-                .into_iter()
-                .map(|p| self.world(p))
-                .collect::<Vec<_>>();
-            objects.push((
-                m.tool,
-                [c.red(), c.green(), c.blue()],
-                m.width / self.scale(),
-                m.hand,
-                (*m.label).clone(),
-                points,
-            ));
-        }
-        let data = serde_json::to_vec(&("nuvra/1", self.offset, self.zoom_steps, objects))
-            .map_err(|e| e.to_string())?;
+        let mut sheets: Vec<_> = self.pages.iter().map(Self::sheet).collect();
+        sheets.insert(self.page, self.sheet());
+        let data =
+            serde_json::to_vec(&("nuvra/2", self.page, sheets)).map_err(|e| e.to_string())?;
         Self::decode(&data)?;
         Ok(data)
     }
@@ -240,14 +307,46 @@ impl Drawing {
         if data.len() > MAX_DOC {
             return Err("Project exceeds 16 MiB.".into());
         }
-        let (format, offset, zoom_steps, objects): Project =
-            serde_json::from_slice(data).map_err(|_| "Invalid Nuvra project.")?;
+        let (page, sheets) = match serde_json::from_slice::<Notebook>(data) {
+            Ok((v, page, sheets)) if v == "nuvra/2" => (page, sheets),
+            _ => {
+                let (v, offset, z, objects): Project =
+                    serde_json::from_slice(data).map_err(|_| "Invalid Nuvra project.")?;
+                if v != "nuvra/1" {
+                    return Err("Unsupported project or view.".into());
+                }
+                (
+                    0,
+                    vec![(
+                        offset,
+                        z,
+                        objects
+                            .into_iter()
+                            .map(|m| (m, (0., false, 255, None, None)))
+                            .collect(),
+                    )],
+                )
+            }
+        };
+        if page >= sheets.len() || sheets.len() > 64 {
+            return Err("Invalid Nuvra project.".into());
+        }
+        let mut images = 0;
+        let mut pages = sheets
+            .into_iter()
+            .map(|sheet| Self::decode_sheet(sheet, &mut images))
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut d = pages.remove(page);
+        d.page = page;
+        d.pages = pages;
+        Ok(d)
+    }
+    fn decode_sheet(
+        (offset, zoom_steps, objects): Sheet,
+        images: &mut usize,
+    ) -> Result<Self, String> {
         let valid = |(x, y): Point| x.abs() < 10_000_000. && y.abs() < 10_000_000.;
-        if format != "nuvra/1"
-            || !valid(offset)
-            || !(-6..=6).contains(&zoom_steps)
-            || objects.len() > 10_000
-        {
+        if !valid(offset) || !(-6..=6).contains(&zoom_steps) || objects.len() > 10_000 {
             return Err("Unsupported project or view.".into());
         }
         let mut drawing = Self {
@@ -255,9 +354,17 @@ impl Drawing {
             zoom_steps,
             ..Default::default()
         };
-        let mut images = 0;
-        for (tool, [r, g, b], width, hand, label, points) in objects {
-            if !matches!(tool, 0..=6 | 9 | 10)
+        let count = objects.len();
+        let mut groups = std::collections::HashMap::new();
+        let linked: Vec<_> = objects.iter().map(|(_, e)| e.4.is_some()).collect();
+        for ((tool, [r, g, b], width, hand, label, points), (angle, fill, opacity, group, link)) in
+            objects
+        {
+            if !matches!(tool, 0..=6 | 9 | 10 | 18 | 19)
+                || !(0. ..360.).contains(&angle)
+                || link.is_some_and(|[a, b]| {
+                    tool != 4 || a == b || a >= count || b >= count || linked[a] || linked[b]
+                })
                 || !(0.5..=80.).contains(&width)
                 || (tool != 10 && label.chars().count() > 512)
                 || points.is_empty()
@@ -266,12 +373,20 @@ impl Drawing {
                 return Err("Invalid drawing object.".into());
             }
             drawing.history.push(Some(Mark {
+                style: Style {
+                    angle,
+                    fill,
+                    opacity,
+                    group: group.map(|g| *groups.entry(g).or_insert(drawing.history.len())),
+                    link,
+                },
+                batch: None,
                 target: None,
                 tool,
                 hand,
                 bitmap: if tool == 10 {
-                    images += 1;
-                    if images > 16 || points.len() != 2 {
+                    *images += 1;
+                    if *images > 16 || points.len() != 2 {
                         return Err("Invalid image count or bounds.".into());
                     }
                     Some(decode_image(&label)?)
@@ -315,7 +430,7 @@ impl Drawing {
                 .and_then(|f| f.take(MAX_DOC as u64 + 1).read_to_end(&mut bytes))
                 .map_err(|_| "Could not read the project.")?;
             let incoming = Self::decode(&bytes)?;
-            if !self.history.is_empty() || !self.future.is_empty() {
+            if !self.pages.is_empty() || !self.history.is_empty() || !self.future.is_empty() {
                 let choice = rfd::MessageDialog::new()
                     .set_title("Nuvra")
                     .set_description(warning)
@@ -340,16 +455,16 @@ impl Drawing {
         )
     }
     fn zoom(&mut self, op: i32) {
-        let center = self.world((640., 360.));
+        self.zoom_at(op, (640., 360.));
+    }
+    fn zoom_at(&mut self, op: i32, p: Point) {
+        let center = self.world(p);
         if op == 6 {
             self.offset = (0., 0.);
             self.zoom_steps = 0;
         } else {
             self.zoom_steps = (self.zoom_steps + if op == 5 { 1 } else { -1 }).clamp(-6, 6);
-            self.offset = (
-                640. - center.0 * self.scale(),
-                360. - center.1 * self.scale(),
-            );
+            self.offset = (p.0 - center.0 * self.scale(), p.1 - center.1 * self.scale());
         }
         self.cache = None;
     }
@@ -359,11 +474,8 @@ impl Drawing {
             .iter()
             .rposition(Option::is_none)
             .map_or(0, |i| i + 1);
-        let mut items = Vec::new();
-        let mut shifts = std::collections::HashMap::new();
-        let mut commands = Vec::new();
-        let mut updates = std::collections::HashMap::new();
-        for (i, m) in self
+        let mut items: Vec<(usize, Mark)> = Vec::new();
+        for (id, m) in self
             .history
             .iter()
             .enumerate()
@@ -372,50 +484,38 @@ impl Drawing {
             .chain(self.draft.as_ref().map(|m| (self.history.len(), m)))
         {
             if let Some(idx) = m.target {
-                if m.tool >= 12 {
-                    commands.push((i, m));
-                    continue;
-                }
                 if m.tool == 11 {
-                    updates.insert(idx, m.label.clone());
-                    continue;
+                    if let Some((_, item)) = items.iter_mut().find(|(i, _)| *i == idx) {
+                        item.label = m.label.clone();
+                    }
+                } else if m.tool == 7 {
+                    if let Some((_, item)) = items.iter_mut().find(|(i, _)| *i == idx) {
+                        let end = m.points.last().unwrap();
+                        item.shift((end.0 - m.points[0].0, end.1 - m.points[0].1));
+                    }
+                } else {
+                    Self::apply_command(&mut items, m, id);
                 }
-                let delta = shifts.entry(idx).or_insert((0., 0.));
-                let end = m.points.last().unwrap();
-                delta.0 += end.0 - m.points[0].0;
-                delta.1 += end.1 - m.points[0].1;
             } else {
-                items.push((i, m.clone()));
+                items.push((id, m.clone()));
             }
         }
         let z = self.scale();
-        for (i, m) in &mut items {
-            if let Some(text) = updates.remove(i) {
-                m.label = text;
+        let centers: std::collections::HashMap<_, _> = items
+            .iter()
+            .filter(|(_, m)| m.style.link.is_none())
+            .map(|(id, m)| (*id, m.center()))
+            .collect();
+        for (_, m) in &mut items {
+            if let Some([a, b]) = m.style.link
+                && let (Some(x), Some(y)) = (centers.get(&a), centers.get(&b))
+            {
+                m.points = vec![*x, *y];
             }
-            let d = shifts.get(i).copied().unwrap_or_default();
             for p in &mut m.points {
-                *p = (
-                    (p.0 + d.0) * z + self.offset.0,
-                    (p.1 + d.1) * z + self.offset.1,
-                );
+                *p = (p.0 * z + self.offset.0, p.1 * z + self.offset.1);
             }
             m.width *= z;
-        }
-        for (id, cmd) in commands {
-            Self::apply_command(&mut items, cmd, z);
-            if cmd.tool == 17
-                && let Some((idx, m)) = items.last_mut()
-                && *idx == usize::MAX
-            {
-                *idx = id;
-                if let Some(d) = shifts.get(&id) {
-                    for p in &mut m.points {
-                        p.0 += d.0 * z;
-                        p.1 += d.1 * z;
-                    }
-                }
-            }
         }
         items
     }
@@ -482,6 +582,8 @@ impl Drawing {
         match phase {
             0 => {
                 self.draft = Some(Mark {
+                    style: Style::default(),
+                    batch: None,
                     bitmap: None,
                     label: Rc::default(),
                     hand: false,
@@ -494,8 +596,11 @@ impl Drawing {
             }
             1 | 2 => {
                 if let Some(mark) = self.draft.as_mut() {
-                    if !matches!(mark.tool, 0 | 5) {
+                    if !matches!(mark.tool, 0 | 5 | 18 | 19) {
                         mark.points.truncate(1);
+                    }
+                    if matches!(mark.tool, 6 | 9) {
+                        mark.points.clear();
                     }
                     if mark.points.last() != Some(&pos) {
                         mark.points.push(pos);
@@ -512,18 +617,32 @@ impl Drawing {
     }
 
     fn edit(&mut self, op: i32) {
+        self.gesture = None;
+        self.marquee = None;
         self.selection.clear();
         self.draft = None;
         self.cache = None;
         match op {
             0 => {
                 if let Some(item) = self.history.pop() {
+                    let batch = item.as_ref().and_then(|m| m.batch);
                     self.future.push(item);
+                    while batch.is_some()
+                        && self.history.last().and_then(|m| m.as_ref()?.batch) == batch
+                    {
+                        self.future.push(self.history.pop().unwrap());
+                    }
                 }
             }
             1 => {
                 if let Some(item) = self.future.pop() {
+                    let batch = item.as_ref().and_then(|m| m.batch);
                     self.history.push(item);
+                    while batch.is_some()
+                        && self.future.last().and_then(|m| m.as_ref()?.batch) == batch
+                    {
+                        self.history.push(self.future.pop().unwrap());
+                    }
                 }
             }
             2 if matches!(self.history.last(), Some(Some(_))) => {
@@ -537,6 +656,33 @@ impl Drawing {
     fn show(&mut self, window: &AppWindow) {
         let bridge = window.global::<CanvasBridge>();
         let surface = self.decorated(bridge.get_grid());
+        bridge.set_page((self.page + 1) as i32);
+        bridge.set_pages((self.pages.len() + 1) as i32);
+        bridge.set_copied(!self.clipboard.is_empty());
+        if self.draft.is_none() {
+            let layers = self
+                .scene()
+                .into_iter()
+                .rev()
+                .map(|(i, m)| {
+                    if self.selection.contains(&i) {
+                        -1 - m.tool
+                    } else {
+                        1 + m.tool
+                    }
+                })
+                .collect::<Vec<_>>();
+            bridge.set_layers(Rc::new(slint::VecModel::from(layers)).into());
+        }
+        if self.selection.len() == 1
+            && self.draft.is_none()
+            && let Some((_, m)) = self
+                .scene()
+                .into_iter()
+                .find(|(id, _)| *id == self.selection[0])
+        {
+            bridge.set_filled(m.style.fill);
+        }
         bridge.set_count(self.selection.len() as i32);
         let pixels = SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(surface.data(), W, H);
         bridge.set_paper(Image::from_rgba8_premultiplied(pixels));
@@ -574,8 +720,24 @@ fn decode_image(label: &str) -> Result<Rc<Pixmap>, String> {
         .map_err(|e| e.to_string())
 }
 include!("board.rs");
-pub fn setup(window: &AppWindow) {
+fn write_recovery(file: &std::path::Path, data: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let tmp = file.with_extension("tmp");
+    if let Some(parent) = file.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let mut f = std::fs::File::create(&tmp)?;
+    f.write_all(data)?;
+    f.sync_all()?;
+    drop(f);
+    std::fs::rename(tmp, file)
+}
+pub fn setup(window: &AppWindow) -> impl FnOnce() {
     let state = Rc::new(RefCell::new(Drawing::default()));
+    let recovery_active = Rc::new(std::cell::Cell::new(false));
+    let active = recovery_active.clone();
+    let closing = state.clone();
+    let win = window.as_weak();
     let bridge = window.global::<CanvasBridge>();
     let auto = state.clone();
     let timer = slint::Timer::default();
@@ -586,18 +748,28 @@ pub fn setup(window: &AppWindow) {
             return;
         };
         timer.stop();
+        active.set(false);
         if !ui.get_recovery() {
             let _ = std::fs::remove_file(file);
             return;
         }
-        if auto.borrow().history.is_empty()
-            && file.metadata().is_ok_and(|m| m.len() <= MAX_DOC as u64)
-            && let Ok(bytes) = std::fs::read(&file)
-            && let Ok(mut d) = Drawing::decode(&bytes)
-        {
-            d.show(&ui);
-            *auto.borrow_mut() = d;
+        if auto.borrow().history.is_empty() && auto.borrow().pages.is_empty() && file.exists() {
+            let restored = file
+                .metadata()
+                .ok()
+                .filter(|m| m.len() <= MAX_DOC as u64)
+                .and_then(|_| std::fs::read(&file).ok())
+                .and_then(|bytes| Drawing::decode(&bytes).ok());
+            if let Some(mut d) = restored {
+                d.show(&ui);
+                *auto.borrow_mut() = d;
+            } else {
+                ui.global::<CanvasBridge>()
+                    .set_notice("Invalid Nuvra project.".into());
+                return;
+            }
         }
+        active.set(true);
         let auto = auto.clone();
         let weak = ui.as_weak();
         let mut last = Vec::new();
@@ -606,19 +778,22 @@ pub fn setup(window: &AppWindow) {
             std::time::Duration::from_secs(15),
             move || {
                 let Ok(d) = auto.try_borrow() else { return };
-                if d.draft.is_some() || d.anchor.is_some() {
+                if d.draft.is_some() || d.anchor.is_some() || d.gesture.is_some() {
                     return;
                 }
-                let Ok(data) = d.encode() else { return };
+                let data = match d.encode() {
+                    Ok(bytes) => bytes,
+                    Err(e) => {
+                        if let Some(ui) = weak.upgrade() {
+                            ui.global::<CanvasBridge>().set_notice(e.into());
+                        }
+                        return;
+                    }
+                };
                 if data == last {
                     return;
                 }
-                let tmp = file.with_extension("tmp");
-                let _ = std::fs::create_dir_all(file.parent().unwrap());
-                if std::fs::write(&tmp, &data)
-                    .and_then(|_| std::fs::rename(&tmp, &file))
-                    .is_ok()
-                {
+                if write_recovery(&file, &data).is_ok() {
                     last = data;
                 } else if let Some(ui) = weak.upgrade() {
                     ui.global::<CanvasBridge>()
@@ -639,6 +814,8 @@ pub fn setup(window: &AppWindow) {
         let y = (H - bmp.height()) as f32 / 2.;
         let points = vec![d.world((x, y)), d.world((W as f32 - x, H as f32 - y))];
         d.history.push(Some(Mark {
+            style: Style::default(),
+            batch: None,
             bitmap: Some(bmp),
             hand: false,
             target: None,
@@ -673,6 +850,18 @@ pub fn setup(window: &AppWindow) {
             bridge.set_notice("Use up to 512 characters".into());
         }
     });
+    let zoom = state.clone();
+    let weak = window.as_weak();
+    bridge.on_wheel(move |x, y, up| {
+        if let Some(window) = weak.upgrade() {
+            let mut d = zoom.borrow_mut();
+            if d.draft.is_none() && d.anchor.is_none() && d.gesture.is_none() && d.marquee.is_none()
+            {
+                d.zoom_at(if up { 5 } else { 4 }, (x * W as f32, y * H as f32));
+                d.show(&window);
+            }
+        }
+    });
     let pen = state.clone();
     let weak = window.as_weak();
     bridge.on_draw(move |phase, x, y, tool, ink, width| {
@@ -684,20 +873,17 @@ pub fn setup(window: &AppWindow) {
         if phase == 0 {
             bridge.set_selected(-1);
         }
-        if tool == 12 || tool == 5 {
-            if phase == 0 {
-                if let Some(id) = drawing.hit(pos) {
-                    if tool == 5 {
-                        drawing.selection = vec![id];
-                        drawing.operation(12);
-                    } else if drawing.selection.contains(&id) {
-                        drawing.selection.retain(|&v| v != id);
-                    } else {
-                        drawing.selection.push(id);
-                    }
-                } else {
-                    drawing.selection.clear();
-                }
+        if matches!(tool, 7 | 12) {
+            drawing.pick(phase, pos, tool == 12);
+            drawing.show(&window);
+            return;
+        }
+        if tool == 5 {
+            if phase <= 1
+                && let Some(id) = drawing.hit(pos)
+            {
+                drawing.selection = vec![id];
+                drawing.operation(12);
                 drawing.show(&window);
             }
             return;
@@ -766,9 +952,25 @@ pub fn setup(window: &AppWindow) {
                 }
             }
         }
+        let width = match tool {
+            18 => (width * 2.).min(80.),
+            19 => (width * 4.).clamp(14., 80.),
+            _ => width,
+        };
         drawing.pointer(phase, point, tool, color, width);
+        if phase == 0
+            && let Some(m) = drawing.draft.as_mut()
+        {
+            m.style.fill = bridge.get_filled();
+            m.style.opacity = (bridge.get_alpha() * if tool == 19 { 88 } else { 255 } / 100) as u8;
+        }
         if phase == 2 {
-            window.react([2, 19, 20, 21, 22, 23, 4, 16, 17, 18][tool as usize]);
+            window.react(
+                [2, 19, 20, 21, 22, 23, 4, 16, 17, 18]
+                    .get(tool as usize)
+                    .copied()
+                    .unwrap_or(2),
+            );
         }
         if phase == 0 && matches!(tool, 6 | 9) {
             if let Some(mark) = drawing.draft.as_mut() {
@@ -789,8 +991,40 @@ pub fn setup(window: &AppWindow) {
                 window.global::<CanvasBridge>().set_notice(result.into());
                 return;
             }
-            if (12..=17).contains(&op) {
-                d.operation(op);
+            let bridge = window.global::<CanvasBridge>();
+            let page = d.page;
+            match op {
+                12..=19 | 23 => d.operation(op),
+                20 => d.copy_selection(),
+                21 | 22 => {
+                    if op == 22 {
+                        d.copy_selection();
+                    }
+                    if let Err(e) = d.paste() {
+                        bridge.set_notice(e.into());
+                        return;
+                    }
+                }
+                24 | 25 if !d.selection.is_empty() => {
+                    let mut cmd = d.command(op);
+                    cmd.style.fill = bridge.get_filled();
+                    cmd.style.opacity = (bridge.get_alpha() * 255 / 100) as u8;
+                    d.history.push(Some(cmd));
+                    d.future.clear();
+                    d.cache = None;
+                }
+                30 if page > 0 => d.switch(page - 1),
+                31 if page < d.pages.len() => d.switch(page + 1),
+                32 => {
+                    let next = d.pages.len() + 1;
+                    d.switch(next);
+                }
+                100.. => {
+                    if let Some((id, _)) = d.scene().into_iter().rev().nth((op - 100) as usize) {
+                        d.select(id, false);
+                    }
+                }
+                _ => {}
             }
             d.show(&window);
             return;
@@ -848,6 +1082,18 @@ pub fn setup(window: &AppWindow) {
             drawing.show(&window);
         }
     });
+    move || {
+        if recovery_active.get()
+            && win.upgrade().is_some_and(|ui| ui.get_recovery())
+            && let Some(file) = crate::desktop::prefs().map(|f| f.with_file_name("Recovery.nuvra"))
+            && let Ok(mut d) = closing.try_borrow_mut()
+        {
+            d.draft = None;
+            if let Ok(data) = d.encode() {
+                let _ = write_recovery(&file, &data);
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -879,6 +1125,8 @@ mod tests {
         ))
         .unwrap();
         d.history.push(Some(Mark {
+            style: Style::default(),
+            batch: None,
             tool: 10,
             bitmap: Some(decode_image(&label).unwrap()),
             label: Rc::new(label),

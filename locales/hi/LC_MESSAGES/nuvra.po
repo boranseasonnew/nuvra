@@ -558,3 +558,79 @@ msgstr "कोई अपडेट नहीं"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "इंस्टॉल हो गया। Nuvra फिर से खोलें।"
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "ब्रश"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "शुरू होने पर अपडेट जाँचें"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "प्रतिलिपि बनाएँ"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "रंग भरें"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "समूह बनाएँ"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "हाइलाइटर"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "परतें"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "बड़ा करें"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "छोटा करें"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "पृष्ठ"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "चिपकाएँ"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "फिर शुरू करें"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "शुरू करें"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "समूह हटाएँ"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "अपडेट उपलब्ध है"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "वॉटरमार्क"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "विंडो"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "अपने आप छिपाएँ"

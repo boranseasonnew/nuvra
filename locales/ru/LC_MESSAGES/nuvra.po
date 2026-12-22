@@ -558,3 +558,79 @@ msgstr "Обновлений нет"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "Установлено. Перезапустите Nuvra."
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "Кисть"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "Проверять обновления при запуске"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "Дублировать"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "Заливка"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "Сгруппировать"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "Маркер"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "Слои"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "Развернуть"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "Свернуть"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "Непрозрачность"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "Страница"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "Вставить"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "Перезапустить"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "Начать"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "Разгруппировать"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "Доступно обновление"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "Водяной знак"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "Окно"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "Автоскрытие"

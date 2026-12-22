@@ -558,3 +558,79 @@ msgstr "No updates available"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "Installed. Reopen Nuvra to use the new version."
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "Brush"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "Check at startup"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "Duplicate"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "Fill"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "Group"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "Highlight"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "Layers"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "Maximize"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "Minimize"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "Opacity"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "Page"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "Paste"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "Restart"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "Ungroup"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "Update available"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "Watermark"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "Window"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "Auto-hide"

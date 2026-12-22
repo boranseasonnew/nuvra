@@ -11,6 +11,7 @@ use std::{
 struct Tracks {
     reveal: f32,
     wheel: f32,
+    transition: Option<Instant>,
     hovering: bool,
     caught: Option<Instant>,
     reaction: Option<Instant>,
@@ -43,6 +44,19 @@ impl Tracks {
         }
         let show = self.hovering || self.caught.is_some();
         let mut running = self.caught.is_some();
+        if let Some(t) = self.transition {
+            let x = if enabled {
+                (now.duration_since(t).as_secs_f32() / 0.18).min(1.)
+            } else {
+                1.
+            };
+            ui.set_arrived(1. - (1. - x).powi(3));
+            if x >= 1. {
+                self.transition = None;
+            } else {
+                running = true;
+            }
+        }
         if let Some(start) = self.reaction {
             let time = now.duration_since(start).as_secs_f32();
             if time >= 1.25 {
@@ -79,11 +93,46 @@ pub fn setup(ui: &AppWindow) {
     let tracks = Rc::new(RefCell::new(Tracks::default()));
     let timer = Rc::new(Timer::default());
     let reset = Timer::default();
+    let toast = Timer::default();
     let weak = ui.as_weak();
     ui.on_motion_event(move |event| {
         let Some(ui) = weak.upgrade() else { return };
         let mut state = tracks.borrow_mut();
         if event >= 10 {
+            if matches!(event, 10..=15 | 17 | 19) {
+                state.transition = Some(Instant::now());
+            }
+            ui.set_sleepy(false);
+            if matches!(event, 39 | 42 | 44) {
+                let weak = ui.as_weak();
+                let message = match event {
+                    39 => "Copied to clipboard.",
+                    42 | 43 => "Preferences saved.",
+                    _ => "Failed",
+                };
+                let theme = ui.global::<crate::Theme>();
+                let key = match event {
+                    39 => 1,
+                    42 | 43 => 0,
+                    _ => 2,
+                };
+                use slint::Model;
+                ui.set_toast(
+                    theme
+                        .get_terms()
+                        .row_data(key)
+                        .unwrap_or_else(|| message.into()),
+                );
+                toast.start(
+                    TimerMode::SingleShot,
+                    Duration::from_millis(1600),
+                    move || {
+                        if let Some(ui) = weak.upgrade() {
+                            ui.set_toast("".into())
+                        }
+                    },
+                );
+            }
             ui.set_mood(event - 10);
             state.reaction = Some(Instant::now());
             let weak = ui.as_weak();

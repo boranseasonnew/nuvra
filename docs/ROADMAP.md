@@ -1,5 +1,14 @@
 # Nuvra roadmap
 
+## 0.7 · Windows preview
+
+- Onboarding, window controls, optional edge hiding, Explorer drag detection and a compact clipboard shortcut
+- Clipboard previews, bulk actions, templates and adjustable capacity
+- Multi-page Canvas with groups, rotation, persistent connections and SVG text
+- Image edit history, comparison slider, watermark, delayed region capture and batch resizing
+- Three file shelves, ZIP export and numbered copies
+- Optional startup update check, download progress, restart recovery and a Windows uninstaller
+
 ## 0.6 · Windows workspace
 
 - On-demand signed Windows updates with a local backup
@@ -42,7 +51,7 @@
 
 1. Test the clipboard, file dialogs, keyboard navigation and scaling on Windows. Measure idle memory, launch time and latency with a large image.
 2. Test drag-out, direct paste, login, tray recovery and multi-monitor capture on real desktops.
-3. Preserve live connectors in saved projects and extend vector export to other objects.
+3. Check grouped transformations and SVG rendering with large multi-page projects and third-party viewers.
 4. Expand shortcut customization to individual actions and test signed updates against a published release.
 5. Test native builds on macOS, Linux X11 and Wayland. Keep manual paste available when background monitoring is unsupported.
 6. Review translations with native speakers and finish signed distribution and release checks. Publish the prepared GitHub Pages site after review.

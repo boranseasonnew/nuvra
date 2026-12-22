@@ -2,10 +2,13 @@ use crate::AppWindow;
 use slint::{ComponentHandle, VecModel};
 use std::{cell::RefCell, path::PathBuf, rc::Rc};
 
+include!("shelf.rs");
 fn apply(files: &mut Vec<PathBuf>, op: i32) -> Result<String, &'static str> {
     match op {
-        -1 | -2 => {
-            let paths = if op == -1 {
+        -1 | -2 | -6 => {
+            let paths = if op == -6 {
+                rfd::FileDialog::new().pick_folder().into_iter().collect()
+            } else if op == -1 {
                 rfd::FileDialog::new().pick_files().unwrap_or_default()
             } else {
                 arboard::Clipboard::new()
@@ -16,13 +19,13 @@ fn apply(files: &mut Vec<PathBuf>, op: i32) -> Result<String, &'static str> {
                 if files.len() == 256 {
                     break;
                 }
-                if p.is_file() && !files.contains(&p) {
+                if p.exists() && !files.contains(&p) {
                     files.push(p);
                 }
             }
         }
         -3 | -4 => {
-            if files.is_empty() || files.iter().any(|p| !p.is_file()) {
+            if files.is_empty() || files.iter().any(|p| !p.exists()) {
                 return Err("Check the list for missing files before copying.");
             }
             let mut c = arboard::Clipboard::new().map_err(|_| "Clipboard unavailable.")?;
@@ -58,107 +61,178 @@ fn apply(files: &mut Vec<PathBuf>, op: i32) -> Result<String, &'static str> {
 }
 pub fn setup(window: &AppWindow) {
     let weak = window.as_weak();
-    let files = Rc::new(RefCell::new(Vec::<PathBuf>::new()));
+    let files: Shelves = Default::default();
+    let data = files.clone();
+    let owner = window.as_weak();
+    window.on_thumbnail(move |idx, path, img| {
+        let Some(w) = owner.upgrade() else { return };
+        let mut all = data.borrow_mut();
+        let shelf = &mut all[idx as usize];
+        let path = PathBuf::from(path.as_str());
+        shelf.pending.remove(&path);
+        if shelf.paths.contains(&path) {
+            shelf.thumbs.insert(path, img);
+            if w.get_shelf() == idx {
+                shelf.render(&w)
+            }
+        }
+    });
     let drag = files.clone();
     let owner = window.as_weak();
     window.on_drag_files(move |index| {
-        let paths = drag.borrow().clone();
+        let Some(w) = owner.upgrade() else { return };
+        let paths = {
+            let all = drag.borrow();
+            let shelf = &all[w.get_shelf() as usize];
+            if index < 0 {
+                shelf.picked()
+            } else {
+                shelf
+                    .paths
+                    .get(index as usize)
+                    .cloned()
+                    .into_iter()
+                    .collect()
+            }
+        };
         if paths.is_empty() {
             return;
         }
-        let picked = if index < 0 {
-            &paths[..]
-        } else if let Some(p) = paths.get(index as usize) {
-            std::slice::from_ref(p)
-        } else {
-            return;
-        };
         #[cfg(windows)]
-        if let Some(ui) = owner.upgrade() {
-            if crate::native::drag(picked).is_err() {
-                ui.set_feedback("Could not copy this selection.".into());
-                ui.react(34)
-            }
+        if crate::native::drag(&paths).is_err() {
+            w.set_feedback("Could not copy this selection.".into());
+            w.react(34);
         }
     });
     let dropped = files.clone();
     let target = window.as_weak();
     window.on_dropped(move |name| {
-        let Some(win) = target.upgrade() else { return };
-        let Ok(mut list) = dropped.try_borrow_mut() else {
-            return;
-        };
+        let Some(w) = target.upgrade() else { return };
         let path = PathBuf::from(name.as_str());
+        let mut all = dropped.borrow_mut();
+        let shelf = &mut all[w.get_shelf() as usize];
         let mut added = false;
-        if !path.is_file() {
-            win.set_feedback("Only individual files are supported.".into());
+        let msg = if !path.exists() {
+            "Could not open the file.".into()
+        } else if shelf.paths.contains(&path) {
+            "Already in Stash.".into()
+        } else if shelf.paths.len() >= 256 {
+            "Stash is full (256 files).".into()
         } else {
-            if list.contains(&path) {
-                win.set_feedback("Already in Stash.".into());
-            } else if list.len() >= 256 {
-                win.set_feedback("Stash is full (256 files).".into());
-            } else {
-                list.push(path);
-                added = true;
-                win.set_files(
-                    Rc::new(VecModel::from(
-                        list.iter()
-                            .map(|p| p.to_string_lossy().as_ref().into())
-                            .collect::<Vec<_>>(),
-                    ))
-                    .into(),
-                );
-                win.set_feedback(
-                    format!("{} / 256 files   ·   This session only", list.len()).into(),
-                );
-            }
-        }
-        win.set_quick(false);
+            shelf.paths.push(path);
+            added = true;
+            format!("{} / 256 files", shelf.paths.len())
+        };
+        drop(all);
+        refresh(&dropped, &w);
+        w.set_feedback(msg.into());
+        w.set_quick(false);
         if !added {
-            win.react(34);
+            w.react(34);
         }
-        win.invoke_motion_event(if added { 3 } else { 2 });
-        if !win.get_compact() {
-            win.set_page(5);
+        w.invoke_motion_event(if added { 3 } else { 2 });
+        if !w.get_compact() {
+            w.set_page(5);
         }
     });
     window.on_stash(move |op| {
-        let Some(win) = weak.upgrade() else { return };
-        let Ok(mut files) = files.try_borrow_mut() else {
+        let Some(w) = weak.upgrade() else { return };
+        let idx = w.get_shelf() as usize;
+        if matches!(op, -7 | -8) {
+            if w.get_packing() {
+                return;
+            }
+            let paths = files.borrow()[idx].picked();
+            if paths.is_empty() {
+                return;
+            }
+            let prefix = w.get_prefix().to_string();
+            let Some(mut dest) = (if op == -7 {
+                rfd::FileDialog::new()
+                    .set_file_name("Stash.zip")
+                    .save_file()
+            } else {
+                rfd::FileDialog::new().pick_folder()
+            }) else {
+                return;
+            };
+            if op == -7 {
+                dest.set_extension("zip");
+            }
+            w.set_packing(true);
+            let handle = w.as_weak();
+            std::thread::spawn(move || {
+                let result = if op == -7 {
+                    archive(&paths, &dest)
+                } else {
+                    copies(&paths, &dest, &prefix)
+                };
+                let _ = handle.upgrade_in_event_loop(move |w| {
+                    w.set_packing(false);
+                    w.react(if result.is_ok() { 33 } else { 34 });
+                    w.set_feedback(
+                        match result {
+                            Ok(()) => format!("Saved · {}", dest.display()),
+                            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                "File already exists".into()
+                            }
+                            Err(e) => e.to_string(),
+                        }
+                        .into(),
+                    );
+                });
+            });
             return;
-        };
-        let before = files.len();
-        let msg = match apply(&mut files, op) {
-            Ok(s) => {
-                if op <= -3 || op >= 0 || files.len() > before {
-                    win.react(match op {
-                        -3 => 29,
-                        -4 => 38,
-                        -5 => 14,
-                        -1 | -2 => 5,
-                        _ => 31,
-                    });
+        }
+        let mut all = files.borrow_mut();
+        let shelf = &mut all[idx];
+        let before = shelf.paths.len();
+        let result = match op {
+            -9 => {
+                shelf.selected.clear();
+                Ok(String::new())
+            }
+            -10 => {
+                shelf.paths.retain(|p| !shelf.selected.contains(p));
+                Ok(String::new())
+            }
+            -11 => Ok(String::new()),
+            -3 | -4 => apply(&mut shelf.picked(), op),
+            1000.. => {
+                if let Some(p) = shelf.paths.get((op - 1000) as usize)
+                    && !shelf.selected.remove(p)
+                {
+                    shelf.selected.insert(p.clone());
                 }
-                s
+                Ok(String::new())
+            }
+            _ => apply(&mut shelf.paths, op),
+        };
+        let len = shelf.paths.len();
+        drop(all);
+        let msg = match result {
+            Ok(s) => {
+                if len > before {
+                    w.invoke_motion_event(3);
+                }
+                if op == -3 || op == -4 {
+                    w.react(29)
+                } else if len < before {
+                    w.react(14);
+                }
+                if s.is_empty() {
+                    format!("{len} / 256 files")
+                } else {
+                    s
+                }
             }
             Err(e) => {
-                win.react(34);
+                w.react(34);
                 e.into()
             }
         };
-        win.set_feedback(msg.into());
-        if files.len() > before {
-            win.invoke_motion_event(3);
-        }
-        win.set_files(
-            Rc::new(VecModel::from(
-                files
-                    .iter()
-                    .map(|p| p.to_string_lossy().as_ref().into())
-                    .collect::<Vec<_>>(),
-            ))
-            .into(),
-        );
+        w.set_feedback(msg.into());
+        refresh(&files, &w);
     });
 }
 #[test]

@@ -100,7 +100,7 @@ pub fn setup(ui: &AppWindow) {
             | "Unpinned clips removed."
             | "History cleared. Your system clipboard is unchanged." => "✓".into(),
             "Stash is full (256 files)." => "256 / 256".into(),
-            "History is full." | "Unpin an item to make room." => format!("40 / 40 · {}", t(16)),
+            "History is full." | "Unpin an item to make room." => t(16),
             "This file already exists. Choose a different name." => t(20),
             "Only individual files are supported." => t(21),
             "Copy files from your file manager first." => format!("{} · {}", t(22), t(4)),

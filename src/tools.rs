@@ -104,6 +104,17 @@ fn dimensions((w, h): (u32, u32), text: &str) -> Option<(u32, u32)> {
 }
 
 fn load(path: &Path) -> Result<(DynamicImage, SharedPixelBuffer<Rgba8Pixel>), String> {
+    #[cfg(windows)]
+    if matches!(
+        path.extension()
+            .unwrap_or_default()
+            .to_string_lossy()
+            .to_ascii_lowercase()
+            .as_str(),
+        "avif" | "heic" | "heif"
+    ) {
+        return windows_decode(path).and_then(preview);
+    }
     let reader = image::ImageReader::open(path)
         .and_then(|r| r.with_guessed_format())
         .map_err(|_| "Could not open the file.")?;
@@ -239,8 +250,23 @@ fn image_operations() {
     assert_eq!(adjust(&src, 3).get_pixel(0, 0), src.get_pixel(1, 0));
 }
 
+include!("editor.rs");
 pub fn setup(window: &AppWindow) {
+    let history = std::rc::Rc::new(std::cell::RefCell::new(Edits::default()));
+
     let b = window.global::<ToolsBridge>();
+    let clear = history.clone();
+    let weak = window.as_weak();
+    b.on_reset_history(move || {
+        *clear.borrow_mut() = Edits::default();
+        if let Some(w) = weak.upgrade() {
+            let b = w.global::<ToolsBridge>();
+            b.set_undoable(false);
+            b.set_redoable(false);
+            b.set_after(slint::Image::default());
+            b.set_watermark("".into());
+        }
+    });
     let original = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
     let backup = original.clone();
     let original_for_capture = original.clone();
@@ -253,7 +279,10 @@ pub fn setup(window: &AppWindow) {
             "Clipboard.png".into()
         } else {
             let Some(path) = rfd::FileDialog::new()
-                .add_filter("Image", &["png", "jpg", "jpeg", "webp"])
+                .add_filter(
+                    "Image",
+                    &["png", "jpg", "jpeg", "webp", "avif", "heic", "heif"],
+                )
                 .pick_file()
             else {
                 return;
@@ -279,6 +308,7 @@ pub fn setup(window: &AppWindow) {
                         let (w, h) = img.dimensions();
                         *state.lock().unwrap() = Some(Arc::new(img));
                         *backup.lock().unwrap() = None;
+                        b.invoke_reset_history();
                         b.set_modified(false);
                         b.set_zone(-1);
                         b.set_compare(false);
@@ -337,6 +367,19 @@ pub fn setup(window: &AppWindow) {
     });
     let weak = window.as_weak();
     let state = current.clone();
+    let past = history.clone();
+    let source = current.clone();
+    let owner = window.as_weak();
+    b.on_push_history(move || {
+        if let Some(im) = source.lock().unwrap().clone() {
+            past.borrow_mut().push(im);
+            if let Some(w) = owner.upgrade() {
+                let b = w.global::<ToolsBridge>();
+                b.set_undoable(true);
+                b.set_redoable(false);
+            }
+        }
+    });
     b.on_adjust(move |op| {
         let Some(win) = weak.upgrade() else { return };
         let b = win.global::<ToolsBridge>();
@@ -346,10 +389,58 @@ pub fn setup(window: &AppWindow) {
         let Some(img) = state.lock().unwrap().clone() else {
             return;
         };
+        if op == 11 || op == 12 {
+            let mut h = history.borrow_mut();
+            if let Some(other) = h.step(img, op == 11) {
+                let (w, y) = other.dimensions();
+                let thumb = other.thumbnail(w.min(960), y.min(960)).into_rgba8();
+                b.set_preview(slint::Image::from_rgba8(
+                    SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
+                        thumb.as_raw(),
+                        thumb.width(),
+                        thumb.height(),
+                    ),
+                ));
+                b.set_modified(
+                    original
+                        .lock()
+                        .unwrap()
+                        .as_ref()
+                        .is_some_and(|orig| !Arc::ptr_eq(orig, &other)),
+                );
+                *state.lock().unwrap() = Some(other);
+                b.set_pixels(w.to_string().into());
+                b.set_dimensions(format!("{w} × {y} px").into());
+                b.set_target_height(y.to_string().into());
+                b.set_compare(false);
+                b.set_zone(-1);
+                b.set_scanned("".into());
+                b.set_image_note("".into());
+                b.set_undoable(!h.undo.is_empty());
+                b.set_redoable(!h.redo.is_empty());
+            }
+            return;
+        }
         let coords = [b.get_l(), b.get_t(), b.get_r(), b.get_b()];
+        if op == 10 {
+            let (x, y) = (
+                (coords[0].clamp(0., 1.) * img.width() as f32) as u32,
+                (coords[1].clamp(0., 1.) * img.height() as f32) as u32,
+            );
+            let [r, g, bv, _] = img
+                .get_pixel(x.min(img.width() - 1), y.min(img.height() - 1))
+                .0;
+            b.set_scanned(format!("#{r:02X}{g:02X}{bv:02X}").into());
+            b.set_zone(-1);
+            return;
+        }
+        let stamp = b.get_watermark().to_string();
+        if op == 9 && stamp.trim().is_empty() {
+            return;
+        }
         let mut backup = original.lock().unwrap();
         let source = if op == 4 {
-            let Some(src) = backup.take() else { return };
+            let Some(src) = backup.clone() else { return };
             src
         } else {
             backup.get_or_insert_with(|| img.clone());
@@ -360,7 +451,9 @@ pub fn setup(window: &AppWindow) {
         let weak = weak.clone();
         let state = state.clone();
         std::thread::spawn(move || {
-            let result = if op >= 5 {
+            let result = if op == 9 {
+                watermark(&source, &stamp).and_then(preview)
+            } else if op >= 5 {
                 crate::media::region(&source, op, coords).and_then(preview)
             } else {
                 preview(if op == 4 {
@@ -377,10 +470,15 @@ pub fn setup(window: &AppWindow) {
                     b.set_compare(false);
                     b.set_estimate("".into());
                     let (w, h) = img.dimensions();
+                    b.invoke_push_history();
                     *state.lock().unwrap() = Some(Arc::new(img));
                     b.set_preview(slint::Image::from_rgba8(pixels));
                     b.set_modified(op != 4);
-                    win.react(24 + op);
+                    win.react(if op <= 4 {
+                        24 + op
+                    } else {
+                        [27, 3, 53, 46, 4][(op - 5) as usize]
+                    });
                     b.set_dimensions(format!("{w} × {h} px").into());
                     b.set_pixels(w.to_string().into());
                     b.set_target_height(h.to_string().into());
@@ -416,6 +514,7 @@ pub fn setup(window: &AppWindow) {
         let (w, h) = img.dimensions();
         *backup.lock().unwrap() = None;
         *shot.lock().unwrap() = Some(Arc::new(img));
+        b.invoke_reset_history();
         b.set_modified(false);
         b.set_compare(false);
         b.set_zone(-1);
@@ -444,29 +543,34 @@ pub fn setup(window: &AppWindow) {
             win.window().set_minimized(true);
             let weak = weak.clone();
             let snapshot = snapshot.clone();
-            slint::Timer::single_shot(std::time::Duration::from_millis(380), move || {
-                let Some(win) = weak.upgrade() else { return };
-                let b = win.global::<ToolsBridge>();
-                let img = crate::native::screen();
-                win.window().set_minimized(false);
-                b.set_busy(false);
-                let Some(img) = img else {
-                    win.react(34);
-                    b.set_image_note("Capture unavailable".into());
-                    return;
-                };
-                let rgba = img.as_rgba8().unwrap();
-                b.set_shot(slint::Image::from_rgba8(
-                    SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
-                        rgba.as_raw(),
-                        rgba.width(),
-                        rgba.height(),
-                    ),
-                ));
-                *snapshot.borrow_mut() = Some(img);
-                b.set_capturing(true);
-                win.window().set_fullscreen(true);
-            });
+            slint::Timer::single_shot(
+                std::time::Duration::from_millis(
+                    [380, 3000, 5000, 10000][b.get_delay().clamp(0, 3) as usize],
+                ),
+                move || {
+                    let Some(win) = weak.upgrade() else { return };
+                    let b = win.global::<ToolsBridge>();
+                    let img = crate::native::screen(b.get_capture_mode());
+                    win.window().set_minimized(false);
+                    b.set_busy(false);
+                    let Some(img) = img else {
+                        win.react(34);
+                        b.set_image_note("Capture unavailable".into());
+                        return;
+                    };
+                    let rgba = img.as_rgba8().unwrap();
+                    b.set_shot(slint::Image::from_rgba8(
+                        SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
+                            rgba.as_raw(),
+                            rgba.width(),
+                            rgba.height(),
+                        ),
+                    ));
+                    *snapshot.borrow_mut() = Some(img);
+                    b.set_capturing(true);
+                    win.window().set_fullscreen(true);
+                },
+            );
         }
         #[cfg(not(windows))]
         b.set_image_note("Copy a screenshot with your system tool, then click Paste image.".into());
@@ -528,7 +632,10 @@ pub fn setup(window: &AppWindow) {
         let mut doc = None;
         if op == 2 {
             let Some(paths) = rfd::FileDialog::new()
-                .add_filter("PNG / JPG / WebP", &["png", "jpg", "jpeg", "webp"])
+                .add_filter(
+                    "PNG / JPG / WebP",
+                    &["png", "jpg", "jpeg", "webp", "avif", "heic", "heif"],
+                )
                 .pick_files()
             else {
                 return;
@@ -557,6 +664,13 @@ pub fn setup(window: &AppWindow) {
             }
         }
         let px = b.get_pixels().to_string();
+        let batch_width = b.get_batch_width().to_string();
+        let target = b
+            .get_target_kb()
+            .parse::<usize>()
+            .unwrap_or_default()
+            .min(131072)
+            * 1024;
         b.set_busy(true);
         b.set_compare(false);
         b.set_image_note("Processing…".into());
@@ -570,7 +684,12 @@ pub fn setup(window: &AppWindow) {
                     let mut saved = 0;
                     for (path, target) in jobs {
                         if let Ok((src, _)) = load(&path)
-                            && export(&src, src.dimensions(), fmt, &target, quality).is_ok()
+                            && let Some(size) = if batch_width.is_empty() {
+                                Some(src.dimensions())
+                            } else {
+                                dimensions(src.dimensions(), &batch_width)
+                            }
+                            && export(&src, size, fmt, &target, quality).is_ok()
                         {
                             saved += 1;
                         }
@@ -591,7 +710,7 @@ pub fn setup(window: &AppWindow) {
                     return Ok("✓ PDF".into());
                 }
                 let size = dimensions(img.dimensions(), &px).ok_or("Invalid width")?;
-                let bytes = encode(&img, size, fmt, quality)?;
+                let bytes = budget_encode(&img, size, fmt, quality, target)?;
                 let other = image::load_from_memory(&bytes).map_err(|e| e.to_string())?;
                 compare = Some(preview(other)?.1);
                 Ok(format!("{} KB", bytes.len().div_ceil(1024)))
@@ -635,6 +754,12 @@ pub fn setup(window: &AppWindow) {
             2 => ("webp", ImageFormat::WebP),
             _ => ("png", ImageFormat::Png),
         };
+        let target = b
+            .get_target_kb()
+            .parse::<usize>()
+            .unwrap_or_default()
+            .min(131072)
+            * 1024;
         let name = b.get_filename();
         let stem = Path::new(name.as_str())
             .file_stem()
@@ -653,7 +778,9 @@ pub fn setup(window: &AppWindow) {
         b.set_image_note("Saving a copy…".into());
         let weak = weak.clone();
         std::thread::spawn(move || {
-            let message = match export(&img, size, fmt, &path, quality) {
+            let message = match budget_encode(&img, size, fmt, quality, target)
+                .and_then(|bytes| save_new(&path, &bytes))
+            {
                 Ok(()) => format!("Saved · {}", path.display()),
                 Err(e) => e,
             };

@@ -1,0 +1,35 @@
+name: Manual cross-platform checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      TOOLCHAIN: ${{ matrix.os == 'windows-11-arm' && 'stable-aarch64-pc-windows-msvc' || 'stable' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Linux build and font dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libfontconfig1-dev libxcb1-dev fonts-dejavu-core
+      - name: Select stable Rust
+        run: |
+          rustup toolchain install ${{ env.TOOLCHAIN }} --profile minimal
+          rustc +${{ env.TOOLCHAIN }} -vV
+      - name: Build
+        run: cargo +${{ env.TOOLCHAIN }} build --locked
+      - name: Test
+        run: cargo +${{ env.TOOLCHAIN }} test --locked

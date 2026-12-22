@@ -23,9 +23,12 @@ slint::include_modules!();
 use slint::ComponentHandle;
 
 fn main() -> Result<(), slint::PlatformError> {
+    #[cfg(windows)]
+    let path = std::env::current_exe().ok();
     let window = AppWindow::new()?;
+    window.set_version(env!("CARGO_PKG_VERSION").into());
     status::setup(&window);
-    canvas::setup(&window);
+    let flush_canvas = canvas::setup(&window);
 
     tools::setup(&window);
     scan::setup(&window);
@@ -39,9 +42,23 @@ fn main() -> Result<(), slint::PlatformError> {
     #[cfg(debug_assertions)]
     let _smoke = smoke_test(&window);
     let result = window.run();
+    flush_canvas();
     #[cfg(windows)]
     if let Ok(mut closing) = update::INSTALLING.lock() {
         *closing = true;
+    }
+    #[cfg(windows)]
+    if window.get_restarting()
+        && window.get_update_state() == 5
+        && let Some(path) = path
+    {
+        drop(window);
+        if let Err(e) = update::restart(&path) {
+            rfd::MessageDialog::new()
+                .set_title("Nuvra")
+                .set_description(e.to_string())
+                .show();
+        }
     }
     result
 }
@@ -74,13 +91,35 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
             )
             .unwrap();
             if page == 0 {
+                ui.set_first_run(false);
+                let motion = ui.get_motion();
+                ui.set_motion(false);
                 ui.invoke_dropped("Cargo.toml".into());
+                ui.set_motion(motion);
                 use slint::Model;
                 assert_eq!(ui.get_files().row_count(), 1);
                 ui.invoke_stash(-5);
                 assert_eq!(ui.get_files().row_count(), 0);
+                ui.set_lift(0.);
+                let clips = ui.global::<ClipboardBridge>();
+                for t in [
+                    "https://github.com/boranseasonnew/nuvra",
+                    "#FA935A",
+                    "fn main() { println!(\"Nuvra\"); }",
+                ] {
+                    clips.set_template(t.into());
+                    clips.invoke_add_template();
+                }
+                assert_eq!(clips.get_count(), 3);
+                clips.invoke_check(1);
+                assert_eq!(clips.get_checked(), 1);
+                clips.invoke_bulk(0);
+                clips.invoke_inspect(1);
+                assert!(clips.get_detail().starts_with("https"));
+                clips.invoke_inspect(0);
             }
             if page == 1 {
+                ui.set_toast("".into());
                 let drawing = ui.global::<CanvasBridge>();
                 drawing.set_hand(true);
                 let ink = slint::Color::from_rgb_u8(57, 41, 35);
@@ -97,6 +136,27 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                     drawing.invoke_draw(0, x, y, tool, color, size);
                     drawing.invoke_draw(2, a, b, tool, color, size);
                 }
+            }
+            if page == 2 {
+                let t = ui.global::<ToolsBridge>();
+                let logo =
+                    slint::Image::load_from_path(std::path::Path::new("assets/nuvra.png")).unwrap();
+                t.set_dimensions(
+                    format!("{} × {} px", logo.size().width, logo.size().height).into(),
+                );
+                t.set_filename("nuvra.png".into());
+                t.set_pixels(logo.size().width.to_string().into());
+                t.set_target_height(logo.size().height.to_string().into());
+                t.set_preview(logo);
+            }
+            if page == 4 {
+                let motion = ui.get_motion();
+                ui.set_motion(false);
+                ui.invoke_dropped("assets/nuvra.png".into());
+                ui.invoke_dropped("README.md".into());
+                ui.invoke_dropped("assets/fonts".into());
+                ui.set_motion(motion);
+                ui.set_toast("".into());
             }
             if page == 3 {
                 let tools = ui.global::<ToolsBridge>();

@@ -10,7 +10,15 @@ export global ToolsBridge {
  in-out property <string> estimate;
  in-out property <image> after;
  in-out property <bool> compare;
- callback extra(int);
+ callback extra(int);callback reset-history();callback push-history();
+ in-out property <bool> undoable;
+ in-out property <bool> redoable;
+ in-out property <int> delay;
+ in-out property <int> capture-mode;
+ in-out property <string> batch-width;
+ in-out property <string> target-kb;
+ in-out property <string> watermark;
+ in-out property <float> split:0.5;
 
     in-out property <image> preview;
     in-out property <string> filename;
@@ -53,7 +61,7 @@ export component Action inherits Rectangle {
     horizontal-stretch: 1;
     border-radius: 10px;
     animate background {duration:Theme.motion?120ms:0ms;}
-    background: !available ? Theme.ceee9e5 : area.pressed ? Theme.ce4a477 : active ? Theme.cf2b183 : area.has-hover ? Theme.cffe7d5 : Theme.cfffdfb;
+    background: !available ? Theme.ceee9e5 : area.pressed ? #e88e55 : active ? (area.has-hover ? #ffb684 : Theme.cf2b183) : area.has-hover ? Theme.cffe7d5 : Theme.cfffdfb;
     border-width: focus.has-focus?2px:1px;
     border-color: focus.has-focus ? #138779 : active && available ? Theme.ce7a376 : Theme.ce7ded6;
     caption := Text {
@@ -101,7 +109,14 @@ export component ToolsPage inherits Rectangle {
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            Label { text: ""; vertical-alignment: center; }
+            if root.mode==0:HorizontalLayout {spacing:8px;height:40px;
+                IconButton {icon:12;label:@tr("Nuvra" => "Undo");available:ToolsBridge.undoable && !ToolsBridge.busy;pressed=>{ToolsBridge.adjust(11);}}
+                IconButton {icon:13;label:@tr("Nuvra" => "Redo");available:ToolsBridge.redoable && !ToolsBridge.busy;pressed=>{ToolsBridge.adjust(12);}}
+                Rectangle {width:162px;ComboBox {width:100%;model:[@tr("Nuvra" => "Capture"),@tr("Nuvra" => "All")+" · 1 + 2",@tr("Nuvra" => "Window")];current-index:ToolsBridge.capture-mode;selected(v)=>{ToolsBridge.capture-mode=self.current-index;}}}
+                Rectangle {width:90px;ComboBox {width:100%;model:["0 s","3 s","5 s","10 s"];current-index:ToolsBridge.delay;selected(v)=>{ToolsBridge.delay=self.current-index;}}}
+                Rectangle {width:128px;LineEdit {width:100%;placeholder-text:@tr("Nuvra" => "Batch")+" · px";input-type:number;text <=> ToolsBridge.batch-width;}}
+                if ToolsBridge.kind==1:Rectangle {width:96px;LineEdit {width:100%;input-type:number;placeholder-text:"KB";text <=> ToolsBridge.target-kb;edited(v)=>{ToolsBridge.compare=false;}}}
+            }
         }
         if root.mode == 2: HorizontalLayout {
  spacing: 24px;
@@ -132,14 +147,23 @@ export component ToolsPage inherits Rectangle {
                         property <float> aspect:ToolsBridge.preview.width/max(1,ToolsBridge.preview.height);
                         width:min(parent.width,parent.height * aspect); height:self.width / max(0.0001,aspect);
                         clip:true;
-                        Image {width:100%;height:100%;source:ToolsBridge.compare && !pick.pressed ? ToolsBridge.after : ToolsBridge.preview;}
+                        Image {width:100%;height:100%;source:ToolsBridge.preview;}
+                        if ToolsBridge.compare:Rectangle {x:0px;width:parent.width * ToolsBridge.split;clip:true;
+                            Image {x:0px;width:pick.width;height:pick.height;source:ToolsBridge.after;}}
+                        if ToolsBridge.compare:Rectangle {x:parent.width * ToolsBridge.split;width:2px;background:white;
+                            Rectangle {width:18px;height:32px;border-radius:8px;background:#fb9c61;}}
+
                         if pick.pressed && ToolsBridge.zone>=5: Rectangle {
                             x:min(pick.pressed-x,pick.mouse-x);y:min(pick.pressed-y,pick.mouse-y);
                             width:abs(pick.pressed-x - pick.mouse-x);height:abs(pick.pressed-y - pick.mouse-y);
                             background:#ffffff33;border-width:2px;border-color:#ff9a52;
                         }
                         pick:=TouchArea {enabled:!ToolsBridge.busy;mouse-cursor:ToolsBridge.zone>=5 ? crosshair : pointer;
-                            pointer-event(e)=>{if e.kind==PointerEventKind.up && e.button==PointerEventButton.left && ToolsBridge.zone>=5 && abs(self.pressed-x - self.mouse-x)>2px && abs(self.pressed-y - self.mouse-y)>2px {
+                            moved=>{if self.pressed && ToolsBridge.compare {ToolsBridge.split=clamp(self.mouse-x/self.width,0,1);}}
+                            pointer-event(e)=>{
+                                if e.kind==PointerEventKind.down && ToolsBridge.compare {ToolsBridge.split=clamp(self.mouse-x/self.width,0,1);}
+                                if e.kind==PointerEventKind.up && ToolsBridge.zone==10 {ToolsBridge.l=self.mouse-x/self.width;ToolsBridge.t=self.mouse-y/self.height;ToolsBridge.adjust(10);}
+                                else if e.kind==PointerEventKind.up && e.button==PointerEventButton.left && ToolsBridge.zone>=5 && abs(self.pressed-x - self.mouse-x)>2px && abs(self.pressed-y - self.mouse-y)>2px {
                                 ToolsBridge.l=self.pressed-x/self.width;ToolsBridge.t=self.pressed-y/self.height;
                                 ToolsBridge.r=self.mouse-x/self.width;ToolsBridge.b=self.mouse-y/self.height;
                                 ToolsBridge.adjust(ToolsBridge.zone);ToolsBridge.zone=-1;
@@ -153,8 +177,11 @@ export component ToolsPage inherits Rectangle {
                         pressed=>{ToolsBridge.compare=false;ToolsBridge.zone=self.active ? -1 : 5+i;}}
                 }
                 if ToolsBridge.filename!="": HorizontalLayout {
-                    x:12px; y:parent.height - 52px; width:parent.width - 24px; height:40px; spacing:12px;alignment:center;
-                    Action {label:"HEX";available:!ToolsBridge.busy;pressed=>{ToolsBridge.extra(1);}}
+                    x:12px; y:parent.height - 52px; width:parent.width - 24px; height:40px; spacing:5px;
+                    LineEdit {text <=> ToolsBridge.watermark;placeholder-text:@tr("Nuvra" => "Watermark");}
+                    IconButton {icon:4;label:@tr("Nuvra" => "Watermark");available:!ToolsBridge.busy && ToolsBridge.watermark!="";pressed=>{ToolsBridge.adjust(9);}}
+                    IconButton {icon:54;label:"# RGB";active:ToolsBridge.zone==10;pressed=>{ToolsBridge.compare=false;ToolsBridge.zone=self.active?-1:10;}}
+                    Action {width:68px;label:"HEX";available:!ToolsBridge.busy;pressed=>{ToolsBridge.extra(1);}}
                     for title[i] in [@tr("Nuvra" => "Rotate"),@tr("Nuvra" => "Mirror"),@tr("Nuvra" => "Grayscale"),@tr("Nuvra" => "Square crop"),@tr("Nuvra" => "Reset")]: IconButton {icon:24+i;
                         label:title;available:!ToolsBridge.busy && (i!=4 || ToolsBridge.modified);
                         pressed=>{ToolsBridge.zone=-1;ToolsBridge.adjust(i);}
@@ -195,11 +222,11 @@ export component ToolsPage inherits Rectangle {
                             pressed => { ToolsBridge.compare=false;ToolsBridge.kind = idx; }
                         }
                     }
-                    if ToolsBridge.kind==1: HorizontalLayout { Label {text:@tr("Nuvra" => "Quality")+" "+ToolsBridge.quality;} Slider { minimum: 1; maximum:100; value:ToolsBridge.quality; changed(v)=>{ToolsBridge.compare=false;ToolsBridge.quality=round(v);} } }
+                    if ToolsBridge.kind==1: HorizontalLayout { Label {text:@tr("Nuvra" => "Quality")+" "+ToolsBridge.quality;} Slider { minimum: 1; maximum:100; value:ToolsBridge.quality; enabled:!ToolsBridge.busy;changed(v)=>{ToolsBridge.compare=false;ToolsBridge.quality=round(v);} } }
  HorizontalLayout {spacing:6px;
                         for name[i] in [@tr("Nuvra" => "Compare"),@tr("Nuvra" => "Batch"),"PDF"]:Action {label:name;available:!ToolsBridge.busy && (i==1 || ToolsBridge.filename!="");pressed=>{ToolsBridge.zone=-1;ToolsBridge.extra([0,2,3][i]);}}
                     }
-                    if ToolsBridge.compare:Label {text:ToolsBridge.estimate+" · "+@tr("Nuvra" => "Hold for original");}
+                    if ToolsBridge.compare:Label {text:ToolsBridge.estimate+"    ←   "+@tr("Nuvra" => "Compare")+"   →";}
                     Rectangle { vertical-stretch: 1; }
                     Action { label: ToolsBridge.busy ? "…" : @tr("Nuvra" => "Save a copy"); active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
                 }

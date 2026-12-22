@@ -5,7 +5,7 @@ msgstr ""
 
 msgctxt "Nuvra"
 msgid "+ Add files"
-msgstr "+ ملفات"
+msgstr "+ إضافة ملفات"
 
 msgctxt "Nuvra"
 msgid "Add from clipboard"
@@ -17,7 +17,7 @@ msgstr "إضافة إلى اللوحة"
 
 msgctxt "Nuvra"
 msgid "Added to Stash"
-msgstr "تمت إضافة الملفات"
+msgstr "أُضيف إلى الملفات"
 
 msgctxt "Nuvra"
 msgid "All"
@@ -181,7 +181,7 @@ msgstr "الارتفاع"
 
 msgctxt "Nuvra"
 msgid "Hide to tray"
-msgstr "إخفاء في شريط المهام"
+msgstr "إخفاء في منطقة الإعلام"
 
 msgctxt "Nuvra"
 msgid "Home"
@@ -197,7 +197,7 @@ msgstr "إدخال غير صالح"
 
 msgctxt "Nuvra"
 msgid "Keep pins"
-msgstr "إبقاء المثبت"
+msgstr "الاحتفاظ بالعناصر المثبتة"
 
 msgctxt "Nuvra"
 msgid "Language"
@@ -237,7 +237,7 @@ msgstr "نقل"
 
 msgctxt "Nuvra"
 msgid "No clips yet"
-msgstr "لا عناصر"
+msgstr "الحافظة فارغة"
 
 msgctxt "Nuvra"
 msgid "No matches found"
@@ -265,7 +265,7 @@ msgstr "فتح صورة"
 
 msgctxt "Nuvra"
 msgid "Opening a project clears the current canvas and undo history. Continue?"
-msgstr "سيؤدي فتح مشروع إلى مسح اللوحة وسجل التعديلات. هل تريد المتابعة؟"
+msgstr "سيؤدي فتح مشروع إلى مسح الصفحات الحالية وسجل التراجع. هل تريد المتابعة؟"
 
 msgctxt "Nuvra"
 msgid "Output format"
@@ -281,7 +281,7 @@ msgstr "لصق صورة"
 
 msgctxt "Nuvra"
 msgid "Paused"
-msgstr "متوقف"
+msgstr "متوقف مؤقتًا"
 
 msgctxt "Nuvra"
 msgid "Pen"
@@ -445,15 +445,15 @@ msgstr "تشغيل عند الدخول"
 
 msgctxt "Nuvra"
 msgid "Close to tray"
-msgstr "إغلاق إلى شريط المهام"
+msgstr "إخفاء في منطقة الإعلام عند الإغلاق"
 
 msgctxt "Nuvra"
 msgid "Remember window"
-msgstr "تذكر النافذة"
+msgstr "تذكّر حجم النافذة وموضعها"
 
 msgctxt "Nuvra"
 msgid "Snap mini window"
-msgstr "تثبيت النافذة المصغرة"
+msgstr "محاذاة النافذة المصغرة مع الحافة"
 
 msgctxt "Nuvra"
 msgid "Mini on file hover"
@@ -521,15 +521,15 @@ msgstr "تحديد"
 
 msgctxt "Nuvra"
 msgid "Front"
-msgstr "للأمام"
+msgstr "إحضار إلى المقدمة"
 
 msgctxt "Nuvra"
 msgid "Back"
-msgstr "للخلف"
+msgstr "إرسال إلى الخلف"
 
 msgctxt "Nuvra"
 msgid "Hold for original"
-msgstr "اضغط مطولاً للأصل"
+msgstr "اضغط مطولًا لعرض الأصل"
 
 msgctxt "Nuvra"
 msgid "Disable the shortcut before changing its keys."
@@ -557,4 +557,80 @@ msgstr "لا توجد تحديثات"
 
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
-msgstr "تم التثبيت. أعد فتح Nuvra."
+msgstr "تم التثبيت. أعد فتح Nuvra لاستخدام الإصدار الجديد."
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "فرشاة"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "تحقق من التحديثات عند بدء التشغيل"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "تكرار"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "تعبئة"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "تجميع"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "قلم تمييز"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "الطبقات"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "تكبير"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "تصغير"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "العتامة"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "صفحة"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "لصق"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "ابدأ"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "فك التجميع"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "يتوفر تحديث"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "علامة مائية"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "نافذة"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "إخفاء تلقائي"

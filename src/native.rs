@@ -10,30 +10,36 @@ pub fn excluded(list: &str) -> bool {
     if list.trim().is_empty() {
         return false;
     }
+    let Some(name) = clipboard_owner() else {
+        return true;
+    };
+    list.split([',', ';'])
+        .any(|x| x.trim().eq_ignore_ascii_case(&name))
+}
+pub fn clipboard_owner() -> Option<String> {
     unsafe {
         let mut pid = 0;
         GetWindowThreadProcessId(GetClipboardOwner(), &mut pid);
         if pid == 0 {
-            return true;
+            return None;
         }
         let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
         if h.is_null() {
-            return true;
+            return None;
         }
         let mut buf = [0u16; 32768];
         let mut len = buf.len() as u32;
         let ok = QueryFullProcessImageNameW(h, 0, buf.as_mut_ptr(), &mut len);
         CloseHandle(h);
         if ok == 0 {
-            return true;
+            return None;
         }
         let path = String::from_utf16_lossy(&buf[..len as usize]);
         let name = Path::new(&path)
             .file_name()
             .unwrap_or_default()
             .to_string_lossy();
-        list.split([',', ';'])
-            .any(|x| x.trim().eq_ignore_ascii_case(&name))
+        Some(name.into_owned())
     }
 }
 
@@ -148,11 +154,48 @@ pub fn drag(paths: &[std::path::PathBuf]) -> windows::core::Result<()> {
     }
 }
 // Called only from the explicit Capture button after minimizing our own window.
-pub fn screen() -> Option<image::DynamicImage> {
+pub fn screen(mode: i32) -> Option<image::DynamicImage> {
     use windows_sys::Win32::Graphics::Gdi::*;
     unsafe {
-        let w = GetSystemMetrics(SM_CXSCREEN);
-        let h = GetSystemMetrics(SM_CYSCREEN);
+        let (x, y, w, h) = match mode {
+            1 => (
+                GetSystemMetrics(SM_XVIRTUALSCREEN),
+                GetSystemMetrics(SM_YVIRTUALSCREEN),
+                GetSystemMetrics(SM_CXVIRTUALSCREEN),
+                GetSystemMetrics(SM_CYVIRTUALSCREEN),
+            ),
+            2 => {
+                let hwnd = GetForegroundWindow();
+                let mut pid = 0;
+                GetWindowThreadProcessId(hwnd, &mut pid);
+                let mut rect = RECT::default();
+                if hwnd.is_null()
+                    || pid == std::process::id()
+                    || IsIconic(hwnd) != 0
+                    || GetWindowRect(hwnd, &mut rect) == 0
+                {
+                    return None;
+                }
+                let x = rect.left.max(GetSystemMetrics(SM_XVIRTUALSCREEN));
+                let y = rect.top.max(GetSystemMetrics(SM_YVIRTUALSCREEN));
+                (
+                    x,
+                    y,
+                    rect.right.min(
+                        GetSystemMetrics(SM_XVIRTUALSCREEN) + GetSystemMetrics(SM_CXVIRTUALSCREEN),
+                    ) - x,
+                    rect.bottom.min(
+                        GetSystemMetrics(SM_YVIRTUALSCREEN) + GetSystemMetrics(SM_CYVIRTUALSCREEN),
+                    ) - y,
+                )
+            }
+            _ => (
+                0,
+                0,
+                GetSystemMetrics(SM_CXSCREEN),
+                GetSystemMetrics(SM_CYSCREEN),
+            ),
+        };
         if w < 1 || h < 1 || w as i64 * h as i64 > 32_000_000 {
             return None;
         }
@@ -166,7 +209,7 @@ pub fn screen() -> Option<image::DynamicImage> {
         let mut ok = false;
         if !mem.is_null() && !bmp.is_null() {
             let old = SelectObject(mem, bmp);
-            let copied = BitBlt(mem, 0, 0, w, h, dc, 0, 0, SRCCOPY);
+            let copied = BitBlt(mem, 0, 0, w, h, dc, x, y, SRCCOPY);
             SelectObject(mem, old);
             let mut info = BITMAPINFO::default();
             info.bmiHeader = BITMAPINFOHEADER {

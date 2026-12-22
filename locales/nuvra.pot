@@ -28,6 +28,10 @@ msgid "Already added"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Always on top"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Animations"
 msgstr ""
 
@@ -40,11 +44,31 @@ msgid "Arrow"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Base64 decode"
 msgstr ""
 
 msgctxt "Nuvra"
 msgid "Base64 encode"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Brush"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -61,6 +85,10 @@ msgstr ""
 
 msgctxt "Nuvra"
 msgid "Characters"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Check at startup"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -88,6 +116,14 @@ msgid "Close"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Copied"
 msgstr ""
 
@@ -104,6 +140,10 @@ msgid "Copy paths"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Crop"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr ""
 
@@ -112,7 +152,15 @@ msgid "Delete"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Drop files here"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Duplicate"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -124,11 +172,19 @@ msgid "Empty"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Eraser"
 msgstr ""
 
 msgctxt "Nuvra"
 msgid "Expand"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -148,6 +204,10 @@ msgid "Files only"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Fill"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "First frame only. Metadata removed."
 msgstr ""
 
@@ -164,11 +224,31 @@ msgid "From clipboard"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Front"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Get update"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Grayscale"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Group"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -184,11 +264,27 @@ msgid "Hide to tray"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Highlight"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Images"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
 msgstr ""
 
 msgctxt "Nuvra"
@@ -204,6 +300,14 @@ msgid "Language"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Light"
 msgstr ""
 
@@ -212,11 +316,23 @@ msgid "Line"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Maximize"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Mini window"
 msgstr ""
 
 msgctxt "Nuvra"
 msgid "Minify JSON"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Minimize"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -244,6 +360,10 @@ msgid "No matches found"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "No updates available"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr ""
 
@@ -253,6 +373,10 @@ msgstr ""
 
 msgctxt "Nuvra"
 msgid "On"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Opacity"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -272,7 +396,15 @@ msgid "Output format"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Page"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Pan"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Paste"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -296,6 +428,10 @@ msgid "Pinned"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Private content skipped"
 msgstr ""
 
@@ -312,6 +448,10 @@ msgid "Quick tools"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Quit"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr ""
 
@@ -320,7 +460,15 @@ msgid "Rectangle"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Redact"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Redo"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Remember window"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -329,6 +477,10 @@ msgstr ""
 
 msgctxt "Nuvra"
 msgid "Reset"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Restart"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -360,6 +512,10 @@ msgid "Search history"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Select"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Session only"
 msgstr ""
 
@@ -368,7 +524,19 @@ msgid "Settings"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Size"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -380,7 +548,15 @@ msgid "Square crop"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Start"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Stash"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "System"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -396,6 +572,10 @@ msgid "Too large"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "UPPERCASE"
 msgstr ""
 
@@ -408,7 +588,19 @@ msgid "Undo"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Unique lines"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
 msgstr ""
 
 msgctxt "Nuvra"
@@ -416,7 +608,19 @@ msgid "Unpin"
 msgstr ""
 
 msgctxt "Nuvra"
+msgid "Update available"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Width"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Window"
 msgstr ""
 
 msgctxt "Nuvra"
@@ -425,4 +629,8 @@ msgstr ""
 
 msgctxt "Nuvra"
 msgid "lowercase"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
 msgstr ""

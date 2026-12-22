@@ -50,6 +50,21 @@ fn sensitive(text: &str) -> bool {
             .all(|c| c.is_ascii_digit() || c == '-' || c.is_whitespace()))
         || [
             "password",
+            "passphrase",
+            "one-time",
+            "otp:",
+            "otp=",
+            "x-api-key",
+            "sessionid=",
+            "access_token",
+            "refresh_token",
+            "client_secret",
+            "xoxb-",
+            "xoxp-",
+            "aws_secret",
+            "basic ",
+            "verification code",
+            "doğrulama kodu",
             "passwd",
             "parola",
             "şifre",
@@ -83,6 +98,7 @@ fn sensitive(text: &str) -> bool {
 
 #[derive(Default)]
 struct History {
+    capacity: usize,
     entries: Vec<Entry>,
     next: i32,
     #[cfg(windows)]
@@ -132,6 +148,8 @@ fn looks_like_code(s: &str) -> bool {
 }
 struct Entry {
     created: u64,
+    selected: bool,
+    owner: String,
     group: i32,
     key: i32,
     pinned: bool,
@@ -155,6 +173,8 @@ impl Entry {
         let link = Url::parse(text.trim()).is_ok_and(|u| matches!(u.scheme(), "http" | "https"));
         Ok(Self {
             created: now(),
+            selected: false,
+            owner: String::new(),
             group: 0,
             key: 0,
             pinned: false,
@@ -191,6 +211,8 @@ impl Entry {
         ));
         Ok(Self {
             created: now(),
+            selected: false,
+            owner: String::new(),
             group: 0,
             key: 0,
             pinned: false,
@@ -233,6 +255,11 @@ impl Entry {
 
 impl History {
     fn insert(&mut self, mut entry: Entry) -> &'static str {
+        let limit = if self.capacity == 0 {
+            LIMIT
+        } else {
+            self.capacity
+        };
         let items = &mut self.entries;
         if let Some(idx) = items.iter().position(|e| {
             e.text == entry.text
@@ -240,10 +267,11 @@ impl History {
         }) {
             let mut old = items.remove(idx);
             old.created = now();
+            old.owner = entry.owner;
             items.insert(0, old);
             return "This item is already in your history.";
         }
-        if items.iter().all(|e| e.pinned) && items.len() == LIMIT
+        if items.iter().all(|e| e.pinned) && items.len() >= limit
             || items
                 .iter()
                 .filter(|e| e.pinned)
@@ -254,7 +282,7 @@ impl History {
         {
             return "Unpin an item to make room.";
         }
-        while items.len() >= LIMIT
+        while items.len() >= limit
             || items.iter().map(Entry::size).sum::<usize>() + entry.size() > MAX_BYTES
         {
             if let Some(idx) = items.iter().rposition(|e| !e.pinned) {
@@ -310,12 +338,12 @@ impl History {
         if !file.exists() {
             return Ok(());
         }
-        if file.metadata()?.len() > 20 * 1024 * 1024 {
+        if file.metadata()?.len() > 80 * 1024 * 1024 {
             return Err(std::io::ErrorKind::InvalidData.into());
         }
         let bytes = crate::native::protect(&std::fs::read(file)?, false)?;
         let rows: Vec<(String, bool, i32, u64)> = serde_json::from_slice(&bytes)?;
-        for (s, p, g, t) in rows.into_iter().take(LIMIT).rev() {
+        for (s, p, g, t) in rows.into_iter().take(200).rev() {
             if let Ok(mut e) = Entry::text(s) {
                 e.created = t;
                 e.group = g.clamp(0, 3);
@@ -345,6 +373,8 @@ impl History {
                 show && (q.is_empty() || e.text.to_lowercase().contains(&q))
             })
             .map(|e| ClipboardRow {
+                checked: e.selected,
+                meta: metadata(e).into(),
                 key: e.key,
                 group: e.group,
                 swatch: swatch(&e.text).unwrap_or_default(),
@@ -362,6 +392,13 @@ impl History {
             })
             .collect();
         rows.sort_by_key(|r| !r.pinned);
+        if !self.entries.iter().any(|e| e.key == ui.get_inspected()) {
+            ui.set_inspected(0);
+            ui.set_detail("".into());
+            ui.set_large(Image::default());
+            ui.set_detail_meta("".into());
+        }
+        ui.set_checked(self.entries.iter().filter(|e| e.selected).count() as i32);
         ui.set_count(self.entries.len() as i32);
         ui.set_rows(Rc::new(VecModel::from(rows)).into());
     }
@@ -410,13 +447,78 @@ impl History {
             Err(arboard::Error::ContentNotAvailable) => return Ok(""),
             Err(_) => return Err("Could not read the clipboard. Try again."),
         };
+        #[cfg(windows)]
+        let entry = {
+            let mut e = entry;
+            e.owner = crate::native::clipboard_owner().unwrap_or_default();
+            e
+        };
         Ok(self.insert(entry))
     }
 }
 
+fn metadata(e: &Entry) -> String {
+    let date = chrono::DateTime::from_timestamp(e.created as i64, 0)
+        .map(|t| t.format("%d.%m.%Y  %H:%M UTC").to_string())
+        .unwrap_or_default();
+    let host = if e.kind == "Link" {
+        Url::parse(e.text.trim())
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_owned))
+            .unwrap_or_default()
+    } else {
+        String::new()
+    };
+    [date, e.owner.clone(), host]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join("   ·   ")
+}
+fn capacity(win: &AppWindow) -> usize {
+    [20, 40, 100, 200][win.get_capacity().clamp(0, 3) as usize]
+}
+impl History {
+    fn trim_to(&mut self, limit: usize) {
+        self.capacity = limit;
+        while self.entries.len() > limit {
+            let Some(i) = self.entries.iter().rposition(|e| !e.pinned) else {
+                break;
+            };
+            self.entries.remove(i);
+        }
+    }
+}
 pub fn setup(window: &AppWindow) {
     let state = Rc::new(RefCell::new(History::default()));
     let ui = window.global::<ClipboardBridge>();
+    state.borrow_mut().capacity = capacity(window);
+    let inspect = state.clone();
+    let owner = window.as_weak();
+    ui.on_inspect(move |key| {
+        let Some(w) = owner.upgrade() else { return };
+        let b = w.global::<ClipboardBridge>();
+        let h = inspect.borrow();
+        b.set_large(Image::default());
+        b.set_detail("".into());
+        if let Some(e) = h.entries.iter().find(|e| e.key == key) {
+            if let Some(im) = &e.image {
+                b.set_large(Image::from_rgba8(
+                    SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
+                        im.bytes.as_ref(),
+                        im.width as u32,
+                        im.height as u32,
+                    ),
+                ));
+            }
+            b.set_detail(e.text.as_str().into());
+            b.set_detail_meta(metadata(e).into());
+            b.set_inspected(key);
+        } else {
+            b.set_inspected(0);
+            b.set_detail_meta("".into());
+        }
+    });
     #[cfg(windows)]
     if window.get_encrypted() {
         let mut h = state.borrow_mut();
@@ -449,10 +551,13 @@ pub fn setup(window: &AppWindow) {
         let _keep = &sweep;
         if let Some(win) = weak.upgrade() {
             let mut h = persistence.borrow_mut();
+            h.trim_to(capacity(&win));
             h.expire(win.get_expire());
             h.render(&win);
             #[cfg(windows)]
-            if h.persist(win.get_encrypted()).is_err() {
+            if (win.get_encrypted() || win.get_clear_disk())
+                && h.persist(win.get_encrypted()).is_err()
+            {
                 win.set_pref_note("Could not save preferences.".into());
                 win.react(34);
             }
@@ -480,6 +585,83 @@ pub fn setup(window: &AppWindow) {
     let run = move |window: &AppWindow, action: &str, key: i32| {
         let mut data = state.borrow_mut();
         let message = match action {
+            "template" => {
+                let input = window
+                    .global::<ClipboardBridge>()
+                    .get_template()
+                    .to_string();
+                match Entry::text(input) {
+                    Ok(mut e) => {
+                        e.pinned = true;
+                        e.group = 3;
+                        let text = e.text.clone();
+                        let outcome = data.insert(e);
+                        if let Some(row) = data
+                            .entries
+                            .iter_mut()
+                            .find(|v| v.text == text && v.image.is_none())
+                        {
+                            row.pinned = true;
+                            row.group = 3;
+                            window.global::<ClipboardBridge>().set_template("".into());
+                        }
+                        outcome
+                    }
+                    Err(err) => err,
+                }
+            }
+            "bulk" => match key {
+                0 => {
+                    for e in &mut data.entries {
+                        e.selected = false;
+                    }
+                    ""
+                }
+                1 => {
+                    for e in &mut data.entries {
+                        if e.selected {
+                            e.pinned = true;
+                            e.selected = false;
+                        }
+                    }
+                    "Item pinned."
+                }
+                2 => {
+                    data.entries.retain(|e| !e.selected);
+                    "Item deleted."
+                }
+                3 => {
+                    let lines = data
+                        .entries
+                        .iter()
+                        .filter(|e| e.selected)
+                        .collect::<Vec<_>>();
+                    if lines.is_empty() || lines.iter().any(|e| e.image.is_some()) {
+                        return "Invalid selection";
+                    }
+                    let text = lines
+                        .iter()
+                        .map(|e| e.text.as_str())
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    if Clipboard::new()
+                        .and_then(|mut c| {
+                            let writer = c.set();
+                            #[cfg(windows)]
+                            let writer = {
+                                use arboard::SetExtWindows;
+                                writer.exclude_from_monitoring()
+                            };
+                            writer.text(text)
+                        })
+                        .is_err()
+                    {
+                        return "Could not copy to the clipboard.";
+                    }
+                    "Copied to clipboard."
+                }
+                _ => "",
+            },
             "start" => {
                 #[cfg(windows)]
                 {
@@ -517,12 +699,22 @@ pub fn setup(window: &AppWindow) {
                 data.entries.retain(|e| e.pinned);
                 "Unpinned clips removed."
             }
-            "refresh" => "",
+            "refresh" => {
+                // A filter change must never leave invisible items queued for deletion.
+                for e in &mut data.entries {
+                    e.selected = false;
+                }
+                ""
+            }
             _ => {
                 let Some(i) = data.entries.iter().position(|e| e.key == key) else {
                     return "";
                 };
                 match action {
+                    "check" => {
+                        data.entries[i].selected = !data.entries[i].selected;
+                        ""
+                    }
                     "pin" => {
                         let e = &mut data.entries[i];
                         e.pinned = !e.pinned;
@@ -567,7 +759,10 @@ pub fn setup(window: &AppWindow) {
         if action != "tick" || !message.is_empty() {
             data.render(window);
             #[cfg(windows)]
-            if action != "refresh" && window.get_encrypted() && data.persist(true).is_err() {
+            if !matches!(action, "refresh" | "check" | "start" | "copy" | "paste")
+                && window.get_encrypted()
+                && data.persist(true).is_err()
+            {
                 return "Could not save preferences.";
             }
         }
@@ -636,12 +831,36 @@ pub fn setup(window: &AppWindow) {
     ui.on_group(move |k| h("group", k));
     let h = handle.clone();
     ui.on_paste_entry(move |k| h("paste", k));
+    let h = handle.clone();
+    ui.on_check(move |k| h("check", k));
+    let h = handle.clone();
+    ui.on_bulk(move |k| h("bulk", k));
+    let h = handle.clone();
+    ui.on_add_template(move || h("template", 0));
     ui.on_remove_entry(move |k| handle("remove", k));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn link_preview_is_local() {
+        let mut e = Entry::text("https://example.org/a".into()).unwrap();
+        e.created = 0;
+        assert_eq!(metadata(&e), "01.01.1970  00:00 UTC   ·   example.org");
+    }
+    #[test]
+    fn capacity_preserves_pins() {
+        let mut h = History::default();
+        for i in 0..35 {
+            h.insert(Entry::text(format!("text {i}")).unwrap());
+        }
+        h.entries[34].pinned = true;
+        h.trim_to(20);
+        assert_eq!(h.entries.len(), 20);
+        assert!(h.entries.last().unwrap().pinned);
+        assert!(sensitive("verification code 1234"));
+    }
     #[test]
     fn colors_code_and_expiration() {
         assert_eq!(swatch("#aB1").unwrap().green(), 187);

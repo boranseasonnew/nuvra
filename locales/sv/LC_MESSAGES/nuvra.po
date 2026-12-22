@@ -558,3 +558,79 @@ msgstr "Inga uppdateringar"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "Installerad. Öppna Nuvra igen."
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "Pensel"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "Sök efter uppdateringar vid start"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "Duplicera"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "Fyllning"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "Gruppera"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "Överstrykningspenna"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "Lager"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "Maximera"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "Minimera"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "Opacitet"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "Sida"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "Klistra in"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "Starta om"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "Kom igång"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "Dela upp"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "Uppdatering tillgänglig"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "Vattenstämpel"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "Fönster"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "Dölj automatiskt"

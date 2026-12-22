@@ -60,7 +60,11 @@ export component Glyph inherits Rectangle {
             "M12 5V19M5 12L12 19L19 12M4 22H20",
             "M4 20L20 4M6 4H20V18",
             "M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14H16M12 10V18",
-            "M4 4H20V20H4ZM12 4V20M4 12H20M8 4V20M16 4V20M4 8H20M4 16H20"
+            "M4 4H20V20H4ZM12 4V20M4 12H20M8 4V20M16 4V20M4 8H20M4 16H20",
+            "M15 3L21 9L18 12L12 6ZM14 8L4 18L3 21L6 20L16 10",
+            "M5 12H19",
+            "M5 5H19V19H5Z",
+            "M6 6L18 18M6 18L18 6"
         ][root.idx];
     }
 }
@@ -79,9 +83,9 @@ export component IconButton inherits Rectangle {
     accessible-label: label;
     accessible-action-default => { if root.available { root.pressed(); } }
     opacity: available ? 1 : 0.36;
-    background: area.pressed ? Theme.ce4a477 : active ? Theme.cffdec2 : area.has-hover || focus.has-focus ? Theme.ceee9e5 : transparent;
+    background: icon==57 && area.has-hover ? #c64b47 : area.pressed ? Theme.ce4a477 : active ? Theme.cffdec2 : area.has-hover || focus.has-focus ? Theme.ceee9e5 : transparent;
     animate background {duration: Theme.motion ? 130ms : 0ms;}
-    Glyph {idx:root.icon;ink:root.active ? Theme.c99512a : Theme.c392923;}
+    Glyph {idx:root.icon;ink:root.icon==57 && area.has-hover ? white : root.active ? Theme.c99512a : Theme.c392923;}
     focus:=FocusScope {
         enabled:root.available;
         key-pressed(e)=>{if e.text==Key.Return || e.text==" " {root.pressed();return accept;} return reject;}

@@ -558,3 +558,79 @@ msgstr "Žádné aktualizace"
 msgctxt "Nuvra"
 msgid "Installed. Reopen Nuvra to use the new version."
 msgstr "Nainstalováno. Spusťte Nuvru znovu."
+
+msgctxt "Nuvra"
+msgid "Brush"
+msgstr "Štětec"
+
+msgctxt "Nuvra"
+msgid "Check at startup"
+msgstr "Při spuštění vyhledat aktualizace"
+
+msgctxt "Nuvra"
+msgid "Duplicate"
+msgstr "Duplikovat"
+
+msgctxt "Nuvra"
+msgid "Fill"
+msgstr "Výplň"
+
+msgctxt "Nuvra"
+msgid "Group"
+msgstr "Seskupit"
+
+msgctxt "Nuvra"
+msgid "Highlight"
+msgstr "Zvýrazňovač"
+
+msgctxt "Nuvra"
+msgid "Layers"
+msgstr "Vrstvy"
+
+msgctxt "Nuvra"
+msgid "Maximize"
+msgstr "Maximalizovat"
+
+msgctxt "Nuvra"
+msgid "Minimize"
+msgstr "Minimalizovat"
+
+msgctxt "Nuvra"
+msgid "Opacity"
+msgstr "Krytí"
+
+msgctxt "Nuvra"
+msgid "Page"
+msgstr "Strana"
+
+msgctxt "Nuvra"
+msgid "Paste"
+msgstr "Vložit"
+
+msgctxt "Nuvra"
+msgid "Restart"
+msgstr "Restartovat"
+
+msgctxt "Nuvra"
+msgid "Start"
+msgstr "Začít"
+
+msgctxt "Nuvra"
+msgid "Ungroup"
+msgstr "Oddělit"
+
+msgctxt "Nuvra"
+msgid "Update available"
+msgstr "Je dostupná aktualizace"
+
+msgctxt "Nuvra"
+msgid "Watermark"
+msgstr "Vodoznak"
+
+msgctxt "Nuvra"
+msgid "Window"
+msgstr "Okno"
+
+msgctxt "Nuvra"
+msgid "Auto-hide"
+msgstr "Skrýt"

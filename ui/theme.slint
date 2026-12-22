@@ -2,9 +2,12 @@ export global Theme {
     out property <string> heading:locale>=14 ? "" : "Manrope";
     in-out property <int> locale;
     pure callback translate(string,[string])->string;
-    out property <[string]> terms:[@tr("Nuvra" => "Saved"),@tr("Nuvra" => "Copied"),@tr("Nuvra" => "Failed"),@tr("Nuvra" => "Already added"),@tr("Nuvra" => "Empty"),@tr("Nuvra" => "Invalid input"),@tr("Nuvra" => "Unavailable"),@tr("Nuvra" => "Too large"),@tr("Nuvra" => "Private content skipped"),@tr("Nuvra" => "Characters"),@tr("Nuvra" => "Words"),@tr("Nuvra" => "Text"),@tr("Nuvra" => "No matches found"),@tr("Nuvra" => "Copy"),@tr("Nuvra" => "Paste image"),@tr("Nuvra" => "Pinned"),@tr("Nuvra" => "Unpin"),@tr("Nuvra" => "Session only"),@tr("Nuvra" => "Off"),@tr("Nuvra" => "First frame only. Metadata removed."),@tr("Nuvra" => "File already exists"),@tr("Nuvra" => "Files only"),@tr("Nuvra" => "Copy files"),@tr("Nuvra" => "Clipboard"),@tr("Nuvra" => "Capture"),@tr("Nuvra" => "Language"),@tr("Nuvra" => "Encrypted text history")];
+    out property <[string]> terms:[@tr("Nuvra" => "Saved"),@tr("Nuvra" => "Copied"),@tr("Nuvra" => "Failed"),@tr("Nuvra" => "Already added"),@tr("Nuvra" => "Empty"),@tr("Nuvra" => "Invalid input"),@tr("Nuvra" => "Unavailable"),@tr("Nuvra" => "Too large"),@tr("Nuvra" => "Private content skipped"),@tr("Nuvra" => "Characters"),@tr("Nuvra" => "Words"),@tr("Nuvra" => "Text"),@tr("Nuvra" => "No matches found"),@tr("Nuvra" => "Copy"),@tr("Nuvra" => "Paste image"),@tr("Nuvra" => "Pinned"),@tr("Nuvra" => "Unpin"),@tr("Nuvra" => "Session only"),@tr("Nuvra" => "Off"),@tr("Nuvra" => "First frame only. Metadata removed."),@tr("Nuvra" => "File already exists"),@tr("Nuvra" => "Files only"),@tr("Nuvra" => "Copy files"),@tr("Nuvra" => "Clipboard"),@tr("Nuvra" => "Capture"),@tr("Nuvra" => "Language"),@tr("Nuvra" => "Encrypted text history"),@tr("Nuvra" => "Hold for original")];
     public pure function status(s:string)->string {return locale==0 ? s : translate(s,terms);}
 
+    in-out property <bool> sleepy;
+    in-out property <float> gaze-x;
+    in-out property <float> gaze-y;
     in-out property <int> mood:-1;
     in-out property <float> beat;
     in-out property <length> screen:1130px;

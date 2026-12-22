@@ -1,9 +1,16 @@
 import { IconButton } from "icons.slint";
 import { Theme } from "theme.slint";
-import { LineEdit } from "std-widgets.slint";
+import { LineEdit, ListView } from "std-widgets.slint";
 
 export global CanvasBridge {
     in-out property <int> count;
+    in-out property <int> page: 1;
+    in-out property <int> pages: 1;
+    in-out property <[int]> layers;
+    in-out property <bool> filled;
+    in-out property <int> alpha: 100;
+    in-out property <bool> copied;
+    callback wheel(float,float,bool);
     in-out property <bool> grid:true;in-out property <bool> align:true;
     out property <string> replace-warning:@tr("Nuvra" => "Opening a project clears the current canvas and undo history. Continue?");
     in-out property <bool> hand;
@@ -49,6 +56,7 @@ component Chip inherits Rectangle {
 
 export component CanvasPage inherits Rectangle {
     in-out property <string> status;
+    private property <bool> panel;
     private property <int> tool: 0;
     private property <color> ink: #392923;
     private property <int> thickness: 5;
@@ -56,7 +64,7 @@ export component CanvasPage inherits Rectangle {
     background: Theme.cfaf7f3;
     VerticalLayout {
         padding: 18px;
-        spacing: 12px;
+        spacing: 7px;
         HorizontalLayout {
             height: 34px;
             spacing: 4px;
@@ -101,6 +109,8 @@ export component CanvasPage inherits Rectangle {
                     pressed => { root.tool = i; }
                 }
                 IconButton {side:34px;icon:38;label:@tr("Nuvra" => "Text")+" / "+@tr("Nuvra" => "Note");active:root.tool==11;pressed=>{root.tool=11;CanvasBridge.selected=-1;}}
+                Chip { label:@tr("Nuvra" => "Brush");active:root.tool==18;select=>{root.tool=18;} }
+                Chip { label:@tr("Nuvra" => "Highlight");active:root.tool==19;select=>{root.tool=19;} }
                 Rectangle { horizontal-stretch: 1; }
                 for swatch in [#392923, #d55645, #ed9142, #ebc039, #35806c, #477ac4, #955bb4, #d85e92]: Rectangle {
                     width: 29px;
@@ -139,16 +149,34 @@ export component CanvasPage inherits Rectangle {
             LineEdit {enabled:CanvasBridge.selected>=0;text <=> CanvasBridge.lettering;accepted(s)=>{if CanvasBridge.selected>=0 {CanvasBridge.revise();}}}
             IconButton {side:34px;icon:33;label:@tr("Nuvra" => "Save");available:CanvasBridge.selected>=0;pressed=>{CanvasBridge.revise();}}
         }
-        if root.tool==12: HorizontalLayout {
-            height:42px;spacing:8px;alignment:center;
+        HorizontalLayout {
+            height:34px;spacing:4px;
+            Chip {label:"‹"; available:CanvasBridge.page>1;select=>{CanvasBridge.action(30);}}
+            Text {text:@tr("Nuvra" => "Page")+" "+CanvasBridge.page+" / "+CanvasBridge.pages;color:Theme.c392923;vertical-alignment:center;font-size:13px;}
+            Chip {label:"›"; available:CanvasBridge.page<CanvasBridge.pages;select=>{CanvasBridge.action(31);}}
+            Chip {label:"+"; available:CanvasBridge.pages<64;select=>{CanvasBridge.action(32);}}
+            Rectangle {horizontal-stretch:1;}
+            Chip {label:@tr("Nuvra" => "Fill");active:CanvasBridge.filled;select=>{CanvasBridge.filled=!CanvasBridge.filled;if root.tool==12 || root.tool==7 {CanvasBridge.action(24);}}}
+            Chip {label:@tr("Nuvra" => "Opacity")+"  "+CanvasBridge.alpha+"%";select=>{CanvasBridge.alpha=CanvasBridge.alpha<=25?100:CanvasBridge.alpha - 25;if root.tool==12 || root.tool==7 {CanvasBridge.action(25);}}}
+            Chip {label:@tr("Nuvra" => "Layers");active:root.panel;select=>{root.panel=!root.panel;}}
+        }
+        if root.tool==12 || root.tool==7: HorizontalLayout {
+            height:36px;spacing:2px;alignment:center;
             Text {text:CanvasBridge.count+"  ×";color:Theme.c392923;}
             for name[i] in [@tr("Nuvra" => "Delete"),@tr("Nuvra" => "Front"),@tr("Nuvra" => "Back"),"+","−",@tr("Nuvra" => "Arrow")]:IconButton {
                 icon:[14,49,50,35,36,51][i];label:name;available:i==5?CanvasBridge.count==2:CanvasBridge.count>0;
                 pressed=>{CanvasBridge.action(i+12);}
             }
+            for title[j] in [@tr("Nuvra" => "Group"),@tr("Nuvra" => "Ungroup"),@tr("Nuvra" => "Copy"),@tr("Nuvra" => "Paste"),@tr("Nuvra" => "Duplicate"),@tr("Nuvra" => "Rotate")]: Chip {
+                label:title;
+                available:j==3?CanvasBridge.copied:j==0?CanvasBridge.count>1:CanvasBridge.count>0;
+                select=>{CanvasBridge.action(18+j);}
+            }
         }
+        HorizontalLayout {
+        spacing:6px;
         board := Rectangle { min-height: 180px; preferred-height: 360px; min-width: 320px; preferred-width: 640px;
-            vertical-stretch: 1;
+            vertical-stretch: 1; horizontal-stretch:1;
             background: Theme.cf0e9e2;
             border-radius: 14px;
             paper := Rectangle {
@@ -164,15 +192,33 @@ export component CanvasPage inherits Rectangle {
                     source: CanvasBridge.paper;
                     image-fit: fill;
                 }
+                shortcuts := FocusScope {
+                    key-pressed(ev) => {
+                        if ev.text==Key.Delete { CanvasBridge.action(12);return accept; }
+                        if ev.modifiers.control && !ev.modifiers.shift {
+                            if ev.text=="c" { CanvasBridge.action(20);return accept; }
+                            if ev.text=="v" { root.tool=7;CanvasBridge.action(21);return accept; }
+                            if ev.text=="d" { root.tool=7;CanvasBridge.action(22);return accept; }
+                            if ev.text=="g" { CanvasBridge.action(18);return accept; }
+                            if ev.text=="z" { CanvasBridge.action(0);return accept; }
+                            if ev.text=="y" { CanvasBridge.action(1);return accept; }
+                        }
+                        return reject;
+                    }
+                }
                 pad := TouchArea {
                     mouse-cursor: crosshair;
                     function send(phase: int) {
                         CanvasBridge.draw(phase, self.mouse-x / self.width, self.mouse-y / self.height,
                             root.tool, root.ink, (root.tool == 6 || root.tool == 9) ? root.text-size : root.thickness);
                     }
+                    scroll-event(e) => {
+                        if e.delta-y != 0px { CanvasBridge.wheel(self.mouse-x/self.width,self.mouse-y/self.height,e.delta-y>0px); }
+                        return accept;
+                    }
                     pointer-event(e) => {
                         if e.button == PointerEventButton.left {
-                            if e.kind == PointerEventKind.down { self.send(0); }
+                            if e.kind == PointerEventKind.down { shortcuts.focus();self.send(0); }
                             if e.kind == PointerEventKind.up { self.send(2); }
                         }
                         if e.kind == PointerEventKind.cancel { self.send(3); }
@@ -180,6 +226,20 @@ export component CanvasPage inherits Rectangle {
                     moved => { if self.pressed { self.send(1); } }
                 }
             }
+        }
+        if root.panel: Rectangle {
+            width:145px;
+            background:Theme.cfffdfb;
+            border-radius:12px;
+            ListView {
+                for kind[i] in CanvasBridge.layers: Chip {
+                    width:100%;
+                    active:kind<0;
+                    label:(CanvasBridge.layers.length - i)+"  "+[@tr("Nuvra" => "Pen"),@tr("Nuvra" => "Line"),@tr("Nuvra" => "Rectangle"),@tr("Nuvra" => "Ellipse"),@tr("Nuvra" => "Arrow"),@tr("Nuvra" => "Eraser"),@tr("Nuvra" => "Text"),"","",@tr("Nuvra" => "Note"),"PNG","","","","","","","",@tr("Nuvra" => "Brush"),@tr("Nuvra" => "Highlight")][abs(kind) - 1];
+                    select=>{root.tool=7; CanvasBridge.action(100+i);}
+                }
+            }
+        }
         }
         HorizontalLayout {
             height: 34px;
