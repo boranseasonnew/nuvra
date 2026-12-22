@@ -31,7 +31,24 @@ fn system_font() -> Option<&'static fontdue::Font> {
     .as_ref()
 }
 
+fn typeface(hand: bool) -> Option<&'static fontdue::Font> {
+    static HAND: std::sync::OnceLock<Option<fontdue::Font>> = std::sync::OnceLock::new();
+    if !hand {
+        return system_font();
+    }
+    HAND.get_or_init(|| {
+        let dir = std::path::PathBuf::from(std::env::var_os("WINDIR")?).join("Fonts");
+        ["comic.ttf", "LHANDW.TTF"].iter().find_map(|p| {
+            fontdue::Font::from_bytes(std::fs::read(dir.join(p)).ok()?, Default::default()).ok()
+        })
+    })
+    .as_ref()
+    .or_else(system_font)
+}
+#[derive(Clone)]
 struct Mark {
+    hand: bool,
+    target: Option<usize>,
     label: String,
     tool: i32,
     color: Color,
@@ -42,12 +59,14 @@ struct Mark {
 impl Mark {
     fn render_label(&self, surface: &mut Pixmap, x: f32, y: f32) {
         use fontdue::layout::{CoordinateSystem, Layout, LayoutSettings, TextStyle};
-        let Some(font) = system_font() else { return };
+        let Some(font) = typeface(self.hand) else {
+            return;
+        };
         let mut layout = Layout::new(CoordinateSystem::PositiveYDown);
         layout.reset(&LayoutSettings {
             x,
             y,
-            max_width: Some((W as f32 - x).max(1.)),
+            max_width: None,
             ..Default::default()
         });
         layout.append(&[font], &TextStyle::new(&self.label, self.width, 0));
@@ -55,7 +74,11 @@ impl Mark {
         let channels = [color.red(), color.green(), color.blue()];
         let data = surface.data_mut();
         for glyph in layout.glyphs() {
-            if glyph.y >= H as f32 {
+            if glyph.y >= H as f32
+                || glyph.y + (glyph.height as f32) < 0.
+                || glyph.x >= W as f32
+                || glyph.x + (glyph.width as f32) < 0.
+            {
                 continue;
             }
             let (metrics, mask) = font.rasterize_config(glyph.key);
@@ -139,39 +162,247 @@ impl Mark {
 // Keep vector commands for undo. None represents a reversible clear.
 #[derive(Default)]
 struct Drawing {
+    offset: Point,
+    zoom_steps: i32,
+    anchor: Option<Point>,
     history: Vec<Option<Mark>>,
     future: Vec<Option<Mark>>,
     draft: Option<Mark>,
     cache: Option<Pixmap>,
 }
 
+// The project stores the current vector scene, never undone or cleared marks.
+type StoredMark = (i32, [u8; 3], f32, bool, String, Vec<Point>);
+type Project = (String, Point, i32, Vec<StoredMark>);
+const MAX_DOC: usize = 16 * 1024 * 1024;
 impl Drawing {
-    fn preview(&mut self) -> Pixmap {
-        let base = self.cache.get_or_insert_with(|| {
-            let mut surface = Pixmap::new(W, H).unwrap();
-            surface.fill(Color::WHITE);
-            let start = self
-                .history
-                .iter()
-                .rposition(Option::is_none)
-                .map_or(0, |i| i + 1);
-            for mark in self.history[start..].iter().flatten() {
-                mark.render(&mut surface);
+    fn encode(&self) -> Result<Vec<u8>, String> {
+        let mut objects = Vec::new();
+        for (_, m) in self.scene() {
+            let c = m.color.to_color_u8();
+            let points = m
+                .points
+                .into_iter()
+                .map(|p| self.world(p))
+                .collect::<Vec<_>>();
+            objects.push((
+                m.tool,
+                [c.red(), c.green(), c.blue()],
+                m.width / self.scale(),
+                m.hand,
+                m.label,
+                points,
+            ));
+        }
+        let data = serde_json::to_vec(&("nuvra/1", self.offset, self.zoom_steps, objects))
+            .map_err(|e| e.to_string())?;
+        Self::decode(&data)?;
+        Ok(data)
+    }
+    fn decode(data: &[u8]) -> Result<Self, String> {
+        if data.len() > MAX_DOC {
+            return Err("Project exceeds 16 MiB.".into());
+        }
+        let (format, offset, zoom_steps, objects): Project =
+            serde_json::from_slice(data).map_err(|_| "Invalid Nuvra project.")?;
+        let valid = |(x, y): Point| x.abs() < 10_000_000. && y.abs() < 10_000_000.;
+        if format != "nuvra/1"
+            || !valid(offset)
+            || !(-6..=6).contains(&zoom_steps)
+            || objects.len() > 10_000
+        {
+            return Err("Unsupported project or view.".into());
+        }
+        let mut drawing = Self {
+            offset,
+            zoom_steps,
+            ..Default::default()
+        };
+        for (tool, [r, g, b], width, hand, label, points) in objects {
+            if !(0..=6).contains(&tool)
+                || !(0.5..=80.).contains(&width)
+                || label.chars().count() > 512
+                || points.is_empty()
+                || !points.iter().copied().all(valid)
+            {
+                return Err("Invalid drawing object.".into());
             }
-            surface
-        });
-        let mut surface = base.clone();
-        if let Some(mark) = &self.draft {
-            mark.render(&mut surface);
+            drawing.history.push(Some(Mark {
+                target: None,
+                tool,
+                hand,
+                label,
+                color: Color::from_rgba8(r, g, b, 255),
+                width,
+                points,
+            }));
+        }
+        Ok(drawing)
+    }
+    fn file_action(&mut self, save: bool) -> Result<String, String> {
+        use std::io::{Read, Write};
+        let dialog = rfd::FileDialog::new().add_filter("Nuvra Canvas", &["nuvra"]);
+        if save {
+            let Some(file) = dialog.set_file_name("Sketch.nuvra").save_file() else {
+                return Ok(String::new());
+            };
+            if !file
+                .extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("nuvra"))
+            {
+                return Err("Use a .nuvra filename.".into());
+            }
+            let data = self.encode()?;
+            let mut f = std::fs::File::create_new(&file)
+                .map_err(|_| "Choose a new file name in a writable folder.")?;
+            f.write_all(&data)
+                .and_then(|_| f.sync_all())
+                .map_err(|_| "Saving failed. Check disk space.")?;
+            Ok("Saved editable project.".into())
+        } else {
+            let Some(file) = dialog.pick_file() else {
+                return Ok(String::new());
+            };
+            let mut bytes = Vec::new();
+            std::fs::File::open(file)
+                .and_then(|f| f.take(MAX_DOC as u64 + 1).read_to_end(&mut bytes))
+                .map_err(|_| "Could not read the project.")?;
+            let incoming = Self::decode(&bytes)?;
+            if !self.history.is_empty() || !self.future.is_empty() {
+                let choice=rfd::MessageDialog::new().set_title("Replace canvas?").set_description("Opening this project will discard the current canvas and undo history. Save first if you need a copy.").set_buttons(rfd::MessageButtons::OkCancel).show();
+                if choice != rfd::MessageDialogResult::Ok {
+                    return Ok(String::new());
+                }
+            }
+            *self = incoming;
+            Ok("Project opened.".into())
+        }
+    }
+
+    fn scale(&self) -> f32 {
+        1.25_f32.powi(self.zoom_steps)
+    }
+    fn world(&self, p: Point) -> Point {
+        (
+            (p.0 - self.offset.0) / self.scale(),
+            (p.1 - self.offset.1) / self.scale(),
+        )
+    }
+    fn zoom(&mut self, op: i32) {
+        let center = self.world((640., 360.));
+        if op == 6 {
+            self.offset = (0., 0.);
+            self.zoom_steps = 0;
+        } else {
+            self.zoom_steps = (self.zoom_steps + if op == 5 { 1 } else { -1 }).clamp(-6, 6);
+            self.offset = (
+                640. - center.0 * self.scale(),
+                360. - center.1 * self.scale(),
+            );
+        }
+        self.cache = None;
+    }
+    fn scene(&self) -> Vec<(usize, Mark)> {
+        let start = self
+            .history
+            .iter()
+            .rposition(Option::is_none)
+            .map_or(0, |i| i + 1);
+        let mut items = Vec::new();
+        let mut shifts = std::collections::HashMap::new();
+        for (i, m) in self
+            .history
+            .iter()
+            .enumerate()
+            .skip(start)
+            .filter_map(|(i, m)| m.as_ref().map(|m| (i, m)))
+            .chain(self.draft.as_ref().map(|m| (self.history.len(), m)))
+        {
+            if let Some(idx) = m.target {
+                let delta = shifts.entry(idx).or_insert((0., 0.));
+                let end = m.points.last().unwrap();
+                delta.0 += end.0 - m.points[0].0;
+                delta.1 += end.1 - m.points[0].1;
+            } else {
+                items.push((i, m.clone()));
+            }
+        }
+        let z = self.scale();
+        for (i, m) in &mut items {
+            let d = shifts.get(i).copied().unwrap_or_default();
+            for p in &mut m.points {
+                *p = (
+                    (p.0 + d.0) * z + self.offset.0,
+                    (p.1 + d.1) * z + self.offset.1,
+                );
+            }
+            m.width *= z;
+        }
+        items
+    }
+    fn hit(&self, p: Point) -> Option<usize> {
+        self.scene().into_iter().rev().find_map(|(i, m)| {
+            if m.tool == 5 {
+                return None;
+            }
+            let (mut x, mut y) = m.points[0];
+            let (mut a, mut b) = (x, y);
+            for &(u, v) in &m.points {
+                x = x.min(u);
+                y = y.min(v);
+                a = a.max(u);
+                b = b.max(v);
+            }
+            if m.tool == 6 {
+                a += m.width * 0.65 * m.label.chars().count() as f32;
+                b += m.width * 1.4;
+            }
+            let r = 8. + m.width.min(12.) / 2.;
+            (p.0 >= x - r && p.0 <= a + r && p.1 >= y - r && p.1 <= b + r).then_some(i)
+        })
+    }
+    fn preview(&mut self) -> Pixmap {
+        if self.draft.is_none()
+            && let Some(base) = &self.cache
+        {
+            return base.clone();
+        }
+        let mut surface = Pixmap::new(W, H).unwrap();
+        surface.fill(Color::WHITE);
+        for (_, m) in self.scene() {
+            m.render(&mut surface);
+        }
+        if self.draft.is_none() {
+            self.cache = Some(surface.clone());
         }
         surface
     }
-
     fn pointer(&mut self, phase: i32, pos: Point, tool: i32, color: Color, width: f32) {
+        if tool == 8 {
+            if phase == 0 {
+                self.anchor = Some(pos);
+            }
+            if let Some(last) = self.anchor {
+                self.offset.0 += pos.0 - last.0;
+                self.offset.1 += pos.1 - last.1;
+                self.cache = None;
+                self.anchor = if phase <= 1 { Some(pos) } else { None };
+            }
+            return;
+        }
+        let target = if tool == 7 && phase == 0 {
+            let Some(i) = self.hit(pos) else { return };
+            Some(i)
+        } else {
+            None
+        };
+        let pos = self.world(pos);
         match phase {
             0 => {
                 self.draft = Some(Mark {
                     label: String::new(),
+                    hand: false,
+                    target,
                     tool,
                     color,
                     width,
@@ -224,6 +455,7 @@ impl Drawing {
         let surface = self.preview();
         let pixels = SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(surface.data(), W, H);
         bridge.set_paper(Image::from_rgba8_premultiplied(pixels));
+        bridge.set_zoom((self.scale() * 100.).round() as i32);
         bridge.set_can_undo(!self.history.is_empty());
         bridge.set_can_redo(!self.future.is_empty());
         bridge.set_notice("".into());
@@ -257,13 +489,14 @@ pub fn setup(window: &AppWindow) {
                 return;
             }
         }
-        if phase != 0 && drawing.draft.is_none() {
+        if phase != 0 && tool != 8 && drawing.draft.is_none() {
             return;
         }
         drawing.pointer(phase, pos, tool, color, width);
         if phase == 0 && tool == 6 {
             if let Some(mark) = drawing.draft.as_mut() {
                 mark.label = label.to_string();
+                mark.hand = bridge.get_hand();
             }
         }
         drawing.show(&window);
@@ -271,7 +504,14 @@ pub fn setup(window: &AppWindow) {
     let weak = window.as_weak();
     bridge.on_action(move |op| {
         let Some(window) = weak.upgrade() else { return };
-        if op == 3 {
+        if op == 7 || op == 8 {
+            let Ok(mut drawing) = state.try_borrow_mut() else {
+                return;
+            };
+            let message = drawing.file_action(op == 7).unwrap_or_else(|e| e);
+            drawing.show(&window);
+            window.global::<CanvasBridge>().set_notice(message.into());
+        } else if op == 3 {
             let Some(path) = rfd::FileDialog::new()
                 .add_filter("PNG", &["png"])
                 .set_file_name("Nuvra.png")
@@ -293,7 +533,11 @@ pub fn setup(window: &AppWindow) {
             window.global::<CanvasBridge>().set_notice(result.into());
         } else {
             let mut drawing = state.borrow_mut();
-            drawing.edit(op);
+            if op >= 4 {
+                drawing.zoom(op);
+            } else {
+                drawing.edit(op);
+            }
             drawing.show(&window);
         }
     });
@@ -302,6 +546,36 @@ pub fn setup(window: &AppWindow) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn move_undo_pan_zoom() {
+        let mut d = Drawing::default();
+        drag(&mut d, 2);
+        let orig = d.preview();
+        d.pointer(0, (60., 60.), 7, Color::BLACK, 1.);
+        d.pointer(2, (160., 60.), 7, Color::BLACK, 1.);
+        assert!(d.preview() != orig);
+        d.edit(0);
+        assert!(d.preview() == orig);
+        d.zoom(5);
+        assert_eq!(d.world((640., 360.)), (640., 360.));
+        d.pointer(0, (10., 10.), 8, Color::BLACK, 1.);
+        d.pointer(2, (30., 10.), 8, Color::BLACK, 1.);
+        assert!(d.preview() != orig);
+        d.zoom(6);
+        assert!(d.preview() == orig);
+    }
+    #[test]
+    fn project_round_trip() {
+        let mut d = Drawing::default();
+        drag(&mut d, 1);
+        d.edit(2);
+        drag(&mut d, 2);
+        d.zoom(5);
+        let mut loaded = Drawing::decode(&d.encode().unwrap()).unwrap();
+        assert_eq!(loaded.history.len(), 1);
+        assert!(d.preview() == loaded.preview());
+        assert!(Drawing::decode(br#"["nuvra/1",[0,0],0,[[0,[0,0,0],1,false,"",[]]]]"#).is_err());
+    }
     fn drag(d: &mut Drawing, tool: i32) {
         for phase in 0..3 {
             d.pointer(

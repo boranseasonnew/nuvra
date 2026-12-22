@@ -1,3 +1,4 @@
+import { Theme } from "theme.slint";
 import { LineEdit, TextEdit } from "std-widgets.slint";
 
 export global ToolsBridge {
@@ -30,14 +31,14 @@ export component Action inherits Rectangle {
     min-width: caption.preferred-width + 18px;
     horizontal-stretch: 1;
     border-radius: 10px;
-    background: !available ? #eee9e5 : area.pressed ? #e4a477 : active ? #f2b183 : area.has-hover ? #ffe7d5 : #fffdfb;
+    background: !available ? Theme.ceee9e5 : area.pressed ? Theme.ce4a477 : active ? Theme.cf2b183 : area.has-hover ? Theme.cffe7d5 : Theme.cfffdfb;
     border-width: 1px;
-    border-color: active && available ? #e7a376 : #e7ded6;
+    border-color: active && available ? Theme.ce7a376 : Theme.ce7ded6;
     caption := Text {
         text: root.label;
         font-size: 13px;
         font-weight: 600;
-        color: root.available ? #392923 : #978780;
+        color: root.available ? Theme.c392923 : Theme.c978780;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -49,42 +50,42 @@ export component Action inherits Rectangle {
 }
 
 component Label inherits Text {
-    color: #79665d;
+    color: Theme.c79665d;
     font-size: 14px;
     overflow: elide;
 }
 
 component Panel inherits Rectangle {
-    background: #fffdfb;
+    background: Theme.cfffdfb;
     border-radius: 16px;
     border-width: 1px;
-    border-color: #e9e0d8;
+    border-color: Theme.ce9e0d8;
 }
 
 export component ToolsPage inherits Rectangle {
     in property <int> mode;
     in-out property <string> status: mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
-    background: #faf7f3;
+    background: Theme.cfaf7f3;
     VerticalLayout {
         padding: 24px;
         spacing: 16px;
         HorizontalLayout {
             spacing: 12px;
             Text {
-                text: root.mode == 0 ? "Image converter" : "Text tools";
+                text: root.mode == 0 ? @tr("Image converter") : @tr("Text tools");
                 font-size: 26px;
                 font-weight: 700;
-                color: #392923;
+                color: Theme.c392923;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            Label { text: "Processed on this device"; vertical-alignment: center; }
+            Label { text: @tr("Processed on this device"); vertical-alignment: center; }
         }
         if root.mode == 0 : HorizontalLayout {
             spacing: 16px;
             Panel {
                 horizontal-stretch: 1;
-                background: #f3ede7;
+                background: Theme.cf3ede7;
                 if ToolsBridge.filename != "" : Image {
                     x: 16px;
                     y: 16px;
@@ -96,8 +97,8 @@ export component ToolsPage inherits Rectangle {
                 if ToolsBridge.filename == "" : VerticalLayout {
                     alignment: center;
                     spacing: 10px;
-                    Text { text: "Choose an image to get started"; font-size: 19px; font-weight: 600; color: #392923; horizontal-alignment: center; }
-                    Label { text: "PNG   ·   JPG   ·   WebP"; horizontal-alignment: center; }
+                    Text { text: @tr("Choose an image to get started"); font-size: 19px; font-weight: 600; color: Theme.c392923; horizontal-alignment: center; }
+                    Label { text: @tr("PNG   ·   JPG   ·   WebP"); horizontal-alignment: center; }
                 }
                 if ToolsBridge.filename == "" : TouchArea { enabled: !ToolsBridge.busy; mouse-cursor: pointer; clicked => { ToolsBridge.pick(); } }
             }
@@ -106,19 +107,19 @@ export component ToolsPage inherits Rectangle {
                 VerticalLayout {
                     padding: 18px;
                     spacing: 10px;
-                    Action { label: ToolsBridge.filename == "" ? "Open image" : "Choose another image"; available: !ToolsBridge.busy; active: ToolsBridge.filename == ""; pressed => { ToolsBridge.pick(); } }
-                    Label { text: ToolsBridge.filename; color: #392923; font-weight: 600; }
+                    Action { label: ToolsBridge.filename == "" ? "Open image" : "Choose another image@tr("; available: !ToolsBridge.busy; active: ToolsBridge.filename == ")"; pressed => { ToolsBridge.pick(); } }
+                    Label { text: ToolsBridge.filename; color: Theme.c392923; font-weight: 600; }
                     Label { text: ToolsBridge.dimensions; }
-                    Rectangle { height: 1px; background: #ede3db; }
-                    Label { text: "Width (px)"; }
+                    Rectangle { height: 1px; background: Theme.cede3db; }
+                    Label { text: @tr("Width (px)"); }
                     LineEdit {
                         text <=> ToolsBridge.pixels;
                         enabled: !ToolsBridge.busy && ToolsBridge.filename != "";
                         input-type: number;
                         edited(value) => { ToolsBridge.resize-info(value); }
                     }
-                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : "Height  ·  " + ToolsBridge.target-height + " px"; }
-                    Label { text: "Output format"; }
+                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : "Height  ·  @tr(" + ToolsBridge.target-height + ") px"; }
+                    Label { text: @tr("Output format"); }
                     HorizontalLayout {
                         spacing: 6px;
                         for fmt[idx] in ["PNG", "JPG", "WebP"] : Action {
@@ -128,9 +129,9 @@ export component ToolsPage inherits Rectangle {
                             pressed => { ToolsBridge.kind = idx; }
                         }
                     }
-                    Label { text: ToolsBridge.kind == 1 ? "Transparent areas turn white." : "Transparency is preserved."; }
+                    Label { text: ToolsBridge.kind == 1 ? @tr("Transparent areas turn white.") : @tr("Transparency is preserved."); }
                     Rectangle { vertical-stretch: 1; }
-                    Action { label: ToolsBridge.busy ? "Working…" : "Save a copy"; active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
+                    Action { label: ToolsBridge.busy ? @tr("Working…") : @tr("Save a copy"); active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
                 }
             }
         }
@@ -138,7 +139,7 @@ export component ToolsPage inherits Rectangle {
             spacing: 14px;
             HorizontalLayout {
                 spacing: 6px;
-                for op[idx] in ["Format JSON", "Minify JSON", "UPPERCASE", "lowercase", "Fix spacing", "Clean URL"] : Action {
+                for op[idx] in [@tr("Format JSON"), @tr("Minify JSON"), @tr("UPPERCASE"), @tr("lowercase"), @tr("Fix spacing"), @tr("Clean URL")] : Action {
                     label: op;
                     available: ToolsBridge.source-text != "";
                     pressed => { ToolsBridge.transform(idx); }
@@ -146,7 +147,7 @@ export component ToolsPage inherits Rectangle {
             }
             HorizontalLayout {
                 spacing: 6px;
-                for op[idx] in ["Base64 encode", "Base64 decode", "Unique lines", "Sort lines"] : Action {
+                for op[idx] in [@tr("Base64 encode"), @tr("Base64 decode"), @tr("Unique lines"), @tr("Sort lines")] : Action {
                     label: op;
                     available: ToolsBridge.source-text != "";
                     pressed => { ToolsBridge.transform(idx + 6); }
@@ -159,14 +160,14 @@ export component ToolsPage inherits Rectangle {
                     VerticalLayout {
                         padding: 16px;
                         spacing: 12px;
-                        Label { text: "Paste text here"; color: #392923; font-weight: 600; }
+                        Label { text: @tr("Paste text here"); color: Theme.c392923; font-weight: 600; }
                         TextEdit {
                             text <=> ToolsBridge.source-text;
                             wrap: word-wrap;
                             edited(value) => { ToolsBridge.count(value); }
                         }
                         Label { text: ToolsBridge.stats; }
-                        Action { label: "Clear"; pressed => { ToolsBridge.source-text = ""; ToolsBridge.count(""); } }
+                        Action { label: @tr("Clear"); pressed => { ToolsBridge.source-text = "@tr("; ToolsBridge.count(")"); } }
                     }
                 }
                 Panel {
@@ -174,10 +175,10 @@ export component ToolsPage inherits Rectangle {
                     VerticalLayout {
                         padding: 16px;
                         spacing: 12px;
-                        Label { text: "Result"; color: #392923; font-weight: 600; }
+                        Label { text: @tr("Result"); color: Theme.c392923; font-weight: 600; }
                         TextEdit { text: ToolsBridge.result-text; read-only: true; wrap: word-wrap; }
                         Label { text: ToolsBridge.result-text != "" ? "Select text or copy the entire result." : "Choose an action above."; }
-                        Action { label: "Copy result"; active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
+                        Action { label: @tr("Copy result"); active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
                     }
                 }
             }

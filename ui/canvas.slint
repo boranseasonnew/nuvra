@@ -1,6 +1,9 @@
+import { Theme } from "theme.slint";
 import { LineEdit } from "std-widgets.slint";
 
 export global CanvasBridge {
+    in-out property <bool> hand;
+    in-out property <int> zoom: 100;
     in-out property <string> lettering;
     in-out property <image> paper;
     in-out property <bool> can-undo;
@@ -17,15 +20,15 @@ component Chip inherits Rectangle {
     in property <bool> primary;
     callback select();
     height: 34px;
-    min-width: caption.preferred-width + 22px;
+    min-width: caption.preferred-width + 17px;
     border-radius: 9px;
-    background: tap.pressed ? #e7ad84 : primary ? #392923 : active ? #f2b183 : tap.has-hover && available ? #f5ede6 : transparent;
+    background: tap.pressed ? Theme.ce7ad84 : primary ? #623820 : active ? Theme.cf2b183 : tap.has-hover && available ? Theme.cf5ede6 : transparent;
     opacity: available ? 1 : 0.38;
     caption := Text {
         text: root.label;
         font-size: 13px;
         font-weight: 600;
-        color: root.primary ? white : #392923;
+        color: root.primary ? white : Theme.c392923;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -42,7 +45,7 @@ export component CanvasPage inherits Rectangle {
     private property <color> ink: #392923;
     private property <int> thickness: 5;
     private property <int> text-size: 32;
-    background: #faf7f3;
+    background: Theme.cfaf7f3;
     VerticalLayout {
         padding: 18px;
         spacing: 12px;
@@ -50,28 +53,35 @@ export component CanvasPage inherits Rectangle {
             height: 34px;
             spacing: 4px;
             Text {
-                text: "Canvas";
+                text: @tr("Canvas");
                 font-size: 23px;
                 font-weight: 700;
-                color: #392923;
+                color: Theme.c392923;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            Chip { label: "Undo"; available: CanvasBridge.can-undo; select => { CanvasBridge.action(0); } }
-            Chip { label: "Redo"; available: CanvasBridge.can-redo; select => { CanvasBridge.action(1); } }
-            Chip { label: "Clear"; available: CanvasBridge.can-undo; select => { CanvasBridge.action(2); } }
-            Chip { label: "Save PNG"; primary: true; select => { CanvasBridge.action(3); } }
+            Chip { label: @tr("Open"); select => {CanvasBridge.action(8);} }
+            Chip { label: @tr("Save"); select => {CanvasBridge.action(7);} }
+            Chip { label: @tr("Move"); active: root.tool == 7; select => {root.tool=7;} }
+            Chip { label: @tr("Pan"); active: root.tool == 8; select => {root.tool=8;} }
+            Chip { label: "−"; select => {CanvasBridge.action(4);} }
+            Chip { label: CanvasBridge.zoom + "%"; select => {CanvasBridge.action(6);} }
+            Chip { label: "+"; select => {CanvasBridge.action(5);} }
+            Chip { label: @tr("Undo"); available: CanvasBridge.can-undo; select => { CanvasBridge.action(0); } }
+            Chip { label: @tr("Redo"); available: CanvasBridge.can-redo; select => { CanvasBridge.action(1); } }
+            Chip { label: @tr("Clear"); available: CanvasBridge.can-undo; select => { CanvasBridge.action(2); } }
+            Chip { label: "PNG"; primary: true; select => { CanvasBridge.action(3); } }
         }
         Rectangle {
             height: 50px;
-            background: white;
+            background: Theme.cfffdfb;
             border-radius: 14px;
             border-width: 1px;
-            border-color: #ece3da;
+            border-color: Theme.cece3da;
             HorizontalLayout {
                 padding: 8px;
                 spacing: 3px;
-                for name[i] in ["Pen", "Line", "Rectangle", "Ellipse", "Arrow", "Eraser", "Text"]: Chip {
+                for name[i] in [@tr("Pen"), @tr("Line"), @tr("Rectangle"), @tr("Ellipse"), @tr("Arrow"), @tr("Eraser"), @tr("Text")]: Chip {
                     label: name;
                     active: root.tool == i;
                     select => { root.tool = i; }
@@ -101,14 +111,16 @@ export component CanvasPage inherits Rectangle {
         }
         if root.tool == 6: HorizontalLayout {
             height: 36px;
+            Chip { label: @tr("Sans"); active: !CanvasBridge.hand; select => {CanvasBridge.hand=false;} }
+            Chip { label: @tr("Hand"); active: CanvasBridge.hand; select => {CanvasBridge.hand=true;} }
             LineEdit {
                 text <=> CanvasBridge.lettering;
-                placeholder-text: "Type here, then click the canvas to place your text";
+                placeholder-text: @tr("Type here, then click the canvas to place your text");
             }
         }
         board := Rectangle { min-height: 180px; preferred-height: 360px; min-width: 320px; preferred-width: 640px;
             vertical-stretch: 1;
-            background: #f0e9e2;
+            background: Theme.cf0e9e2;
             border-radius: 14px;
             paper := Rectangle {
                 width: min(board.width - 28px, (board.height - 28px) * 16 / 9);
@@ -143,7 +155,7 @@ export component CanvasPage inherits Rectangle {
         HorizontalLayout {
             height: 34px;
             spacing: 4px;
-            Text { text: root.tool == 6 ? "Size" : "Width"; color: #715e52; font-size: 13px; vertical-alignment: center; }
+            Text { text: root.tool == 6 ? @tr("Size") : @tr("Width"); color: Theme.c715e52; font-size: 13px; vertical-alignment: center; }
             for size in (root.tool == 6 ? [16, 24, 32, 48, 72] : [2, 5, 10, 20, 40]): Chip {
                 label: size + " px";
                 active: (root.tool == 6 ? root.text-size : root.thickness) == size;
@@ -157,9 +169,9 @@ export component CanvasPage inherits Rectangle {
                 horizontal-alignment: right;
                 vertical-alignment: center;
                 font-size: 12px;
-                color: #715e52;
+                color: Theme.c715e52;
                 overflow: elide;
-                text: CanvasBridge.notice == "" ? "1280 × 720  ·  Save as PNG before closing" : CanvasBridge.notice;
+                text: CanvasBridge.notice == "" ? "PNG saves the current view · Click % to reset" : CanvasBridge.notice;
             }
         }
     }

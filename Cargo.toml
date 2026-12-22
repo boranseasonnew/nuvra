@@ -1,11 +1,11 @@
 [package]
 name = "nuvra"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 publish = false
 
 [dependencies]
-slint = { version = "1", default-features = false, features = ["std","backend-winit","renderer-software","compat-1-2"] }
+slint = { version = "1", default-features = false, features = ["std","unstable-winit-030","renderer-software","compat-1-2"] }
 arboard = "3"
 image = { version = "0.25", default-features = false, features = ["png","jpeg","webp"] }
 fontdue = '0.9'
@@ -22,3 +22,7 @@ slint-build = "1"
 opt-level = 2
 strip = true
 codegen-units = 32
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation","Win32_UI_Shell","Win32_UI_Input_KeyboardAndMouse","Win32_UI_WindowsAndMessaging","Win32_Graphics_Gdi"] }
+raw-window-handle = "0.6"

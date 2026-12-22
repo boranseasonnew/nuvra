@@ -1,6 +1,7 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod canvas;
 mod clipboard;
+mod desktop;
 mod stash;
 mod tools;
 slint::include_modules!();
@@ -12,6 +13,7 @@ fn main() -> Result<(), slint::PlatformError> {
     clipboard::setup(&window);
     tools::setup(&window);
     stash::setup(&window);
+    desktop::setup(&window);
     #[cfg(debug_assertions)]
     let _smoke = smoke_test(&window);
     window.run()
@@ -38,8 +40,16 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 image::ColorType::Rgba8,
             )
             .unwrap();
+            if page == 0 {
+                ui.invoke_dropped("Cargo.toml".into());
+                use slint::Model;
+                assert_eq!(ui.get_files().row_count(), 1);
+                ui.invoke_stash(-5);
+                assert_eq!(ui.get_files().row_count(), 0);
+            }
             if page == 1 {
                 let drawing = ui.global::<CanvasBridge>();
+                drawing.set_hand(true);
                 let ink = slint::Color::from_rgb_u8(57, 41, 35);
                 let accent = slint::Color::from_rgb_u8(213, 86, 69);
                 for (tool, x, y, a, b, color, size, label) in [
@@ -64,9 +74,22 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                     "https://example.org/ideas?view=grid"
                 );
             }
-            if page == 6 {
+            if page == 7 {
+                std::fs::write(
+                    std::path::Path::new(&dir).join("desktop-check.txt"),
+                    format!(
+                        "desktop={} tray={} {}",
+                        ui.get_desktop(),
+                        ui.get_tray(),
+                        ui.get_pref_note()
+                    ),
+                )
+                .unwrap();
                 slint::quit_event_loop().unwrap()
             } else {
+                if page == 5 {
+                    ui.set_dark(true);
+                }
                 ui.set_page(page + 1)
             }
         },

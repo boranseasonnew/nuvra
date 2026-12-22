@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvra · Local desktop tools</title>
+<link rel="icon" href="media/nuvra.png">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#faf7f1;color:#32251f;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main,footer{width:min(1120px,90%);margin:auto}
+header,footer,.tabs,nav,.brand{display:flex;align-items:center;gap:24px}
+header,footer{justify-content:space-between;padding:24px 0}
+header{border-bottom:1px solid #e6d9c9}
+.brand{gap:10px;font-weight:800;font-size:24px;letter-spacing:-1px}
+.brand img{width:42px;height:42px}
+a{color:inherit;text-underline-offset:5px}
+nav a,.brand{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav{font-size:15px;font-weight:600}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding:64px 0 46px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(64px,6.7vw,105px);font-weight:800;line-height:.99;letter-spacing:-.043em}
+em{font:italic 1.04em/1 Georgia,serif;color:#a44c23;letter-spacing:-.06em}
+.intro p{font-size:clamp(18px,1.6vw,22px);max-width:430px;color:#645348}
+.intro a{display:inline-block;background:#392923;color:white;padding:13px 23px;border-radius:12px;font-size:15px;font-weight:600;margin-top:22px;text-decoration:none}
+.intro a:hover{background:#87411f}
+.demo{background-color:#f4d3b3;background-image:radial-gradient(#ba79584f 1px,transparent 1.25px);background-size:18px 18px;padding:24px 6% 0;border-radius:28px;overflow:hidden}
+.tabs{justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+button{border:0;background:transparent;color:inherit;border-radius:10px;font:600 15px "Segoe UI",sans-serif;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#fffaf3;box-shadow:0 2px 5px #48230b14}
+button:hover{background:#fff6}
+#preview{display:block;width:100%;aspect-ratio:1130/710;border-radius:16px 16px 0 0;box-shadow:0 12px 36px #7b411538}
+section.info{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:46px 0;border-bottom:1px solid #e6d9c9}
+h2{font-size:28px;line-height:1.2;letter-spacing:-1px}
+footer{font-size:14px;color:#705c4e}
+@media(max-width:700px){h1{font-size:clamp(36px,13vw,62px)}.intro,section.info{grid-template-columns:1fr;gap:22px;padding:34px 0}.intro p{font-size:17px}header{padding:16px 0}nav{gap:14px;font-size:14px}.demo{padding:16px 10px 0;border-radius:16px}.tabs{gap:2px;margin-bottom:16px}button{font-size:13px;padding:9px}footer{flex-wrap:wrap;gap:12px}#preview{border-radius:8px 8px 0 0}}
+</style>
+<header>
+  <a class="brand" href="./"><img src="media/nuvra.png" alt="">Nuvra</a>
+  <nav><a href="#privacy">Privacy</a><a href="https://github.com/boranseasonnew/nuvra">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>Copy. Sketch.<br><em>Convert.</em></h1>
+    <div><p>Sketch a diagram, clean a link or gather files from five folders. Nuvra keeps the work on your desktop.</p>
+    <a href="https://github.com/boranseasonnew/nuvra#build">Build the Windows preview ↗</a></div>
+  </section>
+  <section class="demo" aria-label="Preview the desktop app">
+    <div class="tabs">
+      <button aria-pressed="true" data-view="canvas">Canvas</button>
+      <button aria-pressed="false" data-view="home">Home</button>
+      <button aria-pressed="false" data-view="text">Text</button>
+      <button aria-pressed="false" data-view="settings">Settings</button>
+    </div>
+    <img id="preview" src="media/canvas.png" alt="Nuvra Canvas on Windows">
+  </section>
+  <section class="info"><h2>Keep the sketch.</h2><p>Save an editable .nuvra project to keep the whole drawing, including objects outside the current view. Export the visible area as a PNG when you're ready to share.</p></section>
+  <section class="info" id="privacy"><h2>What stays on disk?</h2><p>Nuvra saves your theme and shortcut preferences. Clipboard history starts off and stays in memory when enabled. Closing the app clears that list, including pins. Your system clipboard is separate.</p></section>
+</main>
+<footer><span>Nuvra 0.2.0 · Windows preview</span><a href="https://github.com/boranseasonnew/nuvra/blob/main/docs/ROADMAP.md">Roadmap ↗</a></footer>
+<script>
+const shot=document.querySelector('#preview')
+const buttons=document.querySelectorAll('button[data-view]')
+for(const button of buttons) button.onclick=()=>{
+  for(const item of buttons) item.setAttribute('aria-pressed',String(item===button))
+  shot.src='media/'+button.dataset.view+'.png'
+  shot.alt='Nuvra '+button.textContent+' on Windows'
+}
+</script>
+</html>

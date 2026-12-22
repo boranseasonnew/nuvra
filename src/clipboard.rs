@@ -309,6 +309,24 @@ impl History {
 pub fn setup(window: &AppWindow) {
     let state = Rc::new(RefCell::new(History::default()));
     let ui = window.global::<ClipboardBridge>();
+    let other = state.clone();
+    let edit_window = window.as_weak();
+    ui.on_to_text(move |key| {
+        if let Some(win) = edit_window.upgrade() {
+            if let Some(item) = other
+                .borrow()
+                .entries
+                .iter()
+                .find(|e| e.key == key && e.kind != "Image")
+            {
+                let text = win.global::<crate::ToolsBridge>();
+                text.set_source_text(item.text.clone().into());
+                text.invoke_count(item.text.clone().into());
+                text.set_result_text("".into());
+                win.set_page(4);
+            }
+        }
+    });
     let timer = Timer::default();
     let run = move |window: &AppWindow, action: &str, key: i32| {
         let mut data = state.borrow_mut();
@@ -330,6 +348,10 @@ pub fn setup(window: &AppWindow) {
             "clear" => {
                 data.entries.clear();
                 "History cleared. Your system clipboard is unchanged."
+            }
+            "prune" => {
+                data.entries.retain(|e| e.pinned);
+                "Unpinned clips removed."
             }
             "refresh" => "",
             _ => {
@@ -403,6 +425,8 @@ pub fn setup(window: &AppWindow) {
     let h = handle.clone();
     ui.on_capture(move || h("capture", 0));
     let h = handle.clone();
+    let h2 = handle.clone();
+    ui.on_prune(move || h2("prune", 0));
     ui.on_clear_history(move || h("clear", 0));
     let h = handle.clone();
     ui.on_pin(move |k| h("pin", k));

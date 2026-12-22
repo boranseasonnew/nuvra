@@ -2594,18 +2594,20 @@ dependencies = [
 
 [[package]]
 name = "nuvra"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "arboard",
  "base64 0.22.1",
  "fontdue",
  "image",
+ "raw-window-handle",
  "rfd",
  "serde_json",
  "slint",
  "slint-build",
  "tiny-skia 0.11.4",
  "url",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3844,6 +3846,7 @@ dependencies = [
  "const-field-offset",
  "i-slint-backend-linuxkms",
  "i-slint-backend-selector",
+ "i-slint-backend-winit",
  "i-slint-common",
  "i-slint-core",
  "i-slint-core-macros",

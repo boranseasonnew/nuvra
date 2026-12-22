@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "   About Nuvra    ·    0.2.0"
+msgstr "   About Nuvra    ·    0.2.0"
+
+msgid "  ·  Pinned"
+msgstr "  ·  Pinned"
+
+msgid " + ToolsBridge.target-height + "
+msgstr " + ToolsBridge.target-height + "
+
+msgid " / 40   ·   This session only"
+msgstr " / 40   ·   This session only"
+
+msgid "+ Add files"
+msgstr "+ Add files"
+
+msgid "; ToolsBridge.count("
+msgstr "; ToolsBridge.count("
+
+msgid "; available: !ToolsBridge.busy; active: ToolsBridge.filename == "
+msgstr "; available: !ToolsBridge.busy; active: ToolsBridge.filename == "
+
+msgid "A temporary file list. Removing an entry leaves the original file untouched."
+msgstr "A temporary file list. Removing an entry leaves the original file untouched."
+
+msgid "Add from clipboard"
+msgstr "Add from clipboard"
+
+msgid "All"
+msgstr "All"
+
+msgid "Appearance"
+msgstr "Appearance"
+
+msgid "Arrow"
+msgstr "Arrow"
+
+msgid "Auto-save captures text copied from any app, including possible passwords. Add images manually."
+msgstr "Auto-save captures text copied from any app, including possible passwords. Add images manually."
+
+msgid "Auto-save is off"
+msgstr "Auto-save is off"
+
+msgid "Auto-save is on"
+msgstr "Auto-save is on"
+
+msgid "Base64 decode"
+msgstr "Base64 decode"
+
+msgid "Base64 encode"
+msgstr "Base64 encode"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Canvas"
+msgstr "Canvas"
+
+msgid "Choose an image to get started"
+msgstr "Choose an image to get started"
+
+msgid "Clean URL"
+msgstr "Clean URL"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "Clear history"
+msgstr "Clear history"
+
+msgid "Clear list"
+msgstr "Clear list"
+
+msgid "Click the fox in the Windows tray to restore. Closing the window quits Nuvra."
+msgstr "Click the fox in the Windows tray to restore. Closing the window quits Nuvra."
+
+msgid "Clipboard"
+msgstr "Clipboard"
+
+msgid "Clipboard history"
+msgstr "Clipboard history"
+
+msgid "Collect, search and pin your recent copies."
+msgstr "Collect, search and pin your recent copies."
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Copy files"
+msgstr "Copy files"
+
+msgid "Copy paths"
+msgstr "Copy paths"
+
+msgid "Copy result"
+msgstr "Copy result"
+
+msgid "Copy something, then select “Add from clipboard”."
+msgstr "Copy something, then select “Add from clipboard”."
+
+msgid "Ctrl + 1–5   Open a tool       /       Ctrl + 0   Home"
+msgstr "Ctrl + 1–5   Open a tool       /       Ctrl + 0   Home"
+
+msgid "Ctrl + Alt + N opens the quick panel from other apps while Nuvra is running."
+msgstr "Ctrl + Alt + N opens the quick panel from other apps while Nuvra is running."
+
+msgid "Dark"
+msgstr "Dark"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Delete all"
+msgstr "Delete all"
+
+msgid "Delete all clips, including pinned items?"
+msgstr "Delete all clips, including pinned items?"
+
+msgid "Desktop access"
+msgstr "Desktop access"
+
+msgid "Disable global shortcut"
+msgstr "Disable global shortcut"
+
+msgid "Drop files here to collect them in Stash."
+msgstr "Drop files here to collect them in Stash."
+
+msgid "Drop files into this window to start a stash"
+msgstr "Drop files into this window to start a stash"
+
+msgid "Ellipse"
+msgstr "Ellipse"
+
+msgid "Enable global shortcut"
+msgstr "Enable global shortcut"
+
+msgid "Eraser"
+msgstr "Eraser"
+
+msgid "File stash"
+msgstr "File stash"
+
+msgid "Fix spacing"
+msgstr "Fix spacing"
+
+msgid "Format JSON"
+msgstr "Format JSON"
+
+msgid "Format JSON, clean links and edit text."
+msgstr "Format JSON, clean links and edit text."
+
+msgid "From clipboard"
+msgstr "From clipboard"
+
+msgid "Hand"
+msgstr "Hand"
+
+msgid "Hide to tray"
+msgstr "Hide to tray"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Image converter"
+msgstr "Image converter"
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Interface language    ·    English"
+msgstr "Interface language    ·    English"
+
+msgid "Jump to a tool"
+msgstr "Jump to a tool"
+
+msgid "Keep pins only"
+msgstr "Keep pins only"
+
+msgid "Light"
+msgstr "Light"
+
+msgid "Line"
+msgstr "Line"
+
+msgid "Local desktop tools for your everyday work."
+msgstr "Local desktop tools for your everyday work."
+
+msgid "Minify JSON"
+msgstr "Minify JSON"
+
+msgid "Move"
+msgstr "Move"
+
+msgid "No clips yet"
+msgstr "No clips yet"
+
+msgid "No matches found"
+msgstr "No matches found"
+
+msgid "Nuvra   /   0.2.0 Preview"
+msgstr "Nuvra   /   0.2.0 Preview"
+
+msgid "Only appearance and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgstr "Only appearance and shortcut preferences are saved. Clipboard monitoring always starts off."
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Output format"
+msgstr "Output format"
+
+msgid "PNG   ·   JPG   ·   WebP"
+msgstr "PNG   ·   JPG   ·   WebP"
+
+msgid "Pan"
+msgstr "Pan"
+
+msgid "Paste text here"
+msgstr "Paste text here"
+
+msgid "Pen"
+msgstr "Pen"
+
+msgid "Pin"
+msgstr "Pin"
+
+msgid "Pinned"
+msgstr "Pinned"
+
+msgid "Press a number to open   ·   Esc to close"
+msgstr "Press a number to open   ·   Esc to close"
+
+msgid "Processed on this device"
+msgstr "Processed on this device"
+
+msgid "Quick panel   Ctrl K"
+msgstr "Quick panel   Ctrl K"
+
+msgid "Rectangle"
+msgstr "Rectangle"
+
+msgid "Redo"
+msgstr "Redo"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Resize and convert PNG, JPEG and WebP."
+msgstr "Resize and convert PNG, JPEG and WebP."
+
+msgid "Result"
+msgstr "Result"
+
+msgid "Sans"
+msgstr "Sans"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save a copy"
+msgstr "Save a copy"
+
+msgid "Search history"
+msgstr "Search history"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Sketch with pens, shapes, arrows and text."
+msgstr "Sketch with pens, shapes, arrows and text."
+
+msgid "Sort lines"
+msgstr "Sort lines"
+
+msgid "Stash"
+msgstr "Stash"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text tools"
+msgstr "Text tools"
+
+msgid "Transparency is preserved."
+msgstr "Transparency is preserved."
+
+msgid "Transparent areas turn white."
+msgstr "Transparent areas turn white."
+
+msgid "Tray controls are unavailable in this session."
+msgstr "Tray controls are unavailable in this session."
+
+msgid "Try another search or filter."
+msgstr "Try another search or filter."
+
+msgid "Turn off"
+msgstr "Turn off"
+
+msgid "Turn on"
+msgstr "Turn on"
+
+msgid "Type here, then click the canvas to place your text"
+msgstr "Type here, then click the canvas to place your text"
+
+msgid "UPPERCASE"
+msgstr "UPPERCASE"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Unique lines"
+msgstr "Unique lines"
+
+msgid "Unpin"
+msgstr "Unpin"
+
+msgid "What are you working on?"
+msgstr "What are you working on?"
+
+msgid "Width"
+msgstr "Width"
+
+msgid "Width (px)"
+msgstr "Width (px)"
+
+msgid "Working…"
+msgstr "Working…"
+
+msgid "lowercase"
+msgstr "lowercase"
+
+msgid "○  Paused"
+msgstr "○  Paused"
+
+msgid "●  Recording"
+msgstr "●  Recording"

@@ -1,20 +1,22 @@
 # Nuvra roadmap
 
-## 0.1 · Local desktop preview
+## 0.2 · Local desktop preview
 
 - Session clipboard with manual capture, opt-in monitoring, search and pins
-- Drawing tools, shapes, undo and PNG export
+- Canvas with pan, zoom, move, handwritten text, editable project files and PNG export
 - Image resizing and format conversion
 - Unicode text utilities and JSON formatting
-- File stash and an in-app quick switcher
+- Drop files into Stash, edit clipboard text and switch tools with the quick panel
+- Windows tray integration, optional global shortcut and persistent light/dark theme
+- English interface and gettext template for future translations
 
 ## Next milestones
 
 1. Test the clipboard, file dialogs, keyboard navigation and scaling on Windows. Measure idle memory, launch time and latency with a large image.
-2. Add a system-wide launcher, drag and drop and configurable shortcuts.
-3. Extend Canvas with editable objects, zoom, pan, local project files and SVG export.
+2. Allow custom shortcuts and improve keyboard focus and tray recovery.
+3. Add precise object selection, text editing, project recovery and SVG export to Canvas.
 4. Add metadata removal, offline OCR, QR and PDF tools. Keep larger media dependencies optional.
 5. Test native builds on macOS, Linux X11 and Wayland. Keep manual paste available when background monitoring is unsupported.
-6. Prepare signed distribution, release checks, a 22-language localization plan with English as the default and a GitHub Pages site.
+6. Finish the 22-language plan, signed distribution and release checks. Publish the prepared GitHub Pages site after review.
 
 These are development goals. No release dates or resource budgets are guaranteed.

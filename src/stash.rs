@@ -58,7 +58,33 @@ fn apply(files: &mut Vec<PathBuf>, op: i32) -> Result<String, &'static str> {
 }
 pub fn setup(window: &AppWindow) {
     let weak = window.as_weak();
-    let files = RefCell::new(Vec::new());
+    let files = Rc::new(RefCell::new(Vec::new()));
+    let dropped = files.clone();
+    let target = window.as_weak();
+    window.on_dropped(move |name| {
+        let Some(win) = target.upgrade() else { return };
+        let Ok(mut list) = dropped.try_borrow_mut() else {
+            return;
+        };
+        let path = PathBuf::from(name.as_str());
+        if !path.is_file() {
+            win.set_feedback("Only individual files are supported.".into());
+        } else {
+            if list.len() < 256 && !list.contains(&path) {
+                list.push(path);
+            }
+            win.set_files(
+                Rc::new(VecModel::from(
+                    list.iter()
+                        .map(|p| p.to_string_lossy().as_ref().into())
+                        .collect::<Vec<_>>(),
+                ))
+                .into(),
+            );
+            win.set_feedback(format!("{} / 256 files   ·   This session only", list.len()).into());
+        }
+        win.set_page(5);
+    });
     window.on_stash(move |op| {
         let Some(win) = weak.upgrade() else { return };
         let Ok(mut files) = files.try_borrow_mut() else {
