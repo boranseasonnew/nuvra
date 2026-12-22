@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Na plátno"
+
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgid "Canvas"
+msgstr "Plátno"
+
+msgid "Capture"
+msgstr "Snímek"
+
+msgid "Choose files"
+msgstr "Vybrat soubory"
+
+msgid "Clear"
+msgstr "Vymazat"
+
+msgid "Clipboard"
+msgstr "Schránka"
+
+msgid "Clipboard history"
+msgstr "Historie schránky"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "Drop files here"
+msgstr "Přetáhněte soubory sem"
+
+msgid "Extract text"
+msgstr "Číst text"
+
+msgid "File stash"
+msgstr "Soubory"
+
+msgid "Generate QR"
+msgstr "Vytvořit QR"
+
+msgid "Home"
+msgstr "Domů"
+
+msgid "Images"
+msgstr "Obrázky"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "On this device"
+msgstr "Na tomto zařízení"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open image"
+msgstr "Otevřít obrázek"
+
+msgid "Paste image"
+msgstr "Vložit obrázek"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "QR code"
+msgstr "QR kód"
+
+msgid "Quality"
+msgstr "Kvalita"
+
+msgid "Quick tools"
+msgstr "Rychlé nástroje"
+
+msgid "Read QR"
+msgstr "Číst QR"
+
+msgid "Redo"
+msgstr "Znovu"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Save PNG"
+msgstr "Uložit PNG"
+
+msgid "Save a copy"
+msgstr "Uložit kopii"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Stash"
+msgstr "Soubory"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text tools"
+msgstr "Textové nástroje"
+
+msgid "Undo"
+msgstr "Zpět"

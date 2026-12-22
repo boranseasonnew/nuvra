@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: zh-CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "添加到画布"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Canvas"
+msgstr "画布"
+
+msgid "Capture"
+msgstr "截图"
+
+msgid "Choose files"
+msgstr "选择文件"
+
+msgid "Clear"
+msgstr "清空"
+
+msgid "Clipboard"
+msgstr "剪贴板"
+
+msgid "Clipboard history"
+msgstr "剪贴板历史"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Drop files here"
+msgstr "将文件拖放到这里"
+
+msgid "Extract text"
+msgstr "提取文字"
+
+msgid "File stash"
+msgstr "文件暂存"
+
+msgid "Generate QR"
+msgstr "生成二维码"
+
+msgid "Home"
+msgstr "主页"
+
+msgid "Images"
+msgstr "图像"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Note"
+msgstr "便签"
+
+msgid "On this device"
+msgstr "在此设备上"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Open image"
+msgstr "打开图像"
+
+msgid "Paste image"
+msgstr "粘贴图像"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "QR code"
+msgstr "二维码"
+
+msgid "Quality"
+msgstr "质量"
+
+msgid "Quick tools"
+msgstr "快捷工具"
+
+msgid "Read QR"
+msgstr "读取二维码"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save PNG"
+msgstr "保存 PNG"
+
+msgid "Save a copy"
+msgstr "保存副本"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Stash"
+msgstr "文件"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Text tools"
+msgstr "文本工具"
+
+msgid "Undo"
+msgstr "撤销"

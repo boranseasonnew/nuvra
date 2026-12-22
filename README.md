@@ -8,7 +8,7 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
   <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-> **0.2.0 preview** · Rust + Slint · Windows first · English interface
+> **0.3.0 preview** · Rust + Slint · Windows first · English by default
 
 ![Nuvra on Windows](docs/media/home.png)
 
@@ -17,12 +17,16 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
 | Workspace | What you can do |
 | --- | --- |
 | **Clipboard** | Capture a snippet, search recent copies and pin the ones you want to keep. Send a clip straight to Text for editing. |
-| **Canvas** | Sketch with a pen, shapes and handwriting. Move objects, zoom and pan, then save an editable project. |
-| **Images** | Preview an image, resize it proportionally and export a new PNG, JPEG or WebP file. |
+| **Canvas** | Sketch with a pen, shapes, sticky notes and imported images. Move objects, zoom and pan, then save an editable project. |
+| **Images** | Resize, adjust JPEG quality or export a new PNG, JPEG or WebP without copying source metadata. |
+| **Capture** | Select an area with Windows Snipping Tool, then choose Paste image. Extract text with Windows OCR or use Add to canvas to annotate a scaled copy. |
+| **QR** | Generate a PNG from text or a link. Use Images → Read QR to decode a picture locally. Links never open automatically. |
 | **Text** | Format JSON, change letter case, tidy whitespace or remove common tracking parameters from a URL. |
 | **Stash** | Drop files from several folders into Nuvra. Copy the files or their paths together without moving the originals. |
 
-Use **Ctrl + K** inside Nuvra to switch workspaces. **Ctrl + 1–5** jumps directly to a tool and **Ctrl + 0** returns home.
+Use **Ctrl + K** inside Nuvra to open the radial menu. Press a number to switch workspaces or Esc to dismiss it. **Ctrl + 1–5** jumps directly to a tool and **Ctrl + 0** returns home.
+
+![Quick menu](docs/media/wheel.png)
 
 <details>
 <summary>See Canvas and Text tools</summary>
@@ -38,13 +42,17 @@ Open **Settings** to switch between light and dark mode. Enable **Ctrl + Alt + N
 
 ![Dark mode settings](docs/media/settings.png)
 
+The selector offers 22 languages including English. Translations cover core commands. Some descriptions and runtime messages remain in English. Windows OCR uses installed recognition languages independently of the interface.
+
 ## What gets saved?
+
+Canvas embeds scaled copies up to 1080 × 620 pixels. Projects support up to 16 images and a total size of 16 MiB. Use short notes as text outside the note area is clipped. Keep the original file for full-resolution work.
 
 Canvas **Save** creates a new `.nuvra` file with the current drawing and viewport. **Open** restores it. **PNG** exports the visible area at 1280 × 720. Click the zoom percentage to reset the view. The Hand style uses an installed Windows font and falls back to the system font when unavailable.
 
 Save before quitting. There is no automatic project recovery. The eraser paints over strokes, so editable projects can still contain covered content. Never use it to redact private information.
 
-Theme and global shortcut preferences persist in the user configuration directory. Stash holds up to 256 file references for the current session. Image conversion writes a new file and exports only the first frame of animated files.
+Theme, language and global shortcut preferences persist in the user configuration directory. Stash holds up to 256 file references for the current session. Image conversion writes a new file and exports only the first frame of animated files.
 
 ## Privacy
 

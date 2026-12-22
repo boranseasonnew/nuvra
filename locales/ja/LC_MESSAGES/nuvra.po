@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "キャンバスに追加"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Canvas"
+msgstr "キャンバス"
+
+msgid "Capture"
+msgstr "画面キャプチャ"
+
+msgid "Choose files"
+msgstr "ファイルを選択"
+
+msgid "Clear"
+msgstr "消去"
+
+msgid "Clipboard"
+msgstr "クリップボード"
+
+msgid "Clipboard history"
+msgstr "クリップボード履歴"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Drop files here"
+msgstr "ここにファイルをドロップ"
+
+msgid "Extract text"
+msgstr "文字を抽出"
+
+msgid "File stash"
+msgstr "ファイル置き場"
+
+msgid "Generate QR"
+msgstr "QRを作成"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Images"
+msgstr "画像"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Note"
+msgstr "付箋"
+
+msgid "On this device"
+msgstr "このデバイス上"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open image"
+msgstr "画像を開く"
+
+msgid "Paste image"
+msgstr "画像を貼り付け"
+
+msgid "Paused"
+msgstr "停止中"
+
+msgid "QR code"
+msgstr "QRコード"
+
+msgid "Quality"
+msgstr "品質"
+
+msgid "Quick tools"
+msgstr "クイックツール"
+
+msgid "Read QR"
+msgstr "QRを読む"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save PNG"
+msgstr "PNGで保存"
+
+msgid "Save a copy"
+msgstr "コピーを保存"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Stash"
+msgstr "ファイル"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Text tools"
+msgstr "テキストツール"
+
+msgid "Undo"
+msgstr "元に戻す"

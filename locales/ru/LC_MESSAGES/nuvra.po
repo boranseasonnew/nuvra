@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "На холст"
+
+msgid "Appearance"
+msgstr "Оформление"
+
+msgid "Canvas"
+msgstr "Холст"
+
+msgid "Capture"
+msgstr "Снимок"
+
+msgid "Choose files"
+msgstr "Выбрать файлы"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Clipboard"
+msgstr "Буфер"
+
+msgid "Clipboard history"
+msgstr "История буфера"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Drop files here"
+msgstr "Перетащите файлы сюда"
+
+msgid "Extract text"
+msgstr "Извлечь текст"
+
+msgid "File stash"
+msgstr "Файлы"
+
+msgid "Generate QR"
+msgstr "Создать QR"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Images"
+msgstr "Картинки"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "On this device"
+msgstr "На этом устройстве"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Open image"
+msgstr "Открыть фото"
+
+msgid "Paste image"
+msgstr "Вставить фото"
+
+msgid "Paused"
+msgstr "Пауза"
+
+msgid "QR code"
+msgstr "QR-код"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Quick tools"
+msgstr "Быстрые действия"
+
+msgid "Read QR"
+msgstr "Читать QR"
+
+msgid "Redo"
+msgstr "Повторить"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save PNG"
+msgstr "Сохранить PNG"
+
+msgid "Save a copy"
+msgstr "Сохранить копию"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Stash"
+msgstr "Файлы"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Text tools"
+msgstr "Работа с текстом"
+
+msgid "Undo"
+msgstr "Отменить"

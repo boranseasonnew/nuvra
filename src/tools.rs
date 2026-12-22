@@ -120,7 +120,23 @@ fn load(path: &Path) -> Result<(DynamicImage, SharedPixelBuffer<Rgba8Pixel>), St
     if let Some(o) = orientation {
         img.apply_orientation(o)
     }
-    let rgba = img.thumbnail(w.min(960), h.min(960)).into_rgba8();
+    preview(img)
+}
+fn paste_image() -> Result<(DynamicImage, SharedPixelBuffer<Rgba8Pixel>), String> {
+    let data = arboard::Clipboard::new()
+        .and_then(|mut c| c.get_image())
+        .map_err(|_| "Copy an image first.")?;
+    let (w, h) = (data.width as u32, data.height as u32);
+    dimensions((w, h), &w.to_string()).ok_or("Clipboard image too large.")?;
+    preview(DynamicImage::ImageRgba8(
+        image::RgbaImage::from_raw(w, h, data.bytes.into_owned())
+            .ok_or("Invalid clipboard image.")?,
+    ))
+}
+fn preview(img: DynamicImage) -> Result<(DynamicImage, SharedPixelBuffer<Rgba8Pixel>), String> {
+    let rgba = img
+        .thumbnail(img.width().min(960), img.height().min(960))
+        .into_rgba8();
     let preview = SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
         rgba.as_raw(),
         rgba.width(),
@@ -129,11 +145,12 @@ fn load(path: &Path) -> Result<(DynamicImage, SharedPixelBuffer<Rgba8Pixel>), St
     Ok((img, preview))
 }
 
-fn export(
+pub(crate) fn export(
     img: &DynamicImage,
     size: (u32, u32),
     format: ImageFormat,
     path: &Path,
+    quality: u8,
 ) -> Result<(), String> {
     let scaled;
     let img = if img.dimensions() == size {
@@ -157,8 +174,12 @@ fn export(
         _ => img,
     };
     let mut bytes = Cursor::new(Vec::new());
-    img.write_to(&mut bytes, format)
-        .map_err(|_| "Could not convert the image.")?;
+    if format == ImageFormat::Jpeg {
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut bytes, quality).encode_image(img)
+    } else {
+        img.write_to(&mut bytes, format)
+    }
+    .map_err(|_| "Could not convert the image.")?;
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -187,21 +208,27 @@ pub fn setup(window: &AppWindow) {
     let current = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
     let state = current.clone();
     let weak = window.as_weak();
-    b.on_pick(move || {
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("Image", &["png", "jpg", "jpeg", "webp"])
-            .pick_file()
-        else {
-            return;
+    b.on_pick(move |paste| {
+        let path = if paste {
+            "Clipboard.png".into()
+        } else {
+            let Some(path) = rfd::FileDialog::new()
+                .add_filter("Image", &["png", "jpg", "jpeg", "webp"])
+                .pick_file()
+            else {
+                return;
+            };
+            path
         };
         let Some(win) = weak.upgrade() else { return };
         let bridge = win.global::<ToolsBridge>();
         bridge.set_busy(true);
+        bridge.set_scanned("".into());
         bridge.set_image_note("Opening image…".into());
         let state = state.clone();
         let weak = weak.clone();
         std::thread::spawn(move || {
-            let result = load(&path);
+            let result = if paste { paste_image() } else { load(&path) };
             let _ = weak.upgrade_in_event_loop(move |win| {
                 let b = win.global::<ToolsBridge>();
                 b.set_busy(false);
@@ -221,7 +248,7 @@ pub fn setup(window: &AppWindow) {
                         b.set_pixels(w.to_string().into());
                         b.set_target_height(h.to_string().into());
                         b.set_image_note(
-                            "Only the first frame is saved. The original stays unchanged.".into(),
+                            "Exports omit source metadata and keep the first frame only.".into(),
                         );
                     }
                     Err(e) => b.set_image_note(e.into()),
@@ -242,13 +269,64 @@ pub fn setup(window: &AppWindow) {
             b.set_target_height(size.map(|(_, h)| h.to_string()).unwrap_or_default().into());
             b.set_image_note(
                 if size.is_some() {
-                    "Only the first frame is saved. The original stays unchanged."
+                    "Exports omit source metadata and keep the first frame only."
                 } else {
                     "Enter a valid width. Maximum size is 32 MP and 16,384 px per side."
                 }
                 .into(),
             );
         }
+    });
+    let weak = window.as_weak();
+    b.on_snip(move || {
+        let Some(win) = weak.upgrade() else { return };
+        win.set_page(3);
+        #[cfg(windows)]
+        let message = if std::process::Command::new("explorer.exe")
+            .arg("ms-screenclip:")
+            .spawn()
+            .is_ok()
+        {
+            "Select an area, then click Paste image here."
+        } else {
+            "Press Win + Shift + S, then click Paste image."
+        };
+        #[cfg(not(windows))]
+        let message = "Copy a screenshot with your system tool, then click Paste image.";
+        win.global::<ToolsBridge>().set_image_note(message.into());
+    });
+    let weak = window.as_weak();
+    let state = current.clone();
+    b.on_scan(move |op| {
+        let Some(win) = weak.upgrade() else { return };
+        let b = win.global::<ToolsBridge>();
+        let Some(img) = state.lock().unwrap().clone() else {
+            return;
+        };
+        b.set_busy(true);
+        b.set_image_note("Processing…".into());
+        let weak = weak.clone();
+        std::thread::spawn(move || {
+            let result = match op {
+                0 => crate::scan::ocr(&img),
+                1 => crate::scan::read(&img),
+                _ => crate::canvas::encode_image(&img),
+            };
+            let _ = weak.upgrade_in_event_loop(move |win| {
+                let b = win.global::<ToolsBridge>();
+                b.set_busy(false);
+                b.set_image_note("".into());
+                match result {
+                    Err(e) => b.set_image_note(e.into()),
+                    Ok(s) if op == 2 => win
+                        .global::<crate::CanvasBridge>()
+                        .invoke_insert_image(s.into()),
+                    Ok(s) => {
+                        b.set_scanned(s.into());
+                    }
+                }
+            });
+        });
     });
     let weak = window.as_weak();
     b.on_save(move || {
@@ -278,11 +356,12 @@ pub fn setup(window: &AppWindow) {
             return;
         };
         path.set_extension(ext);
+        let quality = b.get_quality().clamp(1, 100) as u8;
         b.set_busy(true);
         b.set_image_note("Saving a copy…".into());
         let weak = weak.clone();
         std::thread::spawn(move || {
-            let message = match export(&img, size, fmt, &path) {
+            let message = match export(&img, size, fmt, &path, quality) {
                 Ok(()) => format!("Saved · {}", path.display()),
                 Err(e) => e,
             };
@@ -321,6 +400,23 @@ pub fn setup(window: &AppWindow) {
                     s.chars().count(),
                     s.split_whitespace().count()
                 )
+                .into(),
+            );
+        }
+    });
+    let weak = window.as_weak();
+    b.on_copy_scan(move || {
+        if let Some(win) = weak.upgrade() {
+            let b = win.global::<ToolsBridge>();
+            let ok = arboard::Clipboard::new()
+                .and_then(|mut c| c.set_text(b.get_scanned().to_string()))
+                .is_ok();
+            b.set_image_note(
+                if ok {
+                    "Copied to clipboard."
+                } else {
+                    "Clipboard unavailable."
+                }
                 .into(),
             );
         }
@@ -374,6 +470,21 @@ mod tests {
         assert_eq!(dimensions((1, 1), "9000"), None);
     }
     #[test]
+    fn jpeg_quality_changes_size() {
+        let img = DynamicImage::ImageRgb8(image::RgbImage::from_fn(160, 160, |x, y| {
+            image::Rgb([(x * y) as u8, x as u8, y as u8])
+        }));
+        let bytes = |q| {
+            let path =
+                std::env::temp_dir().join(format!("nuvra-test-{}-{q}.jpg", std::process::id()));
+            export(&img, (160, 160), ImageFormat::Jpeg, &path, q).unwrap();
+            let len = std::fs::metadata(&path).unwrap().len();
+            std::fs::remove_file(path).unwrap();
+            len
+        };
+        assert!(bytes(20) < bytes(95));
+    }
+    #[test]
     fn round_trip_and_no_overwrite() {
         for format in [ImageFormat::Png, ImageFormat::Jpeg, ImageFormat::WebP] {
             let path = std::env::temp_dir().join(format!(
@@ -386,8 +497,8 @@ mod tests {
                 format.extensions_str()[0]
             ));
             let img = DynamicImage::new_rgba8(4, 4);
-            export(&img, (2, 2), format, &path).unwrap();
-            assert!(export(&img, (3, 3), format, &path).is_err());
+            export(&img, (2, 2), format, &path, 80).unwrap();
+            assert!(export(&img, (3, 3), format, &path, 80).is_err());
             let out = image::open(&path).unwrap();
             std::fs::remove_file(path).unwrap();
             assert_eq!(out.dimensions(), (2, 2));

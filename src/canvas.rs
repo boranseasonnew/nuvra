@@ -49,7 +49,8 @@ fn typeface(hand: bool) -> Option<&'static fontdue::Font> {
 struct Mark {
     hand: bool,
     target: Option<usize>,
-    label: String,
+    bitmap: Option<Rc<Pixmap>>,
+    label: Rc<String>,
     tool: i32,
     color: Color,
     width: f32,
@@ -66,7 +67,7 @@ impl Mark {
         layout.reset(&LayoutSettings {
             x,
             y,
-            max_width: None,
+            max_width: (self.tool == 9).then_some(self.width * 10.),
             ..Default::default()
         });
         layout.append(&[font], &TextStyle::new(&self.label, self.width, 0));
@@ -74,6 +75,9 @@ impl Mark {
         let channels = [color.red(), color.green(), color.blue()];
         let data = surface.data_mut();
         for glyph in layout.glyphs() {
+            if self.tool == 9 && glyph.y + glyph.height as f32 > y + self.width * 6. {
+                continue;
+            }
             if glyph.y >= H as f32
                 || glyph.y + (glyph.height as f32) < 0.
                 || glyph.x >= W as f32
@@ -101,6 +105,29 @@ impl Mark {
     fn render(&self, surface: &mut Pixmap) {
         let (x, y) = self.points[0];
         let (a, b) = *self.points.last().unwrap();
+        if let Some(bmp) = &self.bitmap {
+            let transform =
+                Transform::from_scale((a - x) / bmp.width() as f32, (b - y) / bmp.height() as f32)
+                    .post_translate(x, y);
+            surface.draw_pixmap(
+                0,
+                0,
+                bmp.as_ref().as_ref(),
+                &Default::default(),
+                transform,
+                None,
+            );
+            return;
+        }
+        if self.tool == 9 {
+            let mut paint = Paint::default();
+            paint.set_color_rgba8(255, 228, 130, 255);
+            if let Some(rect) = Rect::from_xywh(a, b, self.width * 11., self.width * 7.) {
+                surface.fill_rect(rect, &paint, Transform::identity(), None);
+            }
+            self.render_label(surface, a + self.width * 0.5, b + self.width * 0.5);
+            return;
+        }
         if self.tool == 6 {
             self.render_label(surface, a, b);
             return;
@@ -190,7 +217,7 @@ impl Drawing {
                 [c.red(), c.green(), c.blue()],
                 m.width / self.scale(),
                 m.hand,
-                m.label,
+                (*m.label).clone(),
                 points,
             ));
         }
@@ -218,10 +245,11 @@ impl Drawing {
             zoom_steps,
             ..Default::default()
         };
+        let mut images = 0;
         for (tool, [r, g, b], width, hand, label, points) in objects {
-            if !(0..=6).contains(&tool)
+            if !matches!(tool, 0..=6 | 9 | 10)
                 || !(0.5..=80.).contains(&width)
-                || label.chars().count() > 512
+                || (tool != 10 && label.chars().count() > 512)
                 || points.is_empty()
                 || !points.iter().copied().all(valid)
             {
@@ -231,7 +259,16 @@ impl Drawing {
                 target: None,
                 tool,
                 hand,
-                label,
+                bitmap: if tool == 10 {
+                    images += 1;
+                    if images > 16 || points.len() != 2 {
+                        return Err("Invalid image count or bounds.".into());
+                    }
+                    Some(decode_image(&label)?)
+                } else {
+                    None
+                },
+                label: Rc::new(label),
                 color: Color::from_rgba8(r, g, b, 255),
                 width,
                 points,
@@ -353,6 +390,10 @@ impl Drawing {
                 a = a.max(u);
                 b = b.max(v);
             }
+            if m.tool == 9 {
+                a += m.width * 11.;
+                b += m.width * 7.;
+            }
             if m.tool == 6 {
                 a += m.width * 0.65 * m.label.chars().count() as f32;
                 b += m.width * 1.4;
@@ -400,7 +441,8 @@ impl Drawing {
         match phase {
             0 => {
                 self.draft = Some(Mark {
-                    label: String::new(),
+                    bitmap: None,
+                    label: Rc::default(),
                     hand: false,
                     target,
                     tool,
@@ -462,9 +504,66 @@ impl Drawing {
     }
 }
 
+pub fn encode_image(img: &image::DynamicImage) -> Result<String, String> {
+    use base64::Engine;
+    let img = img
+        .thumbnail(img.width().min(1080), img.height().min(620))
+        .to_rgba8();
+    let mut data = std::io::Cursor::new(Vec::new());
+    img.write_to(&mut data, image::ImageFormat::Png)
+        .map_err(|e| e.to_string())?;
+    Ok(base64::engine::general_purpose::STANDARD.encode(data.into_inner()))
+}
+fn decode_image(label: &str) -> Result<Rc<Pixmap>, String> {
+    use base64::Engine;
+    let data = base64::engine::general_purpose::STANDARD
+        .decode(label)
+        .map_err(|e| e.to_string())?;
+    let (w, h) =
+        image::ImageReader::with_format(std::io::Cursor::new(&data), image::ImageFormat::Png)
+            .into_dimensions()
+            .map_err(|e| e.to_string())?;
+    if w > 1080 || h > 620 {
+        return Err("Canvas image too large.".into());
+    }
+    Pixmap::decode_png(&data)
+        .map(Rc::new)
+        .map_err(|e| e.to_string())
+}
 pub fn setup(window: &AppWindow) {
     let state = Rc::new(RefCell::new(Drawing::default()));
     let bridge = window.global::<CanvasBridge>();
+    let insert = state.clone();
+    let weak = window.as_weak();
+    bridge.on_insert_image(move |label| {
+        let Some(win) = weak.upgrade() else { return };
+        let mut d = insert.borrow_mut();
+        let Ok(bmp) = decode_image(&label) else {
+            return;
+        };
+        let x = (W - bmp.width()) as f32 / 2.;
+        let y = (H - bmp.height()) as f32 / 2.;
+        let points = vec![d.world((x, y)), d.world((W as f32 - x, H as f32 - y))];
+        d.history.push(Some(Mark {
+            bitmap: Some(bmp),
+            hand: false,
+            target: None,
+            label: Rc::new(label.to_string()),
+            tool: 10,
+            color: Color::BLACK,
+            width: 1.,
+            points,
+        }));
+        if let Err(e) = d.encode() {
+            d.history.pop();
+            win.global::<crate::ToolsBridge>().set_image_note(e.into());
+            return;
+        }
+        d.cache = None;
+        d.future.clear();
+        d.show(&win);
+        win.set_page(2);
+    });
     let pen = state.clone();
     let weak = window.as_weak();
     bridge.on_draw(move |phase, x, y, tool, ink, width| {
@@ -474,7 +573,7 @@ pub fn setup(window: &AppWindow) {
         let mut drawing = pen.borrow_mut();
         let bridge = window.global::<CanvasBridge>();
         let label = bridge.get_lettering();
-        if phase == 0 && tool == 6 {
+        if phase == 0 && matches!(tool, 6 | 9) {
             let error = if label.trim().is_empty() {
                 "Enter your text first"
             } else if label.chars().count() > 512 {
@@ -493,9 +592,9 @@ pub fn setup(window: &AppWindow) {
             return;
         }
         drawing.pointer(phase, pos, tool, color, width);
-        if phase == 0 && tool == 6 {
+        if phase == 0 && matches!(tool, 6 | 9) {
             if let Some(mark) = drawing.draft.as_mut() {
-                mark.label = label.to_string();
+                mark.label = Rc::new(label.to_string());
                 mark.hand = bridge.get_hand();
             }
         }
@@ -565,6 +664,29 @@ mod tests {
         assert!(d.preview() == orig);
     }
     #[test]
+    fn bitmap_and_note_roundtrip() {
+        let mut d = Drawing::default();
+        let label = encode_image(&image::DynamicImage::ImageRgb8(
+            image::RgbImage::from_pixel(32, 32, image::Rgb([210, 30, 30])),
+        ))
+        .unwrap();
+        d.history.push(Some(Mark {
+            tool: 10,
+            bitmap: Some(decode_image(&label).unwrap()),
+            label: Rc::new(label),
+            width: 1.,
+            color: Color::BLACK,
+            hand: false,
+            points: vec![(20., 20.), (52., 52.)],
+            target: None,
+        }));
+        drag(&mut d, 9);
+        let mut restored = Drawing::decode(&d.encode().unwrap()).unwrap();
+        assert_eq!(restored.preview(), d.preview());
+        assert_eq!(restored.preview().pixel(30, 30).unwrap().red(), 210);
+        assert!(decode_image("bad-data").is_err());
+    }
+    #[test]
     fn project_round_trip() {
         let mut d = Drawing::default();
         drag(&mut d, 1);
@@ -596,7 +718,7 @@ mod tests {
         let mut drawing = Drawing::default();
         let blank = drawing.preview();
         drawing.pointer(0, (50., 30.), 6, Color::BLACK, 32.);
-        drawing.draft.as_mut().unwrap().label = label.into();
+        drawing.draft.as_mut().unwrap().label = Rc::new(label.into());
         drawing.pointer(2, (50., 30.), 6, Color::BLACK, 32.);
         assert!(drawing.preview() != blank);
         drawing.edit(0);

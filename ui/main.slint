@@ -2,7 +2,7 @@ import { Theme } from "theme.slint";
 import { CanvasPage, CanvasBridge } from "canvas.slint";
 import { ClipboardPage, ClipboardRow, ClipboardBridge } from "clipboard.slint";
 import { ToolsPage, ToolsBridge, Action } from "tools.slint";
-import { AboutSlint, ListView, Palette } from "std-widgets.slint";
+import { AboutSlint, ComboBox, ListView, Palette } from "std-widgets.slint";
 export { CanvasBridge, ClipboardBridge, ClipboardRow, ToolsBridge }
 
 component Glyph inherits Rectangle {
@@ -18,51 +18,39 @@ component Glyph inherits Rectangle {
             "M3 20L4 15L17 2L22 7L9 20L3 21ZM14 5L19 10M13 21H22",
             "M3 4H21V20H3ZM3 17L9 11L14 16L17 13L21 17M15 8H17V10H15Z",
             "M4 8V4H20V8M12 4V21M7 21H17",
-            "M2 6H9L11 9H22V20H2ZM2 9V4H9L11 6H20V9"
+            "M2 6H9L11 9H22V20H2ZM2 9V4H9L11 6H20V9",
+            "M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15M8 9H16V15H8Z",
+            "M3 3H9V9H3ZM15 3H21V9H15ZM3 15H9V21H3ZM15 14V18H18V21M21 14V17",
+            "M3 8V4H7M17 4H21V8M3 16V20H7M17 20H21V16M7 9H17M7 13H17M7 16H13"
         ][root.idx];
     }
 }
 
-component Link inherits Rectangle {
+component Shortcut inherits Rectangle {
     in property <string> label;
-    in property <bool> active;
+    in property <string> detail;
     in property <int> idx;
     callback pick();
-    height: 43px;
-    border-radius: 11px;
-    background: active ? Theme.cffdec2 : area.has-hover ? Theme.cfff6ed : transparent;
-    HorizontalLayout {
-        padding-left: 12px; spacing: 10px; alignment: start;
-        Glyph { idx: root.idx; y: 10px; }
-        Text { text: root.label; color: Theme.c392923; font-size: 14px; font-weight: root.active ? 700 : 500; vertical-alignment: center; height: 43px; }
-    }
-    area := TouchArea { mouse-cursor: pointer; clicked => { root.pick(); } }
-}
-
-component Tile inherits Rectangle {
-    in property <string> label;
-    in property <string> hint;
-    in property <int> idx;
-    callback pick();
-    background: tap.has-hover ? Theme.cfffbf6 : white;
-    border-radius: 18px;
-    border-width: 1px;
-    border-color: tap.has-hover ? Theme.cd6986b : Theme.ceae2da;
+    horizontal-stretch: 1;
+    border-radius: 19px;
+    background: hit.has-hover ? Theme.cfff6ed : Theme.cfffdfb;
+    border-width: 1px; border-color: hit.has-hover ? Theme.ce4a477 : Theme.ceae2da;
     VerticalLayout {
-        padding: 20px; spacing: 6px;
+        padding: 19px; spacing: 5px;
         HorizontalLayout {
             Rectangle {
                 width: 42px; height: 42px; border-radius: 13px;
-                background: Theme.dark ? #45342b : [#ffe2c8,#dcebdc,#e9e1f9,#fae6b9][root.idx - 1];
-                Glyph { idx: root.idx; }
+                background: Theme.dark ? #494237 : [#ffe2c9,#dcece2,#e5e2f9,#ffedba][root.idx];
+                Glyph { idx: [6,7,8,2][root.idx]; }
             }
-            Text { text: "↗"; color: Theme.c775f50; horizontal-alignment: right; font-size: 21px; }
+            Rectangle {horizontal-stretch: 1;}
+            Path {width: 14px; height: 14px; commands: "M3 17L17 3M5 3H17V15";viewbox-width:20;viewbox-height:20;stroke:Theme.c715d52;stroke-width:1.6px;}
         }
-        Rectangle { vertical-stretch: 1; }
-        Text { text: root.label; color: Theme.c392923; font-size: 21px; font-weight: 700; }
-        Text { text: root.hint; color: Theme.c705f56; font-size: 14px; wrap: word-wrap; }
+        Rectangle {vertical-stretch: 1;}
+        Text {text: root.label; font-weight: 700; font-size: 17px; color: Theme.c392923; overflow:elide;}
+        Text {text: root.detail; font-size: 13px; color: Theme.c715d52;overflow:elide;}
     }
-    tap := TouchArea { mouse-cursor: pointer; clicked => { root.pick(); } }
+    hit := TouchArea {mouse-cursor:pointer; clicked=>{root.pick();}}
 }
 
 export component AppWindow inherits Window {
@@ -73,7 +61,7 @@ export component AppWindow inherits Window {
     in-out property <bool> desktop;
     in-out property <string> pref-note;
     callback toggle-hotkey();
-    callback save-theme();
+    callback save-theme(); in-out property <int> language; callback switch-language(int);
     callback hide-to-tray();
     callback dropped(string);
     public function activate() {root.quick = true; keys.focus();}
@@ -88,7 +76,7 @@ export component AppWindow inherits Window {
     in-out property <[string]> files;
     in-out property <string> feedback: "Add files from different folders, then copy them together.";
     callback stash(int);
-    private property <bool> quick: false;
+    in-out property <bool> quick: false;
     forward-focus: keys;
     keys := FocusScope {
         key-pressed(ev) => {
@@ -105,66 +93,73 @@ export component AppWindow inherits Window {
             }
             return reject;
         }
-    HorizontalLayout {
-        Rectangle {
-            width: 192px; background: Theme.cf3ece5;
-            VerticalLayout {
-                padding: 14px; padding-top: 27px; spacing: 6px;
-                HorizontalLayout {
-                    padding-left: 7px; spacing: 10px; height: 44px;
-                    Image { width: 44px; source: @image-url("../assets/nuvra.png"); }
-                    Text { text: "Nuvra"; color: Theme.c392923; font-size: 24px; font-weight: 800; }
-                }
-                Rectangle { height: 26px; }
-                for name[i] in root.names: Link {
-                    label: name; idx: i; active: root.page == i;
-                    pick => { root.page = i; }
-                }
-                Rectangle { height: 8px; }
-                Action { label: @tr("Quick panel   Ctrl K"); pressed => { root.quick = true; keys.focus(); } }
-                Rectangle { vertical-stretch: 1; }
-                Action { label: @tr("Settings"); active: root.page == 7; pressed => {root.page = 7;} }
+    VerticalLayout {
+        HorizontalLayout {
+            height: 82px; padding-left: 36px; padding-right: 36px; spacing: 5px;
+            Rectangle {
+                width: 148px;
+                Image {x:0px; width:38px;height:38px;source:@image-url("../assets/nuvra.png");}
+                Text {x:48px;text:"Nuvra";font-weight:800;font-size:23px;color:Theme.c392923;}
+                TouchArea {mouse-cursor:pointer;clicked=>{root.page=6;}}
+            }
+            for title[i] in root.names: Rectangle {
+                horizontal-stretch: 1;
                 Rectangle {
-                    height: 76px; background: Theme.cfffaf5; border-radius: 13px;
-                    VerticalLayout {
-                        padding: 12px;
-                        Text { text: @tr("Clipboard history"); font-size: 13px; font-weight: 600; color: Theme.c47362d; }
-                        Text { text: ClipboardBridge.monitoring ? @tr("●  Recording") : @tr("○  Paused"); color: ClipboardBridge.monitoring ? Theme.c226548 : Theme.c806858; font-size: 13px; }
-                    }
-                    TouchArea { mouse-cursor: pointer; clicked => { root.page = 1; } }
-                }
-                Rectangle {
-                    height: 30px;
-                    Text { text: @tr("   About Nuvra    ·    0.2.0"); color: Theme.c806858; font-size: 12px; vertical-alignment: center; }
-                    TouchArea { mouse-cursor: pointer; clicked => { root.page = 6; } }
+                    height: 38px; border-radius: 12px;
+                    background: root.page==i ? Theme.cffdec2 : nav.has-hover ? Theme.ceee9e5 : transparent;
+                    Text {text:title; font-size:14px; font-weight:root.page==i?700:500; color:Theme.c392923; horizontal-alignment:center;overflow:elide;}
+                    nav := TouchArea {mouse-cursor:pointer;clicked=>{root.page=i;}}
                 }
             }
+            Rectangle {width:16px;}
+            Rectangle {width:112px;Action {label:"◉    Ctrl + K";pressed=>{root.activate();}}}
+            Rectangle {width:104px;Action {label:@tr("Settings"); active:root.page==7;pressed=>{root.page=7;}}}
         }
         Rectangle {
-            horizontal-stretch: 1;
-            if root.page == 0: VerticalLayout {
-                padding: 32px; spacing: 16px;
+            vertical-stretch: 1;
+            if root.page==0 || root.page==9: VerticalLayout {
+                padding-left:36px; padding-right:36px; padding-bottom:24px; spacing:20px;
                 Rectangle {
-                    height: 146px; border-radius: 22px; background: @linear-gradient(105deg,Theme.cffe9d5,Theme.cf4bc91);
+                    vertical-stretch: 2; min-height:245px; max-height:350px;
+                    background: root.dark ? #233d35 : #e3eddf; border-radius:26px; clip:true;
+                    Image {source:@image-url("../assets/garden.svg");width:min(parent.width * 0.53,parent.height * 1.87);height:self.width * 0.5346; x:parent.width - self.width;y:parent.height - self.height;}
                     VerticalLayout {
-                        padding: 26px; alignment: center; spacing: 8px;
-                        Text { text: @tr("What are you working on?"); font-size: 30px; font-weight: 800; color: Theme.c392923; }
-                        Text { text: @tr("Drop files here to collect them in Stash."); font-size: 16px; color: Theme.c70442e; }
+                        padding-left:42px; alignment:center; spacing:10px;
+                        Text {text:@tr("Drop files here");font-size:36px;font-weight:800;color:root.dark?#f3ffeb:#243d30;}
+                        Text {text:@tr("Gather files from different folders and copy them together.");font-size:15px;color:root.dark?#c7dacd:#475b4a;}
+                        Rectangle {height:12px;}
+                        HorizontalLayout {alignment:start;spacing:10px;
+                            Rectangle {width:155px;height:44px;border-radius:12px;background:choose.has-hover?#40664a:#254934;
+                                Text {text:@tr("Choose files");horizontal-alignment:center;color:white;font-size:15px;font-weight:600;}
+                                choose:=TouchArea {mouse-cursor:pointer;clicked=>{root.page=5;root.stash(-1);}}
+                            }
+                            Rectangle {width:146px;height:44px;Action {label:@tr("Paste image");available:!ToolsBridge.busy;pressed=>{root.page=3;ToolsBridge.pick(true);}}}
+                        }
                     }
-                    Image { source: @image-url("../assets/nuvra.png"); width: 108px; height: 108px; x: parent.width - 134px; }
                 }
                 HorizontalLayout {
-                    spacing: 16px;
-                    Tile { idx: 1; label: @tr("Clipboard"); hint: @tr("Collect, search and pin your recent copies."); pick => { root.page = 1; } }
-                    Tile { idx: 2; label: @tr("Canvas"); hint: @tr("Sketch with pens, shapes, arrows and text."); pick => { root.page = 2; } }
+                    Text {text:@tr("Quick tools");font-size:21px;font-weight:700;color:Theme.c392923;horizontal-stretch:1;}
+                    Text {text:@tr("On this device");color:Theme.c226548;font-size:13px;font-weight:600;}
                 }
                 HorizontalLayout {
-                    spacing: 16px;
-                    Tile { idx: 3; label: @tr("Images"); hint: @tr("Resize and convert PNG, JPEG and WebP."); pick => { root.page = 3; } }
-                    Tile { idx: 4; label: @tr("Text"); hint: @tr("Format JSON, clean links and edit text."); pick => { root.page = 4; } }
+                    min-height:140px;max-height:175px;vertical-stretch:1;spacing:16px;
+                    for title[i] in [@tr("Capture"),@tr("QR code"),@tr("Extract text"),@tr("Canvas")]: Shortcut {
+                        idx:i;label:title;
+                        detail:[@tr("Select a screen area"),@tr("Turn a link into a code"),@tr("Read text from an image"),@tr("Draw or add a note")][i];
+                        pick=>{if i==0 {ToolsBridge.snip();} else if i==1 {root.page=8;} else if i==2 {root.page=3;if !ToolsBridge.busy && ToolsBridge.filename=="" {ToolsBridge.pick(false);}} else {root.page=2;}}
+                    }
                 }
-                Text { text: @tr("Ctrl + 1–5   Open a tool       /       Ctrl + 0   Home"); color: Theme.c7c675b; font-size: 13px; }
+                HorizontalLayout { height:28px;spacing:10px;
+                    Glyph {idx:1;}
+                    Text {text:@tr("Clipboard")+"   "+ClipboardBridge.count+"   ·   "+(ClipboardBridge.monitoring ? @tr("Monitoring") : @tr("Paused"));font-size:13px;color:Theme.c715d52;TouchArea {mouse-cursor:pointer;clicked=>{root.page=1;}}}
+                    Rectangle {width:22px;}
+                    Glyph {idx:5;}
+                    Text {text:@tr("Stash")+"   "+root.files.length;font-size:13px;color:Theme.c715d52;TouchArea {mouse-cursor:pointer;clicked=>{root.page=5;}}}
+                    Rectangle {horizontal-stretch:1;}
+                    Text {text:"Nuvra  0.3.0";font-size:13px;color:Theme.c715d52;}
+                }
             }
+            if root.page==8: ToolsPage {mode:2;}
             if root.page == 1: ClipboardPage {}
             if root.page == 2: CanvasPage {}
             if root.page == 3 || root.page == 4: ToolsPage { mode: root.page - 3; }
@@ -177,7 +172,11 @@ export component AppWindow inherits Window {
                     Action {label: @tr("Light"); active: !root.dark; pressed => {root.dark = false; root.save-theme();}}
                     Action {label: @tr("Dark"); active: root.dark; pressed => {root.dark = true; root.save-theme();}}
                 }
-                Text { text: @tr("Interface language    ·    English"); color: Theme.c715d52; font-size: 15px; }
+                HorizontalLayout { spacing:20px;
+ Text {text:@tr("Language"); color:Theme.c392923;font-weight:600;}
+ ComboBox {model:["English","Türkçe","Deutsch","Français","Español","Italiano","Português (Brasil)","Nederlands","Polski","Українська","Русский","Čeština","Svenska","Bahasa Indonesia","العربية","हिन्दी","日本語","한국어","简体中文","繁體中文","Tiếng Việt","ไทย"];current-index:root.language;selected(v)=>{root.switch-language(self.current-index);}}
+ Text {text:@tr("Preview translations · Some labels remain in English.");color:Theme.c715d52;}
+ }
                 Rectangle { height: 1px; background: Theme.ceae2da; }
                 Text { text: @tr("Desktop access"); font-size: 17px; font-weight: 600; color: Theme.c392923; }
                 Text { text: @tr("Ctrl + Alt + N opens the quick panel from other apps while Nuvra is running."); color: Theme.c715d52; }
@@ -189,12 +188,12 @@ export component AppWindow inherits Window {
                 Text { text: root.tray ? @tr("Click the fox in the Windows tray to restore. Closing the window quits Nuvra.") : @tr("Tray controls are unavailable in this session."); color: Theme.c715d52; }
                 Text { text: root.pref-note; color: Theme.c99512a; }
                 Rectangle {vertical-stretch: 1;}
-                Text { text: @tr("Only appearance and shortcut preferences are saved. Clipboard monitoring always starts off."); color: Theme.c715d52; }
+                Text { text: @tr("Appearance, language and shortcut preferences are saved. Clipboard monitoring always starts off."); color: Theme.c715d52; }
             }
             if root.page == 6: VerticalLayout {
                 padding: 42px; spacing: 18px; alignment: center;
                 Image { source: @image-url("../assets/nuvra.png"); height: 96px; image-fit: contain; }
-                Text { text: @tr("Nuvra   /   0.2.0 Preview"); font-size: 25px; font-weight: 700; color: Theme.c392923; horizontal-alignment: center; }
+                Text { text: @tr("Nuvra   /   0.3.0 Preview"); font-size: 25px; font-weight: 700; color: Theme.c392923; horizontal-alignment: center; }
                 Text { text: @tr("Local desktop tools for your everyday work."); color: Theme.c715d52; horizontal-alignment: center; }
                 Rectangle { height: 128px; AboutSlint { width: 208px; height: 128px; } }
             }
@@ -229,20 +228,21 @@ export component AppWindow inherits Window {
         }
     }
     if root.quick: Rectangle {
-        background: #28191566;
-        TouchArea { clicked => {root.quick = false;} }
+        background:#151811aa;
+        TouchArea {clicked=>{root.quick=false;}}
         Rectangle {
-            width: 420px; height: 422px; border-radius: 22px; background: Theme.cfffaf6;
-            VerticalLayout {
-                padding: 22px; spacing: 8px;
-                Text { text: @tr("Jump to a tool"); font-weight: 700; font-size: 22px; color: Theme.c392923; }
-                for name[i] in root.names: Link {
-                    idx: i; label: i + "     " + name;
-                    active: root.page == i;
-                    pick => {root.page = i; root.quick = false; keys.focus();}
-                }
-                Text { text: @tr("Press a number to open   ·   Esc to close"); color: Theme.c715d52; font-size: 13px; }
+            width:472px; height:472px; border-radius:236px; background:Theme.cfaf7f3;
+            for title[i] in root.names: Rectangle {
+                width:130px;height:96px;border-radius:28px;
+                x:171px + [0px,139px,139px,0px,-139px,-139px][i];
+                y:188px + [-160px,-80px,80px,160px,80px,-80px][i];
+                background:petal.has-hover ? Theme.cffdec2 : Theme.cfffdfb;
+                Glyph {idx:i;y:20px;}
+                Text {text:i+"  "+title;y:53px;height:22px;horizontal-alignment:center;color:Theme.c392923;font-weight:600;}
+                petal:=TouchArea {mouse-cursor:pointer;clicked=>{root.page=i;root.quick=false;keys.focus();}}
             }
+            Image {source:@image-url("../assets/nuvra.png");width:76px;height:76px;y:179px;TouchArea {mouse-cursor:pointer;clicked=>{root.quick=false;}}}
+            Text {text:"Esc";color:Theme.c715d52;y:264px;height:20px;horizontal-alignment:center;}
         }
     }
 }

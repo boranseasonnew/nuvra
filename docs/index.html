@@ -42,22 +42,23 @@ footer{font-size:14px;color:#705c4e}
 <main>
   <section class="intro">
     <h1>Copy. Sketch.<br><em>Convert.</em></h1>
-    <div><p>Sketch a diagram, clean a link or gather files from five folders. Nuvra keeps the work on your desktop.</p>
+    <div><p>Extract text from a screenshot, create a QR code or sketch on an image. Nuvra keeps the work on your desktop.</p>
     <a href="https://github.com/boranseasonnew/nuvra#build">Build the Windows preview ↗</a></div>
   </section>
   <section class="demo" aria-label="Preview the desktop app">
     <div class="tabs">
       <button aria-pressed="true" data-view="canvas">Canvas</button>
       <button aria-pressed="false" data-view="home">Home</button>
+      <button aria-pressed="false" data-view="qr">QR</button>
       <button aria-pressed="false" data-view="text">Text</button>
       <button aria-pressed="false" data-view="settings">Settings</button>
     </div>
     <img id="preview" src="media/canvas.png" alt="Nuvra Canvas on Windows">
   </section>
   <section class="info"><h2>Keep the sketch.</h2><p>Save an editable .nuvra project to keep the whole drawing, including objects outside the current view. Export the visible area as a PNG when you're ready to share.</p></section>
-  <section class="info" id="privacy"><h2>What stays on disk?</h2><p>Nuvra saves your theme and shortcut preferences. Clipboard history starts off and stays in memory when enabled. Closing the app clears that list, including pins. Your system clipboard is separate.</p></section>
+  <section class="info" id="privacy"><h2>What stays on disk?</h2><p>Nuvra saves your theme, language and shortcut preferences. Clipboard history starts off and stays in memory when enabled. Closing the app clears that list, including pins. Your system clipboard is separate.</p></section>
 </main>
-<footer><span>Nuvra 0.2.0 · Windows preview</span><a href="https://github.com/boranseasonnew/nuvra/blob/main/docs/ROADMAP.md">Roadmap ↗</a></footer>
+<footer><span>Nuvra 0.3.0 · Windows preview</span><a href="https://github.com/boranseasonnew/nuvra/blob/main/docs/ROADMAP.md">Roadmap ↗</a></footer>
 <script>
 const shot=document.querySelector('#preview')
 const buttons=document.querySelectorAll('button[data-view]')

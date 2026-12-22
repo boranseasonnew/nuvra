@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Naar canvas"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "Canvas"
+msgstr "Canvas"
+
+msgid "Capture"
+msgstr "Opname"
+
+msgid "Choose files"
+msgstr "Kies bestanden"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Clipboard"
+msgstr "Klembord"
+
+msgid "Clipboard history"
+msgstr "Klembordgeschiedenis"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Drop files here"
+msgstr "Zet bestanden hier neer"
+
+msgid "Extract text"
+msgstr "Tekst uitlezen"
+
+msgid "File stash"
+msgstr "Bestanden"
+
+msgid "Generate QR"
+msgstr "QR maken"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "Images"
+msgstr "Afbeeldingen"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Note"
+msgstr "Notitie"
+
+msgid "On this device"
+msgstr "Op dit apparaat"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Open image"
+msgstr "Afbeelding openen"
+
+msgid "Paste image"
+msgstr "Plak afbeelding"
+
+msgid "Paused"
+msgstr "Gepauzeerd"
+
+msgid "QR code"
+msgstr "QR-code"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "Quick tools"
+msgstr "Snelle tools"
+
+msgid "Read QR"
+msgstr "QR lezen"
+
+msgid "Redo"
+msgstr "Opnieuw"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save PNG"
+msgstr "PNG opslaan"
+
+msgid "Save a copy"
+msgstr "Kopie opslaan"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Stash"
+msgstr "Bestanden"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Text tools"
+msgstr "Teksttools"
+
+msgid "Undo"
+msgstr "Ongedaan"

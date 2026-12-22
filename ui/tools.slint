@@ -1,5 +1,5 @@
 import { Theme } from "theme.slint";
-import { LineEdit, TextEdit } from "std-widgets.slint";
+import { LineEdit, TextEdit, Slider } from "std-widgets.slint";
 
 export global ToolsBridge {
     in-out property <image> preview;
@@ -14,7 +14,15 @@ export global ToolsBridge {
     in-out property <string> stats;
     in-out property <string> image-note;
     in-out property <string> text-note;
-    callback pick();
+    callback pick(bool);
+ callback snip();
+ callback scan(int); callback copy-scan();
+ in-out property <string> scanned;
+ in-out property <int> quality: 80;
+ in-out property <string> qr-text;
+ in-out property <string> qr-note;
+ in-out property <image> qr-preview;
+ callback qr(bool);
     callback resize-info(string);
     callback save();
     callback transform(int);
@@ -63,7 +71,7 @@ component Panel inherits Rectangle {
 }
 
 export component ToolsPage inherits Rectangle {
-    in property <int> mode;
+    in property <int> mode; private property <image> empty;
     in-out property <string> status: mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
     background: Theme.cfaf7f3;
     VerticalLayout {
@@ -72,7 +80,7 @@ export component ToolsPage inherits Rectangle {
         HorizontalLayout {
             spacing: 12px;
             Text {
-                text: root.mode == 0 ? @tr("Image converter") : @tr("Text tools");
+                text: root.mode == 0 ? @tr("Images") : root.mode == 2 ? @tr("QR code") : @tr("Text tools");
                 font-size: 26px;
                 font-weight: 700;
                 color: Theme.c392923;
@@ -81,7 +89,24 @@ export component ToolsPage inherits Rectangle {
             }
             Label { text: @tr("Processed on this device"); vertical-alignment: center; }
         }
-        if root.mode == 0 : HorizontalLayout {
+        if root.mode == 2: HorizontalLayout {
+ spacing: 24px;
+ Panel { horizontal-stretch: 1; VerticalLayout { padding:24px; spacing:16px;
+ Label { text:@tr("Text or link"); }
+ TextEdit {text <=> ToolsBridge.qr-text; wrap:word-wrap; edited(s)=>{ToolsBridge.qr-preview=empty; ToolsBridge.qr-note="";} }
+ Action {label:@tr("Generate QR"); active:true; pressed=>{ToolsBridge.qr(false);}}
+ Action {label:@tr("Save PNG"); pressed=>{ToolsBridge.qr(true);}}
+ Label {text:@tr("To read a code, open it in Images.");}
+ }}
+ Panel { horizontal-stretch:1; Image {source:ToolsBridge.qr-preview; x:24px; y:24px; width:parent.width - 48px; height:parent.height - 48px; image-fit:contain;} }
+ }
+ if root.mode == 0 : HorizontalLayout {
+ spacing:8px;
+ Action {label:@tr("Paste image"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.pick(true);}}
+ Action {label:@tr("Capture"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.snip();}}
+ for name[i] in [@tr("Extract text"),@tr("Read QR"),@tr("Add to canvas")]: Action {label:name; available:!ToolsBridge.busy && ToolsBridge.filename!=""; pressed=>{ToolsBridge.scan(i);}}
+ }
+ if root.mode == 0 : HorizontalLayout {
             spacing: 16px;
             Panel {
                 horizontal-stretch: 1;
@@ -100,14 +125,14 @@ export component ToolsPage inherits Rectangle {
                     Text { text: @tr("Choose an image to get started"); font-size: 19px; font-weight: 600; color: Theme.c392923; horizontal-alignment: center; }
                     Label { text: @tr("PNG   ·   JPG   ·   WebP"); horizontal-alignment: center; }
                 }
-                if ToolsBridge.filename == "" : TouchArea { enabled: !ToolsBridge.busy; mouse-cursor: pointer; clicked => { ToolsBridge.pick(); } }
+                if ToolsBridge.filename == "" : TouchArea { enabled: !ToolsBridge.busy; mouse-cursor: pointer; clicked => { ToolsBridge.pick(false); } }
             }
             Panel {
-                width: 288px;
+                width: 310px;
                 VerticalLayout {
-                    padding: 18px;
-                    spacing: 10px;
-                    Action { label: ToolsBridge.filename == "" ? "Open image" : "Choose another image@tr("; available: !ToolsBridge.busy; active: ToolsBridge.filename == ")"; pressed => { ToolsBridge.pick(); } }
+                    padding: 14px;
+                    spacing: 6px;
+                    Action { label: ToolsBridge.filename == "" ? @tr("Open image") : @tr("Choose image"); available: !ToolsBridge.busy; active: ToolsBridge.filename == ""; pressed => { ToolsBridge.pick(false); } }
                     Label { text: ToolsBridge.filename; color: Theme.c392923; font-weight: 600; }
                     Label { text: ToolsBridge.dimensions; }
                     Rectangle { height: 1px; background: Theme.cede3db; }
@@ -118,7 +143,7 @@ export component ToolsPage inherits Rectangle {
                         input-type: number;
                         edited(value) => { ToolsBridge.resize-info(value); }
                     }
-                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : "Height  ·  @tr(" + ToolsBridge.target-height + ") px"; }
+                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : @tr("Height") + "   " + ToolsBridge.target-height + " px"; }
                     Label { text: @tr("Output format"); }
                     HorizontalLayout {
                         spacing: 6px;
@@ -129,13 +154,20 @@ export component ToolsPage inherits Rectangle {
                             pressed => { ToolsBridge.kind = idx; }
                         }
                     }
-                    Label { text: ToolsBridge.kind == 1 ? @tr("Transparent areas turn white.") : @tr("Transparency is preserved."); }
+                    if ToolsBridge.kind==1: HorizontalLayout { Label {text:@tr("Quality")+" "+ToolsBridge.quality;} Slider { minimum: 1; maximum:100; value:ToolsBridge.quality; changed(v)=>{ToolsBridge.quality=round(v);} } }
+ Label { text: ToolsBridge.kind == 1 ? @tr("Transparent areas turn white.") : @tr("Transparency is preserved."); }
                     Rectangle { vertical-stretch: 1; }
                     Action { label: ToolsBridge.busy ? @tr("Working…") : @tr("Save a copy"); active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
                 }
             }
         }
-        if root.mode == 1 : VerticalLayout {
+        if root.mode==0 && ToolsBridge.scanned!="": HorizontalLayout {
+ spacing:10px; height:74px;
+ TextEdit {text:ToolsBridge.scanned; read-only:true; wrap:word-wrap;}
+ Action {label:@tr("Copy"); active:true; pressed=>{ToolsBridge.copy-scan();}}
+ Action {label:@tr("Close"); pressed=>{ToolsBridge.scanned="";}}
+ }
+ if root.mode == 1 : VerticalLayout {
             spacing: 14px;
             HorizontalLayout {
                 spacing: 6px;
@@ -167,7 +199,7 @@ export component ToolsPage inherits Rectangle {
                             edited(value) => { ToolsBridge.count(value); }
                         }
                         Label { text: ToolsBridge.stats; }
-                        Action { label: @tr("Clear"); pressed => { ToolsBridge.source-text = "@tr("; ToolsBridge.count(")"); } }
+                        Action { label: @tr("Clear"); pressed => { ToolsBridge.source-text = ""; ToolsBridge.result-text = ""; ToolsBridge.count(""); ToolsBridge.text-note = ""; } }
                     }
                 }
                 Panel {
@@ -185,7 +217,7 @@ export component ToolsPage inherits Rectangle {
         }
         Label {
             height: 24px;
-            text: root.mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
+            text: root.mode == 0 ? ToolsBridge.image-note : root.mode == 2 ? ToolsBridge.qr-note : ToolsBridge.text-note;
         }
     }
 }

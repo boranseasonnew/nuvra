@@ -16,7 +16,7 @@ fn save(ui: &AppWindow) {
     let result = (|| -> std::io::Result<()> {
         let f = prefs().ok_or(std::io::ErrorKind::NotFound)?;
         std::fs::create_dir_all(f.parent().unwrap())?;
-        let json = serde_json::json!({"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
+        let json = serde_json::json!({"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
         std::fs::write(f, json.to_string())
     })();
     ui.set_pref_note(
@@ -28,11 +28,36 @@ fn save(ui: &AppWindow) {
         .into(),
     );
 }
+const LANGUAGES: [&str; 22] = [
+    "en", "tr", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "uk", "ru", "cs", "sv", "id", "ar",
+    "hi", "ja", "ko", "zh-CN", "zh-TW", "vi", "th",
+];
+fn select_language(ui: &AppWindow, index: usize) {
+    if let Some(code) = LANGUAGES.get(index) {
+        if slint::select_bundled_translation(code).is_ok() {
+            ui.set_language(index as i32)
+        } else {
+            ui.set_pref_note("Translation unavailable.".into())
+        }
+    }
+}
 pub fn setup(ui: &AppWindow) {
     let settings: serde_json::Value = prefs()
         .and_then(|f| std::fs::read(f).ok())
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
         .unwrap_or_default();
+    let index = LANGUAGES
+        .iter()
+        .position(|s| Some(*s) == settings["language"].as_str())
+        .unwrap_or(0);
+    select_language(ui, index);
+    let weak = ui.as_weak();
+    ui.on_switch_language(move |index| {
+        if let Some(ui) = weak.upgrade() {
+            select_language(&ui, index as usize);
+            save(&ui)
+        }
+    });
     ui.set_dark(settings["dark"].as_bool().unwrap_or(false));
     let weak = ui.as_weak();
     ui.on_save_theme(move || {

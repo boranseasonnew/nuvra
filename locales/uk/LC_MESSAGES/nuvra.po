@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "На полотно"
+
+msgid "Appearance"
+msgstr "Вигляд"
+
+msgid "Canvas"
+msgstr "Полотно"
+
+msgid "Capture"
+msgstr "Знімок"
+
+msgid "Choose files"
+msgstr "Вибрати файли"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgid "Clipboard"
+msgstr "Буфер"
+
+msgid "Clipboard history"
+msgstr "Історія буфера"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "Drop files here"
+msgstr "Перетягніть файли сюди"
+
+msgid "Extract text"
+msgstr "Зчитати текст"
+
+msgid "File stash"
+msgstr "Файли"
+
+msgid "Generate QR"
+msgstr "Створити QR"
+
+msgid "Home"
+msgstr "Головна"
+
+msgid "Images"
+msgstr "Зображення"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Note"
+msgstr "Нотатка"
+
+msgid "On this device"
+msgstr "На цьому пристрої"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Open image"
+msgstr "Відкрити фото"
+
+msgid "Paste image"
+msgstr "Вставити фото"
+
+msgid "Paused"
+msgstr "Пауза"
+
+msgid "QR code"
+msgstr "QR-код"
+
+msgid "Quality"
+msgstr "Якість"
+
+msgid "Quick tools"
+msgstr "Швидкі дії"
+
+msgid "Read QR"
+msgstr "Зчитати QR"
+
+msgid "Redo"
+msgstr "Повторити"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Save PNG"
+msgstr "Зберегти PNG"
+
+msgid "Save a copy"
+msgstr "Зберегти копію"
+
+msgid "Settings"
+msgstr "Параметри"
+
+msgid "Stash"
+msgstr "Файли"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Text tools"
+msgstr "Текстові засоби"
+
+msgid "Undo"
+msgstr "Скасувати"

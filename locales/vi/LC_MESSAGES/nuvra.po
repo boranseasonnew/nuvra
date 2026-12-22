@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Thêm vào bảng vẽ"
+
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgid "Canvas"
+msgstr "Bảng vẽ"
+
+msgid "Capture"
+msgstr "Chụp màn hình"
+
+msgid "Choose files"
+msgstr "Chọn tệp"
+
+msgid "Clear"
+msgstr "Xóa"
+
+msgid "Clipboard"
+msgstr "Bộ nhớ tạm"
+
+msgid "Clipboard history"
+msgstr "Lịch sử bộ nhớ tạm"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Drop files here"
+msgstr "Thả tệp vào đây"
+
+msgid "Extract text"
+msgstr "Trích văn bản"
+
+msgid "File stash"
+msgstr "Tệp"
+
+msgid "Generate QR"
+msgstr "Tạo mã QR"
+
+msgid "Home"
+msgstr "Trang chủ"
+
+msgid "Images"
+msgstr "Hình ảnh"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "On this device"
+msgstr "Trên thiết bị này"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open image"
+msgstr "Mở ảnh"
+
+msgid "Paste image"
+msgstr "Dán ảnh"
+
+msgid "Paused"
+msgstr "Tạm dừng"
+
+msgid "QR code"
+msgstr "Mã QR"
+
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgid "Quick tools"
+msgstr "Công cụ nhanh"
+
+msgid "Read QR"
+msgstr "Đọc mã QR"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save PNG"
+msgstr "Lưu PNG"
+
+msgid "Save a copy"
+msgstr "Lưu bản sao"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Stash"
+msgstr "Tệp"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Text tools"
+msgstr "Công cụ văn bản"
+
+msgid "Undo"
+msgstr "Hoàn tác"

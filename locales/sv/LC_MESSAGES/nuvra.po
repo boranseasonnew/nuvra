@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Till duken"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Canvas"
+msgstr "Duk"
+
+msgid "Capture"
+msgstr "Skärmklipp"
+
+msgid "Choose files"
+msgstr "Välj filer"
+
+msgid "Clear"
+msgstr "Rensa"
+
+msgid "Clipboard"
+msgstr "Urklipp"
+
+msgid "Clipboard history"
+msgstr "Urklippshistorik"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Dark"
+msgstr "Mörkt"
+
+msgid "Drop files here"
+msgstr "Släpp filer här"
+
+msgid "Extract text"
+msgstr "Läs text"
+
+msgid "File stash"
+msgstr "Filer"
+
+msgid "Generate QR"
+msgstr "Skapa QR"
+
+msgid "Home"
+msgstr "Hem"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Light"
+msgstr "Ljust"
+
+msgid "Note"
+msgstr "Notis"
+
+msgid "On this device"
+msgstr "På den här enheten"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open image"
+msgstr "Öppna bild"
+
+msgid "Paste image"
+msgstr "Klistra in bild"
+
+msgid "Paused"
+msgstr "Pausad"
+
+msgid "QR code"
+msgstr "QR-kod"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Quick tools"
+msgstr "Snabbverktyg"
+
+msgid "Read QR"
+msgstr "Läs QR"
+
+msgid "Redo"
+msgstr "Gör om"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Save PNG"
+msgstr "Spara PNG"
+
+msgid "Save a copy"
+msgstr "Spara kopia"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Stash"
+msgstr "Filer"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text tools"
+msgstr "Textverktyg"
+
+msgid "Undo"
+msgstr "Ångra"

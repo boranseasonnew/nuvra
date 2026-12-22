@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Ke kanvas"
+
+msgid "Appearance"
+msgstr "Tampilan"
+
+msgid "Canvas"
+msgstr "Kanvas"
+
+msgid "Capture"
+msgstr "Tangkapan layar"
+
+msgid "Choose files"
+msgstr "Pilih berkas"
+
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgid "Clipboard"
+msgstr "Papan klip"
+
+msgid "Clipboard history"
+msgstr "Riwayat papan klip"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Drop files here"
+msgstr "Letakkan berkas di sini"
+
+msgid "Extract text"
+msgstr "Ekstrak teks"
+
+msgid "File stash"
+msgstr "Berkas"
+
+msgid "Generate QR"
+msgstr "Buat QR"
+
+msgid "Home"
+msgstr "Beranda"
+
+msgid "Images"
+msgstr "Gambar"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "Note"
+msgstr "Catatan"
+
+msgid "On this device"
+msgstr "Di perangkat ini"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Open image"
+msgstr "Buka gambar"
+
+msgid "Paste image"
+msgstr "Tempel gambar"
+
+msgid "Paused"
+msgstr "Dijeda"
+
+msgid "QR code"
+msgstr "Kode QR"
+
+msgid "Quality"
+msgstr "Kualitas"
+
+msgid "Quick tools"
+msgstr "Alat cepat"
+
+msgid "Read QR"
+msgstr "Baca QR"
+
+msgid "Redo"
+msgstr "Ulangi"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Save PNG"
+msgstr "Simpan PNG"
+
+msgid "Save a copy"
+msgstr "Simpan salinan"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Stash"
+msgstr "Berkas"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Text tools"
+msgstr "Alat teks"
+
+msgid "Undo"
+msgstr "Urungkan"

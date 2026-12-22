@@ -1,5 +1,12 @@
 # Nuvra roadmap
 
+## 0.3 · Windows preview
+
+- Illustrated home, top navigation and radial quick menu
+- Windows screen clipping and local OCR, QR generation and scanning
+- JPEG quality, fresh image exports, Canvas image import and sticky notes
+- Partial translations in 21 languages alongside English
+
 ## 0.2 · Local desktop preview
 
 - Session clipboard with manual capture, opt-in monitoring, search and pins
@@ -15,7 +22,7 @@
 1. Test the clipboard, file dialogs, keyboard navigation and scaling on Windows. Measure idle memory, launch time and latency with a large image.
 2. Allow custom shortcuts and improve keyboard focus and tray recovery.
 3. Add precise object selection, text editing, project recovery and SVG export to Canvas.
-4. Add metadata removal, offline OCR, QR and PDF tools. Keep larger media dependencies optional.
+4. Improve OCR language selection and add PDF tools. Keep larger media dependencies optional.
 5. Test native builds on macOS, Linux X11 and Wayland. Keep manual paste available when background monitoring is unsupported.
 6. Finish the 22-language plan, signed distribution and release checks. Publish the prepared GitHub Pages site after review.
 

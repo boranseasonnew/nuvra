@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "कैनवास पर जोड़ें"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Canvas"
+msgstr "कैनवास"
+
+msgid "Capture"
+msgstr "कैप्चर"
+
+msgid "Choose files"
+msgstr "फ़ाइलें चुनें"
+
+msgid "Clear"
+msgstr "साफ़ करें"
+
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+msgid "Clipboard history"
+msgstr "क्लिपबोर्ड इतिहास"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Drop files here"
+msgstr "फ़ाइलें यहाँ छोड़ें"
+
+msgid "Extract text"
+msgstr "पाठ निकालें"
+
+msgid "File stash"
+msgstr "फ़ाइलें"
+
+msgid "Generate QR"
+msgstr "QR बनाएँ"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Images"
+msgstr "चित्र"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "Note"
+msgstr "नोट"
+
+msgid "On this device"
+msgstr "इस डिवाइस पर"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Open image"
+msgstr "चित्र खोलें"
+
+msgid "Paste image"
+msgstr "चित्र चिपकाएँ"
+
+msgid "Paused"
+msgstr "रुका हुआ"
+
+msgid "QR code"
+msgstr "QR कोड"
+
+msgid "Quality"
+msgstr "गुणवत्ता"
+
+msgid "Quick tools"
+msgstr "त्वरित टूल"
+
+msgid "Read QR"
+msgstr "QR पढ़ें"
+
+msgid "Redo"
+msgstr "फिर करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Save PNG"
+msgstr "PNG सहेजें"
+
+msgid "Save a copy"
+msgstr "कॉपी सहेजें"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Stash"
+msgstr "फ़ाइलें"
+
+msgid "Text"
+msgstr "पाठ"
+
+msgid "Text tools"
+msgstr "पाठ टूल"
+
+msgid "Undo"
+msgstr "पूर्ववत"

@@ -10,7 +10,7 @@ export global CanvasBridge {
     in-out property <bool> can-redo;
     in-out property <string> notice;
     callback draw(int, float, float, int, color, float);
-    callback action(int);
+    callback action(int); callback insert-image(string);
 }
 
 component Chip inherits Rectangle {
@@ -81,6 +81,7 @@ export component CanvasPage inherits Rectangle {
             HorizontalLayout {
                 padding: 8px;
                 spacing: 3px;
+                Chip {label:@tr("Note");active:root.tool==9;select=>{root.tool=9;}}
                 for name[i] in [@tr("Pen"), @tr("Line"), @tr("Rectangle"), @tr("Ellipse"), @tr("Arrow"), @tr("Eraser"), @tr("Text")]: Chip {
                     label: name;
                     active: root.tool == i;
@@ -109,7 +110,7 @@ export component CanvasPage inherits Rectangle {
                 }
             }
         }
-        if root.tool == 6: HorizontalLayout {
+        if (root.tool == 6 || root.tool == 9): HorizontalLayout {
             height: 36px;
             Chip { label: @tr("Sans"); active: !CanvasBridge.hand; select => {CanvasBridge.hand=false;} }
             Chip { label: @tr("Hand"); active: CanvasBridge.hand; select => {CanvasBridge.hand=true;} }
@@ -139,7 +140,7 @@ export component CanvasPage inherits Rectangle {
                     mouse-cursor: crosshair;
                     function send(phase: int) {
                         CanvasBridge.draw(phase, self.mouse-x / self.width, self.mouse-y / self.height,
-                            root.tool, root.ink, root.tool == 6 ? root.text-size : root.thickness);
+                            root.tool, root.ink, (root.tool == 6 || root.tool == 9) ? root.text-size : root.thickness);
                     }
                     pointer-event(e) => {
                         if e.button == PointerEventButton.left {
@@ -155,12 +156,12 @@ export component CanvasPage inherits Rectangle {
         HorizontalLayout {
             height: 34px;
             spacing: 4px;
-            Text { text: root.tool == 6 ? @tr("Size") : @tr("Width"); color: Theme.c715e52; font-size: 13px; vertical-alignment: center; }
-            for size in (root.tool == 6 ? [16, 24, 32, 48, 72] : [2, 5, 10, 20, 40]): Chip {
+            Text { text: (root.tool == 6 || root.tool == 9) ? @tr("Size") : @tr("Width"); color: Theme.c715e52; font-size: 13px; vertical-alignment: center; }
+            for size in ((root.tool == 6 || root.tool == 9) ? [16, 24, 32, 48, 72] : [2, 5, 10, 20, 40]): Chip {
                 label: size + " px";
-                active: (root.tool == 6 ? root.text-size : root.thickness) == size;
+                active: ((root.tool == 6 || root.tool == 9) ? root.text-size : root.thickness) == size;
                 select => {
-                    if root.tool == 6 { root.text-size = size; }
+                    if (root.tool == 6 || root.tool == 9) { root.text-size = size; }
                     else { root.thickness = size; }
                 }
             }

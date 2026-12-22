@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "캔버스에 추가"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Canvas"
+msgstr "캔버스"
+
+msgid "Capture"
+msgstr "화면 캡처"
+
+msgid "Choose files"
+msgstr "파일 선택"
+
+msgid "Clear"
+msgstr "지우기"
+
+msgid "Clipboard"
+msgstr "클립보드"
+
+msgid "Clipboard history"
+msgstr "클립보드 기록"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Dark"
+msgstr "어둡게"
+
+msgid "Drop files here"
+msgstr "여기에 파일 놓기"
+
+msgid "Extract text"
+msgstr "텍스트 추출"
+
+msgid "File stash"
+msgstr "파일 보관함"
+
+msgid "Generate QR"
+msgstr "QR 생성"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Images"
+msgstr "이미지"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Light"
+msgstr "밝게"
+
+msgid "Note"
+msgstr "메모"
+
+msgid "On this device"
+msgstr "이 기기에서"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Open image"
+msgstr "이미지 열기"
+
+msgid "Paste image"
+msgstr "이미지 붙여넣기"
+
+msgid "Paused"
+msgstr "일시 중지"
+
+msgid "QR code"
+msgstr "QR 코드"
+
+msgid "Quality"
+msgstr "품질"
+
+msgid "Quick tools"
+msgstr "빠른 도구"
+
+msgid "Read QR"
+msgstr "QR 읽기"
+
+msgid "Redo"
+msgstr "다시 실행"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Save PNG"
+msgstr "PNG 저장"
+
+msgid "Save a copy"
+msgstr "사본 저장"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Stash"
+msgstr "파일"
+
+msgid "Text"
+msgstr "텍스트"
+
+msgid "Text tools"
+msgstr "텍스트 도구"
+
+msgid "Undo"
+msgstr "실행 취소"

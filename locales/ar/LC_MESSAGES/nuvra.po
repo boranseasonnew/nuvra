@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "إضافة إلى اللوحة"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Canvas"
+msgstr "اللوحة"
+
+msgid "Capture"
+msgstr "التقاط"
+
+msgid "Choose files"
+msgstr "اختر الملفات"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Clipboard"
+msgstr "الحافظة"
+
+msgid "Clipboard history"
+msgstr "سجل الحافظة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "Drop files here"
+msgstr "أفلت الملفات هنا"
+
+msgid "Extract text"
+msgstr "استخراج النص"
+
+msgid "File stash"
+msgstr "الملفات"
+
+msgid "Generate QR"
+msgstr "إنشاء QR"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Images"
+msgstr "الصور"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "On this device"
+msgstr "على هذا الجهاز"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Open image"
+msgstr "فتح صورة"
+
+msgid "Paste image"
+msgstr "لصق صورة"
+
+msgid "Paused"
+msgstr "متوقف"
+
+msgid "QR code"
+msgstr "رمز QR"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Quick tools"
+msgstr "أدوات سريعة"
+
+msgid "Read QR"
+msgstr "قراءة QR"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save PNG"
+msgstr "حفظ PNG"
+
+msgid "Save a copy"
+msgstr "حفظ نسخة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Stash"
+msgstr "الملفات"
+
+msgid "Text"
+msgstr "النص"
+
+msgid "Text tools"
+msgstr "أدوات النص"
+
+msgid "Undo"
+msgstr "تراجع"

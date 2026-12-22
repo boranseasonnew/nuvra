@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Zur Leinwand"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Canvas"
+msgstr "Leinwand"
+
+msgid "Capture"
+msgstr "Aufnahme"
+
+msgid "Choose files"
+msgstr "Dateien wählen"
+
+msgid "Clear"
+msgstr "Leeren"
+
+msgid "Clipboard"
+msgstr "Ablage"
+
+msgid "Clipboard history"
+msgstr "Zwischenablage"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Drop files here"
+msgstr "Dateien hier ablegen"
+
+msgid "Extract text"
+msgstr "Text erkennen"
+
+msgid "File stash"
+msgstr "Dateiablage"
+
+msgid "Generate QR"
+msgstr "QR erstellen"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "On this device"
+msgstr "Auf diesem Gerät"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open image"
+msgstr "Bild öffnen"
+
+msgid "Paste image"
+msgstr "Bild einfügen"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "QR code"
+msgstr "QR-Code"
+
+msgid "Quality"
+msgstr "Qualität"
+
+msgid "Quick tools"
+msgstr "Schnellzugriff"
+
+msgid "Read QR"
+msgstr "QR lesen"
+
+msgid "Redo"
+msgstr "Wiederholen"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save PNG"
+msgstr "PNG speichern"
+
+msgid "Save a copy"
+msgstr "Kopie speichern"
+
+msgid "Settings"
+msgstr "Optionen"
+
+msgid "Stash"
+msgstr "Dateien"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text tools"
+msgstr "Textwerkzeuge"
+
+msgid "Undo"
+msgstr "Zurück"

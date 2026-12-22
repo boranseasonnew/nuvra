@@ -1,14 +1,9 @@
 msgid ""
 msgstr ""
+"Language: pot\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "   About Nuvra    ·    0.2.0"
-msgstr ""
-
 msgid "  ·  Pinned"
-msgstr ""
-
-msgid " + ToolsBridge.target-height + "
 msgstr ""
 
 msgid " / 40   ·   This session only"
@@ -17,22 +12,22 @@ msgstr ""
 msgid "+ Add files"
 msgstr ""
 
-msgid "; ToolsBridge.count("
-msgstr ""
-
-msgid "; available: !ToolsBridge.busy; active: ToolsBridge.filename == "
-msgstr ""
-
 msgid "A temporary file list. Removing an entry leaves the original file untouched."
 msgstr ""
 
 msgid "Add from clipboard"
 msgstr ""
 
+msgid "Add to canvas"
+msgstr ""
+
 msgid "All"
 msgstr ""
 
 msgid "Appearance"
+msgstr ""
+
+msgid "Appearance, language and shortcut preferences are saved. Clipboard monitoring always starts off."
 msgstr ""
 
 msgid "Arrow"
@@ -59,7 +54,16 @@ msgstr ""
 msgid "Canvas"
 msgstr ""
 
+msgid "Capture"
+msgstr ""
+
 msgid "Choose an image to get started"
+msgstr ""
+
+msgid "Choose files"
+msgstr ""
+
+msgid "Choose image"
 msgstr ""
 
 msgid "Clean URL"
@@ -83,7 +87,7 @@ msgstr ""
 msgid "Clipboard history"
 msgstr ""
 
-msgid "Collect, search and pin your recent copies."
+msgid "Close"
 msgstr ""
 
 msgid "Copy"
@@ -99,9 +103,6 @@ msgid "Copy result"
 msgstr ""
 
 msgid "Copy something, then select “Add from clipboard”."
-msgstr ""
-
-msgid "Ctrl + 1–5   Open a tool       /       Ctrl + 0   Home"
 msgstr ""
 
 msgid "Ctrl + Alt + N opens the quick panel from other apps while Nuvra is running."
@@ -125,7 +126,10 @@ msgstr ""
 msgid "Disable global shortcut"
 msgstr ""
 
-msgid "Drop files here to collect them in Stash."
+msgid "Draw or add a note"
+msgstr ""
+
+msgid "Drop files here"
 msgstr ""
 
 msgid "Drop files into this window to start a stash"
@@ -140,6 +144,9 @@ msgstr ""
 msgid "Eraser"
 msgstr ""
 
+msgid "Extract text"
+msgstr ""
+
 msgid "File stash"
 msgstr ""
 
@@ -149,13 +156,19 @@ msgstr ""
 msgid "Format JSON"
 msgstr ""
 
-msgid "Format JSON, clean links and edit text."
-msgstr ""
-
 msgid "From clipboard"
 msgstr ""
 
+msgid "Gather files from different folders and copy them together."
+msgstr ""
+
+msgid "Generate QR"
+msgstr ""
+
 msgid "Hand"
+msgstr ""
+
+msgid "Height"
 msgstr ""
 
 msgid "Hide to tray"
@@ -164,19 +177,13 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-msgid "Image converter"
-msgstr ""
-
 msgid "Images"
 msgstr ""
 
-msgid "Interface language    ·    English"
-msgstr ""
-
-msgid "Jump to a tool"
-msgstr ""
-
 msgid "Keep pins only"
+msgstr ""
+
+msgid "Language"
 msgstr ""
 
 msgid "Light"
@@ -191,6 +198,9 @@ msgstr ""
 msgid "Minify JSON"
 msgstr ""
 
+msgid "Monitoring"
+msgstr ""
+
 msgid "Move"
 msgstr ""
 
@@ -200,13 +210,19 @@ msgstr ""
 msgid "No matches found"
 msgstr ""
 
-msgid "Nuvra   /   0.2.0 Preview"
+msgid "Note"
 msgstr ""
 
-msgid "Only appearance and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgid "Nuvra   /   0.3.0 Preview"
+msgstr ""
+
+msgid "On this device"
 msgstr ""
 
 msgid "Open"
+msgstr ""
+
+msgid "Open image"
 msgstr ""
 
 msgid "Output format"
@@ -218,7 +234,13 @@ msgstr ""
 msgid "Pan"
 msgstr ""
 
+msgid "Paste image"
+msgstr ""
+
 msgid "Paste text here"
+msgstr ""
+
+msgid "Paused"
 msgstr ""
 
 msgid "Pen"
@@ -230,13 +252,25 @@ msgstr ""
 msgid "Pinned"
 msgstr ""
 
-msgid "Press a number to open   ·   Esc to close"
+msgid "Preview translations · Some labels remain in English."
 msgstr ""
 
 msgid "Processed on this device"
 msgstr ""
 
-msgid "Quick panel   Ctrl K"
+msgid "QR code"
+msgstr ""
+
+msgid "Quality"
+msgstr ""
+
+msgid "Quick tools"
+msgstr ""
+
+msgid "Read QR"
+msgstr ""
+
+msgid "Read text from an image"
 msgstr ""
 
 msgid "Rectangle"
@@ -248,9 +282,6 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-msgid "Resize and convert PNG, JPEG and WebP."
-msgstr ""
-
 msgid "Result"
 msgstr ""
 
@@ -260,19 +291,22 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
+msgid "Save PNG"
+msgstr ""
+
 msgid "Save a copy"
 msgstr ""
 
 msgid "Search history"
 msgstr ""
 
+msgid "Select a screen area"
+msgstr ""
+
 msgid "Settings"
 msgstr ""
 
 msgid "Size"
-msgstr ""
-
-msgid "Sketch with pens, shapes, arrows and text."
 msgstr ""
 
 msgid "Sort lines"
@@ -284,7 +318,13 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+msgid "Text or link"
+msgstr ""
+
 msgid "Text tools"
+msgstr ""
+
+msgid "To read a code, open it in Images."
 msgstr ""
 
 msgid "Transparency is preserved."
@@ -297,6 +337,9 @@ msgid "Tray controls are unavailable in this session."
 msgstr ""
 
 msgid "Try another search or filter."
+msgstr ""
+
+msgid "Turn a link into a code"
 msgstr ""
 
 msgid "Turn off"
@@ -320,9 +363,6 @@ msgstr ""
 msgid "Unpin"
 msgstr ""
 
-msgid "What are you working on?"
-msgstr ""
-
 msgid "Width"
 msgstr ""
 
@@ -333,10 +373,4 @@ msgid "Working…"
 msgstr ""
 
 msgid "lowercase"
-msgstr ""
-
-msgid "○  Paused"
-msgstr ""
-
-msgid "●  Recording"
 msgstr ""

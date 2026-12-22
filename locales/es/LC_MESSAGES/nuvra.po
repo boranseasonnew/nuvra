@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "Añadir al lienzo"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Canvas"
+msgstr "Lienzo"
+
+msgid "Capture"
+msgstr "Captura"
+
+msgid "Choose files"
+msgstr "Elegir archivos"
+
+msgid "Clear"
+msgstr "Limpiar"
+
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+msgid "Clipboard history"
+msgstr "Historial del portapapeles"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Drop files here"
+msgstr "Suelta tus archivos aquí"
+
+msgid "Extract text"
+msgstr "Extraer texto"
+
+msgid "File stash"
+msgstr "Archivos"
+
+msgid "Generate QR"
+msgstr "Crear QR"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "On this device"
+msgstr "En este dispositivo"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open image"
+msgstr "Abrir imagen"
+
+msgid "Paste image"
+msgstr "Pegar imagen"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "QR code"
+msgstr "Código QR"
+
+msgid "Quality"
+msgstr "Calidad"
+
+msgid "Quick tools"
+msgstr "Herramientas rápidas"
+
+msgid "Read QR"
+msgstr "Leer QR"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save PNG"
+msgstr "Guardar PNG"
+
+msgid "Save a copy"
+msgstr "Guardar copia"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Stash"
+msgstr "Archivos"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Text tools"
+msgstr "Herramientas de texto"
+
+msgid "Undo"
+msgstr "Deshacer"

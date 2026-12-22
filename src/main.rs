@@ -2,6 +2,7 @@
 mod canvas;
 mod clipboard;
 mod desktop;
+mod scan;
 mod stash;
 mod tools;
 slint::include_modules!();
@@ -12,6 +13,7 @@ fn main() -> Result<(), slint::PlatformError> {
     canvas::setup(&window);
     clipboard::setup(&window);
     tools::setup(&window);
+    scan::setup(&window);
     stash::setup(&window);
     desktop::setup(&window);
     #[cfg(debug_assertions)]
@@ -53,6 +55,7 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 let ink = slint::Color::from_rgb_u8(57, 41, 35);
                 let accent = slint::Color::from_rgb_u8(213, 86, 69);
                 for (tool, x, y, a, b, color, size, label) in [
+                    (9, 0.39, 0.08, 0.39, 0.08, ink, 24.0, "A quick idea"),
                     (2, 0.10, 0.39, 0.36, 0.61, ink, 5.0, ""),
                     (4, 0.40, 0.50, 0.60, 0.50, accent, 7.0, ""),
                     (3, 0.64, 0.34, 0.90, 0.66, ink, 5.0, ""),
@@ -75,6 +78,22 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 );
             }
             if page == 7 {
+                let t = ui.global::<ToolsBridge>();
+                t.set_qr_text("https://github.com/boranseasonnew/nuvra".into());
+                t.invoke_qr(false);
+            }
+            if page == 7 {
+                for code in [
+                    "en", "tr", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "uk", "ru", "cs",
+                    "sv", "id", "ar", "hi", "ja", "ko", "zh-CN", "zh-TW", "vi", "th", "en",
+                ] {
+                    slint::select_bundled_translation(code).unwrap();
+                }
+            }
+            if page == 8 {
+                ui.set_quick(true);
+            }
+            if page == 9 {
                 std::fs::write(
                     std::path::Path::new(&dir).join("desktop-check.txt"),
                     format!(

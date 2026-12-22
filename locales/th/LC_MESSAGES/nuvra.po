@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add to canvas"
+msgstr "เพิ่มลงผืนผ้าใบ"
+
+msgid "Appearance"
+msgstr "รูปแบบ"
+
+msgid "Canvas"
+msgstr "ผืนผ้าใบ"
+
+msgid "Capture"
+msgstr "จับภาพ"
+
+msgid "Choose files"
+msgstr "เลือกไฟล์"
+
+msgid "Clear"
+msgstr "ล้าง"
+
+msgid "Clipboard"
+msgstr "คลิปบอร์ด"
+
+msgid "Clipboard history"
+msgstr "ประวัติคลิปบอร์ด"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Copy"
+msgstr "คัดลอก"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "Drop files here"
+msgstr "วางไฟล์ที่นี่"
+
+msgid "Extract text"
+msgstr "แยกข้อความ"
+
+msgid "File stash"
+msgstr "ไฟล์"
+
+msgid "Generate QR"
+msgstr "สร้าง QR"
+
+msgid "Home"
+msgstr "หน้าหลัก"
+
+msgid "Images"
+msgstr "รูปภาพ"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Note"
+msgstr "โน้ต"
+
+msgid "On this device"
+msgstr "บนอุปกรณ์นี้"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Open image"
+msgstr "เปิดรูปภาพ"
+
+msgid "Paste image"
+msgstr "วางรูปภาพ"
+
+msgid "Paused"
+msgstr "หยุดชั่วคราว"
+
+msgid "QR code"
+msgstr "รหัส QR"
+
+msgid "Quality"
+msgstr "คุณภาพ"
+
+msgid "Quick tools"
+msgstr "เครื่องมือด่วน"
+
+msgid "Read QR"
+msgstr "อ่าน QR"
+
+msgid "Redo"
+msgstr "ทำซ้ำ"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Save PNG"
+msgstr "บันทึก PNG"
+
+msgid "Save a copy"
+msgstr "บันทึกสำเนา"
+
+msgid "Settings"
+msgstr "ตั้งค่า"
+
+msgid "Stash"
+msgstr "ไฟล์"
+
+msgid "Text"
+msgstr "ข้อความ"
+
+msgid "Text tools"
+msgstr "เครื่องมือข้อความ"
+
+msgid "Undo"
+msgstr "เลิกทำ"

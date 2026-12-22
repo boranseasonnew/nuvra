@@ -1,0 +1,238 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add from clipboard"
+msgstr "Panodan ekle"
+
+msgid "Add to canvas"
+msgstr "Tuvale ekle"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Arrow"
+msgstr "Ok"
+
+msgid "Canvas"
+msgstr "Tuval"
+
+msgid "Capture"
+msgstr "Ekran alıntısı"
+
+msgid "Choose an image to get started"
+msgstr "Başlamak için bir görsel seç"
+
+msgid "Choose files"
+msgstr "Dosya seç"
+
+msgid "Choose image"
+msgstr "Görsel seç"
+
+msgid "Clear"
+msgstr "Temizle"
+
+msgid "Clipboard"
+msgstr "Pano"
+
+msgid "Clipboard history"
+msgstr "Pano geçmişi"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Copy result"
+msgstr "Sonucu kopyala"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Desktop access"
+msgstr "Masaüstü erişimi"
+
+msgid "Disable global shortcut"
+msgstr "Genel kısayolu kapat"
+
+msgid "Draw or add a note"
+msgstr "Çizim yap veya not ekle"
+
+msgid "Drop files here"
+msgstr "Dosyaları buraya bırak"
+
+msgid "Ellipse"
+msgstr "Elips"
+
+msgid "Enable global shortcut"
+msgstr "Genel kısayolu etkinleştir"
+
+msgid "Eraser"
+msgstr "Silgi"
+
+msgid "Extract text"
+msgstr "Metni çıkar"
+
+msgid "File stash"
+msgstr "Dosya alanı"
+
+msgid "Gather files from different folders and copy them together."
+msgstr "Farklı klasörlerdeki dosyaları topla ve birlikte kopyala."
+
+msgid "Generate QR"
+msgstr "QR oluştur"
+
+msgid "Hand"
+msgstr "El yazısı"
+
+msgid "Height"
+msgstr "Yükseklik"
+
+msgid "Hide to tray"
+msgstr "Sistem tepsisine gizle"
+
+msgid "Home"
+msgstr "Ana sayfa"
+
+msgid "Images"
+msgstr "Görseller"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Line"
+msgstr "Çizgi"
+
+msgid "Monitoring"
+msgstr "İzleniyor"
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "No clips yet"
+msgstr "Henüz kayıt yok"
+
+msgid "Note"
+msgstr "Not"
+
+msgid "On this device"
+msgstr "Bu cihazda"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Open image"
+msgstr "Görsel aç"
+
+msgid "Output format"
+msgstr "Çıktı biçimi"
+
+msgid "Pan"
+msgstr "Kaydır"
+
+msgid "Paste image"
+msgstr "Görsel yapıştır"
+
+msgid "Paste text here"
+msgstr "Metni buraya yapıştır"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Pen"
+msgstr "Kalem"
+
+msgid "Pinned"
+msgstr "Sabitlenenler"
+
+msgid "Preview translations · Some labels remain in English."
+msgstr "Önizleme · Bazı metinler İngilizce kalabilir."
+
+msgid "Processed on this device"
+msgstr "Bu cihazda işlenir"
+
+msgid "QR code"
+msgstr "QR kodu"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Quick tools"
+msgstr "Hızlı araçlar"
+
+msgid "Read QR"
+msgstr "QR oku"
+
+msgid "Read text from an image"
+msgstr "Görseldeki yazıyı oku"
+
+msgid "Rectangle"
+msgstr "Dikdörtgen"
+
+msgid "Redo"
+msgstr "Yinele"
+
+msgid "Result"
+msgstr "Sonuç"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Save PNG"
+msgstr "PNG kaydet"
+
+msgid "Save a copy"
+msgstr "Kopyasını kaydet"
+
+msgid "Search history"
+msgstr "Geçmişte ara"
+
+msgid "Select a screen area"
+msgstr "Ekrandan bir alan seç"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Stash"
+msgstr "Dosyalar"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "Text or link"
+msgstr "Metin veya bağlantı"
+
+msgid "Text tools"
+msgstr "Metin araçları"
+
+msgid "To read a code, open it in Images."
+msgstr "QR okumak için Görseller bölümünde aç."
+
+msgid "Turn a link into a code"
+msgstr "Bağlantıyı koda dönüştür"
+
+msgid "Turn off"
+msgstr "Kapat"
+
+msgid "Turn on"
+msgstr "Aç"
+
+msgid "Undo"
+msgstr "Geri al"
+
+msgid "Width"
+msgstr "Genişlik"
+
+msgid "Width (px)"
+msgstr "Genişlik (px)"
