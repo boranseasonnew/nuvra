@@ -14,7 +14,7 @@ export global ToolsBridge {
     in-out property <string> stats;
     in-out property <string> image-note;
     in-out property <string> text-note;
-    callback pick(bool);
+    callback pick(bool); callback adjust(int); in-out property <bool> modified;
  callback snip();
  callback scan(int); callback copy-scan();
  in-out property <string> scanned;
@@ -39,6 +39,7 @@ export component Action inherits Rectangle {
     min-width: caption.preferred-width + 18px;
     horizontal-stretch: 1;
     border-radius: 10px;
+    animate background {duration:Theme.motion?120ms:0ms;}
     background: !available ? Theme.ceee9e5 : area.pressed ? Theme.ce4a477 : active ? Theme.cf2b183 : area.has-hover ? Theme.cffe7d5 : Theme.cfffdfb;
     border-width: 1px;
     border-color: active && available ? Theme.ce7a376 : Theme.ce7ded6;
@@ -115,9 +116,16 @@ export component ToolsPage inherits Rectangle {
                     x: 16px;
                     y: 16px;
                     width: parent.width - 32px;
-                    height: parent.height - 32px;
+                    height: parent.height - 84px;
                     source: ToolsBridge.preview;
                     image-fit: contain;
+                }
+                if ToolsBridge.filename!="": HorizontalLayout {
+                    x:12px; y:parent.height - 52px; width:parent.width - 24px; height:40px; spacing:6px;
+                    for title[i] in [@tr("Rotate"),@tr("Mirror"),@tr("Grayscale"),@tr("Square crop"),@tr("Reset")]: Action {
+                        label:title;available:!ToolsBridge.busy && (i!=4 || ToolsBridge.modified);
+                        pressed=>{ToolsBridge.adjust(i);}
+                    }
                 }
                 if ToolsBridge.filename == "" : VerticalLayout {
                     alignment: center;

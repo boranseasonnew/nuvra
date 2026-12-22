@@ -67,31 +67,47 @@ pub fn setup(window: &AppWindow) {
             return;
         };
         let path = PathBuf::from(name.as_str());
+        let mut added = false;
         if !path.is_file() {
             win.set_feedback("Only individual files are supported.".into());
         } else {
-            if list.len() < 256 && !list.contains(&path) {
+            if list.contains(&path) {
+                win.set_feedback("Already in Stash.".into());
+            } else if list.len() >= 256 {
+                win.set_feedback("Stash is full (256 files).".into());
+            } else {
                 list.push(path);
+                added = true;
+                win.set_files(
+                    Rc::new(VecModel::from(
+                        list.iter()
+                            .map(|p| p.to_string_lossy().as_ref().into())
+                            .collect::<Vec<_>>(),
+                    ))
+                    .into(),
+                );
+                win.set_feedback(
+                    format!("{} / 256 files   ·   This session only", list.len()).into(),
+                );
             }
-            win.set_files(
-                Rc::new(VecModel::from(
-                    list.iter()
-                        .map(|p| p.to_string_lossy().as_ref().into())
-                        .collect::<Vec<_>>(),
-                ))
-                .into(),
-            );
-            win.set_feedback(format!("{} / 256 files   ·   This session only", list.len()).into());
         }
-        win.set_page(5);
+        win.set_quick(false);
+        win.invoke_motion_event(if added { 3 } else { 2 });
+        if !win.get_compact() {
+            win.set_page(5);
+        }
     });
     window.on_stash(move |op| {
         let Some(win) = weak.upgrade() else { return };
         let Ok(mut files) = files.try_borrow_mut() else {
             return;
         };
+        let before = files.len();
         let msg = apply(&mut files, op).unwrap_or_else(String::from);
         win.set_feedback(msg.into());
+        if files.len() > before {
+            win.invoke_motion_event(3);
+        }
         win.set_files(
             Rc::new(VecModel::from(
                 files

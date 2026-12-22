@@ -8,9 +8,19 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
   <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-> **0.3.0 preview** · Rust + Slint · Windows first · English by default
+> **0.4.0 preview** · Rust + Slint · Windows first · English by default
 
 ![Nuvra on Windows](docs/media/home.png)
+
+## Collect files across windows
+
+Select **Mini window** on Home to keep a small Stash above other windows. Drop files into it, choose **Copy files**, then paste into the destination folder. **Expand** or **Esc** restores the workspace.
+
+![Mini window on Windows](docs/media/mini.png)
+
+Drag a file over Nuvra to open the fox folder. Move away to cancel. When a new file joins Stash, the sheet folds into the folder. The animation runs on Nuvra’s own timer, including when Windows animations are off. Use **Settings → Animations** to switch to instant feedback. This preference is saved locally.
+
+![File drop animation preview](docs/media/collect.gif)
 
 ## Inside Nuvra
 
@@ -18,7 +28,7 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
 | --- | --- |
 | **Clipboard** | Capture a snippet, search recent copies and pin the ones you want to keep. Send a clip straight to Text for editing. |
 | **Canvas** | Sketch with a pen, shapes, sticky notes and imported images. Move objects, zoom and pan, then save an editable project. |
-| **Images** | Resize, adjust JPEG quality or export a new PNG, JPEG or WebP without copying source metadata. |
+| **Images** | Rotate, mirror, crop to a centered square, apply grayscale, resize, adjust JPEG quality or export a new PNG, JPEG or WebP without copying source metadata. |
 | **Capture** | Select an area with Windows Snipping Tool, then choose Paste image. Extract text with Windows OCR or use Add to canvas to annotate a scaled copy. |
 | **QR** | Generate a PNG from text or a link. Use Images → Read QR to decode a picture locally. Links never open automatically. |
 | **Text** | Format JSON, change letter case, tidy whitespace or remove common tracking parameters from a URL. |
@@ -52,7 +62,7 @@ Canvas **Save** creates a new `.nuvra` file with the current drawing and viewpor
 
 Save before quitting. There is no automatic project recovery. The eraser paints over strokes, so editable projects can still contain covered content. Never use it to redact private information.
 
-Theme, language and global shortcut preferences persist in the user configuration directory. Stash holds up to 256 file references for the current session. Image conversion writes a new file and exports only the first frame of animated files.
+Theme, motion, language and global shortcut preferences persist in the user configuration directory. Stash holds up to 256 file references for the current session. Image conversion writes a new file and exports only the first frame of animated files.
 
 ## Privacy
 

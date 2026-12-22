@@ -16,7 +16,7 @@ fn save(ui: &AppWindow) {
     let result = (|| -> std::io::Result<()> {
         let f = prefs().ok_or(std::io::ErrorKind::NotFound)?;
         std::fs::create_dir_all(f.parent().unwrap())?;
-        let json = serde_json::json!({"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
+        let json = serde_json::json!({"motion":ui.get_motion(),"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
         std::fs::write(f, json.to_string())
     })();
     ui.set_pref_note(
@@ -58,6 +58,7 @@ pub fn setup(ui: &AppWindow) {
             save(&ui)
         }
     });
+    ui.set_motion(settings["motion"].as_bool().unwrap_or(true));
     ui.set_dark(settings["dark"].as_bool().unwrap_or(false));
     let weak = ui.as_weak();
     ui.on_save_theme(move || {
@@ -66,10 +67,32 @@ pub fn setup(ui: &AppWindow) {
         }
     });
     let weak = ui.as_weak();
+    let restore = std::cell::Cell::new(slint::LogicalSize::new(1130., 710.));
+    let small = ui.as_weak();
+    ui.on_toggle_compact(move || {
+        let Some(ui) = small.upgrade() else { return };
+        let w = ui.window();
+        let mini = !ui.get_compact();
+        if mini {
+            restore.set(w.size().to_logical(w.scale_factor()));
+        }
+        ui.set_quick(false);
+        ui.set_compact(mini);
+        w.set_size(if mini {
+            slint::LogicalSize::new(414., 314.)
+        } else {
+            restore.get()
+        });
+    });
     ui.window().on_winit_window_event(move |_, e| {
-        if let WindowEvent::DroppedFile(file) = e {
-            if let Some(ui) = weak.upgrade() {
-                ui.invoke_dropped(file.to_string_lossy().as_ref().into());
+        if let Some(ui) = weak.upgrade() {
+            match e {
+                WindowEvent::HoveredFile(_) => ui.invoke_motion_event(1),
+                WindowEvent::HoveredFileCancelled => ui.invoke_motion_event(2),
+                WindowEvent::DroppedFile(file) => {
+                    ui.invoke_dropped(file.to_string_lossy().as_ref().into())
+                }
+                _ => {}
             }
         }
         EventResult::Propagate

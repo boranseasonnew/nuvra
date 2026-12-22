@@ -2,6 +2,7 @@
 mod canvas;
 mod clipboard;
 mod desktop;
+mod motion;
 mod scan;
 mod stash;
 mod tools;
@@ -15,6 +16,7 @@ fn main() -> Result<(), slint::PlatformError> {
     tools::setup(&window);
     scan::setup(&window);
     stash::setup(&window);
+    motion::setup(&window);
     desktop::setup(&window);
     #[cfg(debug_assertions)]
     let _smoke = smoke_test(&window);
@@ -24,6 +26,9 @@ fn main() -> Result<(), slint::PlatformError> {
 #[cfg(debug_assertions)]
 fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
     let dir = std::env::var_os("NUVRA_TEST_SNAPSHOTS")?;
+    if std::env::var_os("NUVRA_TEST_MOTION").is_some() {
+        return Some(motion_test(window, dir));
+    }
     let timer = slint::Timer::default();
     let weak = window.as_weak();
     timer.start(
@@ -114,4 +119,98 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
         },
     );
     Some(timer)
+}
+
+// Exercise hover, cancellation, acceptance and the static preference with local fixtures.
+#[cfg(debug_assertions)]
+fn motion_test(window: &AppWindow, dir: std::ffi::OsString) -> slint::Timer {
+    use slint::Model;
+    let timer = slint::Timer::default();
+    let weak = window.as_weak();
+    window.set_dark(false);
+    window.set_motion(true);
+    let mut tick = 0;
+    let mut seen = false;
+    timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_millis(42),
+        move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let path = std::path::Path::new(&dir);
+            // Record consistent 30 fps sample times even on slow debug renderers.
+            if tick == 2 && std::env::var_os("NUVRA_RENDER_PREVIEW").is_some() {
+                for i in 0..84 {
+                    if i == 40 {
+                        ui.invoke_dropped("Cargo.toml".into());
+                    }
+                    let seconds = (i as f32 - 40.) / 30.;
+                    let entry = ((i as f32 - 8.) / 30.).max(0.);
+                    let lift = if seconds > 0.74 {
+                        (-19. * (seconds - 0.74)).exp()
+                    } else {
+                        1. - (-19. * entry).exp()
+                    };
+                    ui.set_lift(if lift < 0.005 { 0. } else { lift });
+                    ui.set_fold((seconds / 0.51).clamp(0., 1.));
+                    let frame = ui.window().take_snapshot().unwrap();
+                    std::fs::write(path.join(format!("demo{i:03}.rgba")), frame.as_bytes())
+                        .unwrap();
+                }
+                slint::quit_event_loop().unwrap();
+                return;
+            }
+            let frame = ui.window().take_snapshot().unwrap();
+            if tick == 70 {
+                image::save_buffer(
+                    path.join("mini.png"),
+                    frame.as_bytes(),
+                    frame.width(),
+                    frame.height(),
+                    image::ColorType::Rgba8,
+                )
+                .unwrap();
+            }
+            if ui.get_fold() > 0. && ui.get_fold() < 1. {
+                seen = true;
+            }
+            match tick {
+                2 => ui.invoke_motion_event(1),
+                12 => {
+                    assert!(ui.get_lift() > 0.9);
+                    ui.invoke_motion_event(2);
+                }
+                21 => {
+                    assert_eq!(ui.get_lift(), 0.);
+                    ui.invoke_motion_event(1);
+                }
+                34 => ui.invoke_dropped("Cargo.toml".into()),
+                62 => {
+                    assert!(seen);
+                    assert_eq!(ui.get_files().row_count(), 1);
+                    ui.invoke_dropped("Cargo.toml".into());
+                    assert_eq!(ui.get_files().row_count(), 1);
+                    ui.set_motion(false);
+                }
+                64 => {
+                    ui.invoke_motion_event(1);
+                    assert_eq!(ui.get_lift(), 1.);
+                    ui.invoke_dropped("README.md".into());
+                    assert_eq!(ui.get_lift(), 0.);
+                    assert_eq!(ui.get_files().row_count(), 2);
+                    ui.invoke_toggle_compact();
+                }
+                70 => {
+                    assert!(frame.width() < 800);
+                    ui.invoke_toggle_compact();
+                }
+                76 => {
+                    assert!(frame.width() >= 1040);
+                    slint::quit_event_loop().unwrap();
+                }
+                _ => {}
+            }
+            tick += 1;
+        },
+    );
+    timer
 }

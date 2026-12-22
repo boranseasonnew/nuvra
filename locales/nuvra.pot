@@ -21,13 +21,19 @@ msgstr ""
 msgid "Add to canvas"
 msgstr ""
 
+msgid "Added to Stash"
+msgstr ""
+
 msgid "All"
+msgstr ""
+
+msgid "Animations"
 msgstr ""
 
 msgid "Appearance"
 msgstr ""
 
-msgid "Appearance, language and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgid "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
 msgstr ""
 
 msgid "Arrow"
@@ -135,6 +141,9 @@ msgstr ""
 msgid "Drop files into this window to start a stash"
 msgstr ""
 
+msgid "Drop to collect"
+msgstr ""
+
 msgid "Ellipse"
 msgstr ""
 
@@ -142,6 +151,9 @@ msgid "Enable global shortcut"
 msgstr ""
 
 msgid "Eraser"
+msgstr ""
+
+msgid "Expand"
 msgstr ""
 
 msgid "Extract text"
@@ -165,6 +177,9 @@ msgstr ""
 msgid "Generate QR"
 msgstr ""
 
+msgid "Grayscale"
+msgstr ""
+
 msgid "Hand"
 msgstr ""
 
@@ -178,6 +193,9 @@ msgid "Home"
 msgstr ""
 
 msgid "Images"
+msgstr ""
+
+msgid "Independent of Windows animation settings"
 msgstr ""
 
 msgid "Keep pins only"
@@ -195,7 +213,13 @@ msgstr ""
 msgid "Local desktop tools for your everyday work."
 msgstr ""
 
+msgid "Mini window"
+msgstr ""
+
 msgid "Minify JSON"
+msgstr ""
+
+msgid "Mirror"
 msgstr ""
 
 msgid "Monitoring"
@@ -213,7 +237,13 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-msgid "Nuvra   /   0.3.0 Preview"
+msgid "Nuvra   /   0.4.0 Preview"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "On"
 msgstr ""
 
 msgid "On this device"
@@ -282,7 +312,13 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+msgid "Reset"
+msgstr ""
+
 msgid "Result"
+msgstr ""
+
+msgid "Rotate"
 msgstr ""
 
 msgid "Sans"
@@ -310,6 +346,9 @@ msgid "Size"
 msgstr ""
 
 msgid "Sort lines"
+msgstr ""
+
+msgid "Square crop"
 msgstr ""
 
 msgid "Stash"
@@ -370,6 +409,9 @@ msgid "Width (px)"
 msgstr ""
 
 msgid "Working…"
+msgstr ""
+
+msgid "Your files stay where they are."
 msgstr ""
 
 msgid "lowercase"

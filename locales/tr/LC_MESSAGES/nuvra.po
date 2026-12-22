@@ -236,3 +236,72 @@ msgstr "Genişlik"
 
 msgid "Width (px)"
 msgstr "Genişlik (px)"
+
+msgid "Mini window"
+msgstr "Mini pencere"
+
+msgid "Expand"
+msgstr "Genişlet"
+
+msgid "Drop to collect"
+msgstr "Toplamak için bırak"
+
+msgid "Added to Stash"
+msgstr "Dosyalara eklendi"
+
+msgid "Your files stay where they are."
+msgstr "Dosyaların yerinde kalır."
+
+msgid "Animations"
+msgstr "Animasyonlar"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Independent of Windows animation settings"
+msgstr "Windows animasyon ayarından bağımsız çalışır"
+
+msgid "Rotate"
+msgstr "Döndür"
+
+msgid "Mirror"
+msgstr "Aynala"
+
+msgid "Grayscale"
+msgstr "Gri tonlama"
+
+msgid "Square crop"
+msgstr "Kare kırp"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "+ Add files"
+msgstr "+ Dosya ekle"
+
+msgid "Copy files"
+msgstr "Dosyaları kopyala"
+
+msgid "Copy paths"
+msgstr "Yolları kopyala"
+
+msgid "Clear list"
+msgstr "Listeyi temizle"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "From clipboard"
+msgstr "Panodan al"
+
+msgid "Drop files into this window to start a stash"
+msgstr "Dosyaları bu pencereye bırak"
+
+msgid "A temporary file list. Removing an entry leaves the original file untouched."
+msgstr "Bu liste geçicidir. Listeden kaldırdığın dosya bilgisayarında kalır."
+
+msgid "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgstr "Görünüm, hareket, dil ve kısayol tercihleri kaydedilir. Pano takibi başlangıçta kapalıdır."

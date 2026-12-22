@@ -21,14 +21,20 @@ msgstr "Add from clipboard"
 msgid "Add to canvas"
 msgstr "Add to canvas"
 
+msgid "Added to Stash"
+msgstr "Added to Stash"
+
 msgid "All"
 msgstr "All"
+
+msgid "Animations"
+msgstr "Animations"
 
 msgid "Appearance"
 msgstr "Appearance"
 
-msgid "Appearance, language and shortcut preferences are saved. Clipboard monitoring always starts off."
-msgstr "Appearance, language and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgid "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
+msgstr "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
 
 msgid "Arrow"
 msgstr "Arrow"
@@ -135,6 +141,9 @@ msgstr "Drop files here"
 msgid "Drop files into this window to start a stash"
 msgstr "Drop files into this window to start a stash"
 
+msgid "Drop to collect"
+msgstr "Drop to collect"
+
 msgid "Ellipse"
 msgstr "Ellipse"
 
@@ -143,6 +152,9 @@ msgstr "Enable global shortcut"
 
 msgid "Eraser"
 msgstr "Eraser"
+
+msgid "Expand"
+msgstr "Expand"
 
 msgid "Extract text"
 msgstr "Extract text"
@@ -165,6 +177,9 @@ msgstr "Gather files from different folders and copy them together."
 msgid "Generate QR"
 msgstr "Generate QR"
 
+msgid "Grayscale"
+msgstr "Grayscale"
+
 msgid "Hand"
 msgstr "Hand"
 
@@ -179,6 +194,9 @@ msgstr "Home"
 
 msgid "Images"
 msgstr "Images"
+
+msgid "Independent of Windows animation settings"
+msgstr "Independent of Windows animation settings"
 
 msgid "Keep pins only"
 msgstr "Keep pins only"
@@ -195,8 +213,14 @@ msgstr "Line"
 msgid "Local desktop tools for your everyday work."
 msgstr "Local desktop tools for your everyday work."
 
+msgid "Mini window"
+msgstr "Mini window"
+
 msgid "Minify JSON"
 msgstr "Minify JSON"
+
+msgid "Mirror"
+msgstr "Mirror"
 
 msgid "Monitoring"
 msgstr "Monitoring"
@@ -213,8 +237,14 @@ msgstr "No matches found"
 msgid "Note"
 msgstr "Note"
 
-msgid "Nuvra   /   0.3.0 Preview"
-msgstr "Nuvra   /   0.3.0 Preview"
+msgid "Nuvra   /   0.4.0 Preview"
+msgstr "Nuvra   /   0.4.0 Preview"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "On"
+msgstr "On"
 
 msgid "On this device"
 msgstr "On this device"
@@ -282,8 +312,14 @@ msgstr "Redo"
 msgid "Remove"
 msgstr "Remove"
 
+msgid "Reset"
+msgstr "Reset"
+
 msgid "Result"
 msgstr "Result"
+
+msgid "Rotate"
+msgstr "Rotate"
 
 msgid "Sans"
 msgstr "Sans"
@@ -311,6 +347,9 @@ msgstr "Size"
 
 msgid "Sort lines"
 msgstr "Sort lines"
+
+msgid "Square crop"
+msgstr "Square crop"
 
 msgid "Stash"
 msgstr "Stash"
@@ -371,6 +410,9 @@ msgstr "Width (px)"
 
 msgid "Working…"
 msgstr "Working…"
+
+msgid "Your files stay where they are."
+msgstr "Your files stay where they are."
 
 msgid "lowercase"
 msgstr "lowercase"

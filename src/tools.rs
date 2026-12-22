@@ -203,8 +203,39 @@ pub(crate) fn export(
     Ok(())
 }
 
+fn adjust(img: &DynamicImage, op: i32) -> DynamicImage {
+    match op {
+        0 => img.rotate90(),
+        1 => img.fliph(),
+        2 => img.grayscale(),
+        _ => {
+            let side = img.width().min(img.height());
+            img.crop_imm(
+                (img.width() - side) / 2,
+                (img.height() - side) / 2,
+                side,
+                side,
+            )
+        }
+    }
+}
+
+#[test]
+fn image_operations() {
+    let src = DynamicImage::ImageRgb8(image::RgbImage::from_fn(5, 3, |x, y| {
+        image::Rgb([x as u8, y as u8, 255])
+    }));
+    assert_eq!(adjust(&src, 0).dimensions(), (3, 5));
+    assert_eq!(adjust(&src, 1).get_pixel(0, 0), src.get_pixel(4, 0));
+    assert_eq!(adjust(&src, 2).color(), image::ColorType::L8);
+    assert_eq!(adjust(&src, 3).get_pixel(0, 0), src.get_pixel(1, 0));
+}
+
 pub fn setup(window: &AppWindow) {
     let b = window.global::<ToolsBridge>();
+    let original = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
+    let backup = original.clone();
+
     let current = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
     let state = current.clone();
     let weak = window.as_weak();
@@ -226,6 +257,7 @@ pub fn setup(window: &AppWindow) {
         bridge.set_scanned("".into());
         bridge.set_image_note("Opening image…".into());
         let state = state.clone();
+        let backup = backup.clone();
         let weak = weak.clone();
         std::thread::spawn(move || {
             let result = if paste { paste_image() } else { load(&path) };
@@ -236,6 +268,8 @@ pub fn setup(window: &AppWindow) {
                     Ok((img, preview)) => {
                         let (w, h) = img.dimensions();
                         *state.lock().unwrap() = Some(Arc::new(img));
+                        *backup.lock().unwrap() = None;
+                        b.set_modified(false);
                         b.set_preview(slint::Image::from_rgba8(preview));
                         b.set_filename(
                             path.file_name()
@@ -276,6 +310,51 @@ pub fn setup(window: &AppWindow) {
                 .into(),
             );
         }
+    });
+    let weak = window.as_weak();
+    let state = current.clone();
+    b.on_adjust(move |op| {
+        let Some(win) = weak.upgrade() else { return };
+        let b = win.global::<ToolsBridge>();
+        if b.get_busy() {
+            return;
+        }
+        let Some(img) = state.lock().unwrap().clone() else {
+            return;
+        };
+        let mut backup = original.lock().unwrap();
+        let source = if op == 4 {
+            let Some(src) = backup.take() else { return };
+            src
+        } else {
+            backup.get_or_insert_with(|| img.clone());
+            img
+        };
+        b.set_busy(true);
+        b.set_scanned("".into());
+        let weak = weak.clone();
+        let state = state.clone();
+        std::thread::spawn(move || {
+            let result = preview(if op == 4 {
+                Arc::unwrap_or_clone(source)
+            } else {
+                adjust(&source, op)
+            });
+            let _ = weak.upgrade_in_event_loop(move |win| {
+                let b = win.global::<ToolsBridge>();
+                b.set_busy(false);
+                if let Ok((img, pixels)) = result {
+                    let (w, h) = img.dimensions();
+                    *state.lock().unwrap() = Some(Arc::new(img));
+                    b.set_preview(slint::Image::from_rgba8(pixels));
+                    b.set_modified(op != 4);
+                    b.set_dimensions(format!("{w} × {h} px").into());
+                    b.set_pixels(w.to_string().into());
+                    b.set_target_height(h.to_string().into());
+                    b.set_image_note("The source file is unchanged.".into());
+                }
+            });
+        });
     });
     let weak = window.as_weak();
     b.on_snip(move || {

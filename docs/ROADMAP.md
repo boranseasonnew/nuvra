@@ -1,5 +1,11 @@
 # Nuvra roadmap
 
+## 0.4 · Desktop motion and mini window
+
+- Always-on-top mini Stash with file collection and copy
+- Animated drag entry, cancellation, paper fold and radial menu with a local motion preference
+- Rotate, mirror, grayscale, centered square crop and reset before image export
+
 ## 0.3 · Windows preview
 
 - Illustrated home, top navigation and radial quick menu

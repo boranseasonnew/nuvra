@@ -1,0 +1,71 @@
+import { Theme } from "theme.slint";
+
+component Spark inherits Path {
+    width: 18px; height: 18px;
+    fill: #f3a13c;
+    commands: "M9 0 Q10 8 18 9 Q10 10 9 18 Q8 10 0 9 Q8 8 9 0Z";
+}
+
+export component Catch inherits Rectangle {
+    in property <float> lift;
+    in property <float> fold;
+    private property <float> tuck: fold * fold * (3 - 2 * fold);
+    private property <float> bounce: sin(clamp((fold - 0.56) / 0.44, 0, 1) * 180deg);
+    opacity: lift;
+    background: #12241e88;
+    TouchArea {}
+    Rectangle {
+        width: min(parent.width - 24px, 390px) * (0.84 + root.lift * 0.16);
+        height: 288px;
+        y: (parent.height - self.height) / 2 + 42px * (1 - root.lift);
+        background: Theme.dark ? #233e35 : #edf5e5;
+        border-radius: 32px;
+        border-width: 2px;
+        border-color: Theme.dark ? #426054 : #ffffff;
+        Rectangle {
+            width: 260px; height: 207px; y: 8px;
+            Rectangle { width: 158px + 18px * root.bounce; height: 13px; y: 187px; border-radius: 6px; background: #12392a25; }
+            for side[i] in [-1,1]: Spark {
+                x: 121px + side * (72px + 23px * root.lift + 20px * root.bounce);
+                y: 68px - 25px * i - 28px * root.bounce;
+                opacity: 0.55 + 0.45 * root.bounce;
+            }
+            Path {
+                width: 168px; height: 89px; y: 103px;
+                fill: #da7836;
+                commands: "M0 75V12Q0 0 12 0H57L71 13H156Q168 13 168 25V75Q168 89 154 89H14Q0 89 0 75Z";
+            }
+            // Alternating folds gather the sheet into the opening.
+            Rectangle {
+                width: (90px + 18px * root.lift) * (1 - 0.54 * root.tuck);
+                height: 126px - 95px * root.tuck;
+                y: 13px + 137px * root.tuck + 21px * (1 - root.lift);
+                x: (parent.width - self.width) / 2 + 9px * sin(360deg * root.fold);
+                for row[i] in [0,1,2,3,4,5]: Rectangle {
+                    height: parent.height / 6 + 1px;
+                    y: row * parent.height / 6;
+                    width: parent.width;
+                    x: (mod(i,2) == 0 ? -5px : 5px) * root.tuck;
+                    background: mod(i,2) == 0 ? #fffdf4 : #fff6dc;
+                    Rectangle { background: #dab979; opacity: mod(i,2)==0 ? 0 : root.tuck * 0.85; }
+                    Rectangle { x: parent.width * 0.13; width: i==0 ? 36% : 72%; height: 22%; border-radius: 2px; background: i==0 ? #699378 : #dacbaa; opacity: 1 - root.tuck; }
+                }
+            }
+            Path {
+                width: 167px + 25px * root.lift - 15px * root.tuck + 14px * root.bounce;
+                height: 82px - 18px * root.lift + 15px * root.tuck - 9px * root.bounce;
+                y: 193px - self.height;
+                fill: #ffbd55;
+                commands: "M0 12Q-2 0 11 0H175Q188 0 186 12L175 62Q173 74 161 74H25Q12 74 10 62Z";
+            }
+            Image { source: @image-url("../assets/peek.svg"); width: 82px; height: 61px; y: 129px - 7px * root.bounce - 10px * root.tuck; }
+            for side in [-1,1]: Rectangle {
+                x: 118px + side * (47px - 9px * root.tuck);
+                y: 168px + 6px * root.bounce + 6px * root.tuck;
+                width: 24px; height: 17px; border-radius: 8px; background: #fff1ce; border-color: #422925; border-width: 3px;
+            }
+        }
+        Text { y: 216px; height: 30px; text: root.fold > 0 ? @tr("Added to Stash") : @tr("Drop to collect"); color: Theme.c392923; horizontal-alignment: center; font-size: 21px; font-weight: 700; }
+        Text { y: 249px; height: 19px; text: @tr("Your files stay where they are."); color: Theme.c715d52; horizontal-alignment: center; font-size: 13px; }
+    }
+}
