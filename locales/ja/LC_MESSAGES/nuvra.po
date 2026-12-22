@@ -3,116 +3,426 @@ msgstr ""
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "＋ ファイル"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "クリップボードから追加"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "キャンバスに追加"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "追加しました"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "すべて"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "追加済み"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "アニメーション"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "外観"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "矢印"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 復号"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 符号化"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "キャンバス"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "画面キャプチャ"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "文字数"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "ファイルを選択"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "URL 整理"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "消去"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "クリップボード"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "クリップボード履歴"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "閉じる"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "コピーしました"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "コピー"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "ファイルをコピー"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "パスをコピー"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "ダーク"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "削除"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "ここにファイルをドロップ"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "楕円"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "空"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "消しゴム"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "拡大"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "文字を抽出"
 
-msgid "File stash"
-msgstr "ファイル置き場"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "失敗"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "ファイルは既に存在します"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "ファイルのみ"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "先頭フレームのみ。メタデータは削除されます。"
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "空白を整理"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "JSON 整形"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "クリップボードから"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "QRを作成"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "グレースケール"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "手書き"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "高さ"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "トレイに隠す"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "ホーム"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "画像"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "無効な入力"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "ピン留めを残す"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "言語"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "ライト"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "線"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "ミニウィンドウ"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "JSON 圧縮"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "反転"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "監視"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "パスワードも記録される場合があります。画像は手動で追加してください。"
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "移動"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "履歴なし"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "一致なし"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "付箋"
 
-msgid "On this device"
-msgstr "このデバイス上"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "オフ"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "オン"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "開く"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "画像を開く"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "プロジェクトを開くと現在のキャンバスと編集履歴が消えます。続行しますか？"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "出力形式"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "表示移動"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "画像を貼り付け"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "停止中"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "ペン"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "固定"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "固定済み"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "非公開の内容をスキップしました"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QRコード"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "品質"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "クイックツール"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "QRを読む"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "長方形"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "やり直す"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "外す"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "リセット"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "結果"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "回転"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "保存"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "PNGで保存"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "コピーを保存"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "保存しました"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "履歴を検索"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "このセッションのみ"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "設定"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "サイズ"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "行を並べ替え"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "正方形に切り抜く"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "ファイル"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "テキスト"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "テキストツール"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "大きすぎます"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "大文字"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "利用不可"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "元に戻す"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "重複行を削除"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "固定解除"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "幅"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "単語数"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "小文字"

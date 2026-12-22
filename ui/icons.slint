@@ -1,0 +1,88 @@
+import { Theme } from "theme.slint";
+export component Glyph inherits Rectangle {
+    in property <int> idx; in property <color> ink: Theme.c52372a;
+    width: 22px; height: 22px;
+    Path {
+        width: 20px; height: 20px; x: 1px; y: 1px;
+        stroke: root.ink; stroke-width: 1.7px;
+        viewbox-width: 24; viewbox-height: 24;
+        commands: [
+            "M3 11L12 3L21 11V21H15V14H9V21H3Z",
+            "M8 5H4V22H20V5H16M8 3H16V7H8ZM8 12H16M8 16H13",
+            "M3 20L4 15L17 2L22 7L9 20L3 21ZM14 5L19 10M13 21H22",
+            "M3 4H21V20H3ZM3 17L9 11L14 16L17 13L21 17M15 8H17V10H15Z",
+            "M4 8V4H20V8M12 4V21M7 21H17",
+            "M2 6H9L11 9H22V20H2ZM2 9V4H9L11 6H20V9",
+            "M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15M8 9H16V15H8Z",
+            "M3 3H9V9H3ZM15 3H21V9H15ZM3 15H9V21H3ZM15 14V18H18V21M21 14V17",
+            "M3 8V4H7M17 4H21V8M3 16V20H7M17 20H21V16M7 9H17M7 13H17M7 16H13",
+            "M9 2H15L16 5L18 6L21 6L23 11L20 13L20 15L21 18L17 22L14 20H10L7 22L3 18L4 15V13L1 11L3 6L6 6L8 5ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z",
+            "M3 4H21V20H3ZM11 11H18V17H11Z",
+            "M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z",
+            "M4 9L10 3M4 9L10 15M4 9H15Q22 9 20 20",
+            "M20 9L14 3M20 9L14 15M20 9H9Q2 9 4 20",
+            "M3 6H21M9 6V3H15V6M5 6L7 21H17L19 6M10 10V17M14 10V17",
+            "M3 3H17L21 7V21H3ZM8 3V9H16V3M7 21V14H17V21",
+            "M3 4L20 12L13 14L10 21Z",
+            "M6 13V6Q6 3 9 6V11V3Q11 0 12 3V11V4Q15 1 15 5V11V7Q18 4 18 8V15L15 21H9L2 13Q2 10 6 13Z",
+            "M4 4H20V15L15 20H4ZM14 20V14H20",
+            "M3 21L21 3",
+            "M3 5H21V19H3Z",
+            "M22 12A10 8 0 1 1 2 12A10 8 0 1 1 22 12Z",
+            "M3 21L20 4M8 4H20V16",
+            "M2 15L14 3L21 10L10 21H8ZM7 10L14 17M10 21H22",
+            "M3 10A9 9 0 1 1 5 18M3 3V10H10",
+            "M12 2V22M8 6L2 18H8ZM16 6L22 18H16Z",
+            "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM12 3V21M15 6V18M18 9V15",
+            "M6 2V18H22M2 6H18V22",
+            "M21 10A9 9 0 1 0 19 18M21 3V10H14",
+            "M8 8H21V21H8ZM5 16H3V3H16V5",
+            "M8 3H18L16 10L20 15H4L9 10ZM12 15V22",
+            "M4 4L20 20M4 20L20 4",
+            "M12 3V16M7 11L12 16L17 11M3 15V21H21V15",
+            "M4 12L10 18L21 5",
+            "M12 3L22 20H2ZM12 9V14M12 16V18",
+            "M12 2V22M2 12H22",
+            "M3 12H21",
+            "M5 5H19V19H5ZM5 12H19M12 5V19",
+            "M6 4H18V20H6ZM9 8H15M9 12H15M9 16H12",
+            "M3 5H21M3 12H16M3 19H11",
+            "M12 3V21M3 12H21M5 6L12 2L19 6M5 18L12 22L19 18",
+            "M4 11V4H11M13 4H20V11M20 13V20H13M11 20H4V13",
+            "M4 7H20M4 12H20M4 17H20",
+            "M5 12H19M12 5V19",
+            "M21 12A9 9 0 1 1 12 3A7 7 0 0 0 21 12Z",
+            "M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12ZM12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5",
+            "M5 5H19V19H5ZM9 9H15V15H9Z"
+        ][root.idx];
+    }
+}
+
+
+export component IconButton inherits Rectangle {
+    in property <int> icon;
+    in property <string> label;
+    in property <bool> active;
+    in property <bool> available: true;
+    in property <length> side: 40px;
+    callback pressed();
+    width: side; height: side;
+    border-radius: 12px;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { if root.available { root.pressed(); } }
+    opacity: available ? 1 : 0.36;
+    background: area.pressed ? Theme.ce4a477 : active ? Theme.cffdec2 : area.has-hover || focus.has-focus ? Theme.ceee9e5 : transparent;
+    animate background {duration: Theme.motion ? 130ms : 0ms;}
+    Glyph {idx:root.icon;ink:root.active ? Theme.c99512a : Theme.c392923;}
+    focus:=FocusScope {
+        enabled:root.available;
+        key-pressed(e)=>{if e.text==Key.Return || e.text==" " {root.pressed();return accept;} return reject;}
+    }
+    area:=TouchArea {enabled:root.available;mouse-cursor:pointer;clicked=>{Theme.tip="";root.pressed();}}
+    private property <bool> showing:area.has-hover || focus.has-focus;
+    changed showing => {
+        if showing {Theme.tx=root.absolute-position.x + root.width/2;Theme.ty=root.absolute-position.y + root.height + 4px;Theme.tip=root.label;}
+        else if Theme.tip==root.label {Theme.tip="";}
+    }
+}

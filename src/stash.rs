@@ -92,6 +92,9 @@ pub fn setup(window: &AppWindow) {
             }
         }
         win.set_quick(false);
+        if !added {
+            win.react(34);
+        }
         win.invoke_motion_event(if added { 3 } else { 2 });
         if !win.get_compact() {
             win.set_page(5);
@@ -103,7 +106,24 @@ pub fn setup(window: &AppWindow) {
             return;
         };
         let before = files.len();
-        let msg = apply(&mut files, op).unwrap_or_else(String::from);
+        let msg = match apply(&mut files, op) {
+            Ok(s) => {
+                if op <= -3 || op >= 0 || files.len() > before {
+                    win.react(match op {
+                        -3 => 29,
+                        -4 => 38,
+                        -5 => 14,
+                        -1 | -2 => 5,
+                        _ => 31,
+                    });
+                }
+                s
+            }
+            Err(e) => {
+                win.react(34);
+                e.into()
+            }
+        };
         win.set_feedback(msg.into());
         if files.len() > before {
             win.invoke_motion_event(3);

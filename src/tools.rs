@@ -266,6 +266,7 @@ pub fn setup(window: &AppWindow) {
                 b.set_busy(false);
                 match result {
                     Ok((img, preview)) => {
+                        win.react(3);
                         let (w, h) = img.dimensions();
                         *state.lock().unwrap() = Some(Arc::new(img));
                         *backup.lock().unwrap() = None;
@@ -285,7 +286,10 @@ pub fn setup(window: &AppWindow) {
                             "Exports omit source metadata and keep the first frame only.".into(),
                         );
                     }
-                    Err(e) => b.set_image_note(e.into()),
+                    Err(e) => {
+                        win.react(34);
+                        b.set_image_note(e.into())
+                    }
                 }
             });
         });
@@ -348,6 +352,7 @@ pub fn setup(window: &AppWindow) {
                     *state.lock().unwrap() = Some(Arc::new(img));
                     b.set_preview(slint::Image::from_rgba8(pixels));
                     b.set_modified(op != 4);
+                    win.react(24 + op);
                     b.set_dimensions(format!("{w} × {h} px").into());
                     b.set_pixels(w.to_string().into());
                     b.set_target_height(h.to_string().into());
@@ -360,6 +365,7 @@ pub fn setup(window: &AppWindow) {
     b.on_snip(move || {
         let Some(win) = weak.upgrade() else { return };
         win.set_page(3);
+        win.react(6);
         #[cfg(windows)]
         let message = if std::process::Command::new("explorer.exe")
             .arg("ms-screenclip:")
@@ -396,11 +402,15 @@ pub fn setup(window: &AppWindow) {
                 b.set_busy(false);
                 b.set_image_note("".into());
                 match result {
-                    Err(e) => b.set_image_note(e.into()),
+                    Err(e) => {
+                        win.react(34);
+                        b.set_image_note(e.into())
+                    }
                     Ok(s) if op == 2 => win
                         .global::<crate::CanvasBridge>()
                         .invoke_insert_image(s.into()),
                     Ok(s) => {
+                        win.react(if op == 0 { 8 } else { 7 });
                         b.set_scanned(s.into());
                     }
                 }
@@ -447,6 +457,7 @@ pub fn setup(window: &AppWindow) {
             let _ = weak.upgrade_in_event_loop(move |win| {
                 let b = win.global::<ToolsBridge>();
                 b.set_busy(false);
+                win.react(if message.starts_with("Saved") { 32 } else { 34 });
                 b.set_image_note(message.into());
             });
         });
@@ -457,11 +468,13 @@ pub fn setup(window: &AppWindow) {
             let b = win.global::<ToolsBridge>();
             match transform(op, &b.get_source_text()) {
                 Ok(s) => {
+                    win.react([38, 39, 35, 36, 42, 33, 22, 16, 37, 40][op as usize]);
                     b.set_result_text(s.into());
                     b.set_text_note("Done.".into());
                 }
                 Err(e) => {
                     b.set_result_text("".into());
+                    win.react(34);
                     b.set_text_note(e.into());
                 }
             }
@@ -492,8 +505,10 @@ pub fn setup(window: &AppWindow) {
                 .is_ok();
             b.set_image_note(
                 if ok {
+                    win.react(29);
                     "Copied to clipboard."
                 } else {
+                    win.react(34);
                     "Clipboard unavailable."
                 }
                 .into(),
@@ -509,8 +524,10 @@ pub fn setup(window: &AppWindow) {
                 .is_ok();
             b.set_text_note(
                 if ok {
+                    win.react(29);
                     "Copied to clipboard."
                 } else {
+                    win.react(34);
                     "Could not access the clipboard."
                 }
                 .into(),

@@ -1,3 +1,4 @@
+import { IconButton } from "icons.slint";
 import { Theme } from "theme.slint";
 import { LineEdit, TextEdit, Slider } from "std-widgets.slint";
 
@@ -81,31 +82,31 @@ export component ToolsPage inherits Rectangle {
         HorizontalLayout {
             spacing: 12px;
             Text {
-                text: root.mode == 0 ? @tr("Images") : root.mode == 2 ? @tr("QR code") : @tr("Text tools");
+                text: root.mode == 0 ? @tr("Nuvra" => "Images") : root.mode == 2 ? @tr("Nuvra" => "QR code") : @tr("Nuvra" => "Text tools");
                 font-size: 26px;
                 font-weight: 700;
                 color: Theme.c392923;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            Label { text: @tr("Processed on this device"); vertical-alignment: center; }
+            Label { text: ""; vertical-alignment: center; }
         }
         if root.mode == 2: HorizontalLayout {
  spacing: 24px;
  Panel { horizontal-stretch: 1; VerticalLayout { padding:24px; spacing:16px;
- Label { text:@tr("Text or link"); }
+ Label { text:@tr("Nuvra" => "Text")+" / URL"; }
  TextEdit {text <=> ToolsBridge.qr-text; wrap:word-wrap; edited(s)=>{ToolsBridge.qr-preview=empty; ToolsBridge.qr-note="";} }
- Action {label:@tr("Generate QR"); active:true; pressed=>{ToolsBridge.qr(false);}}
- Action {label:@tr("Save PNG"); pressed=>{ToolsBridge.qr(true);}}
- Label {text:@tr("To read a code, open it in Images.");}
+ Action {label:@tr("Nuvra" => "Generate QR"); active:true; pressed=>{ToolsBridge.qr(false);}}
+ Action {label:@tr("Nuvra" => "Save PNG"); pressed=>{ToolsBridge.qr(true);}}
+ Label {text:@tr("Nuvra" => "Images")+"  →  "+@tr("Nuvra" => "Read QR");}
  }}
  Panel { horizontal-stretch:1; Image {source:ToolsBridge.qr-preview; x:24px; y:24px; width:parent.width - 48px; height:parent.height - 48px; image-fit:contain;} }
  }
  if root.mode == 0 : HorizontalLayout {
  spacing:8px;
- Action {label:@tr("Paste image"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.pick(true);}}
- Action {label:@tr("Capture"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.snip();}}
- for name[i] in [@tr("Extract text"),@tr("Read QR"),@tr("Add to canvas")]: Action {label:name; available:!ToolsBridge.busy && ToolsBridge.filename!=""; pressed=>{ToolsBridge.scan(i);}}
+ Action {label:@tr("Nuvra" => "Paste image"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.pick(true);}}
+ Action {label:@tr("Nuvra" => "Capture"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.snip();}}
+ for name[i] in [@tr("Nuvra" => "Extract text"),@tr("Nuvra" => "Read QR"),@tr("Nuvra" => "Add to canvas")]: Action {label:name; available:!ToolsBridge.busy && ToolsBridge.filename!=""; pressed=>{ToolsBridge.scan(i);}}
  }
  if root.mode == 0 : HorizontalLayout {
             spacing: 16px;
@@ -121,8 +122,8 @@ export component ToolsPage inherits Rectangle {
                     image-fit: contain;
                 }
                 if ToolsBridge.filename!="": HorizontalLayout {
-                    x:12px; y:parent.height - 52px; width:parent.width - 24px; height:40px; spacing:6px;
-                    for title[i] in [@tr("Rotate"),@tr("Mirror"),@tr("Grayscale"),@tr("Square crop"),@tr("Reset")]: Action {
+                    x:12px; y:parent.height - 52px; width:parent.width - 24px; height:40px; spacing:12px;alignment:center;
+                    for title[i] in [@tr("Nuvra" => "Rotate"),@tr("Nuvra" => "Mirror"),@tr("Nuvra" => "Grayscale"),@tr("Nuvra" => "Square crop"),@tr("Nuvra" => "Reset")]: IconButton {icon:24+i;
                         label:title;available:!ToolsBridge.busy && (i!=4 || ToolsBridge.modified);
                         pressed=>{ToolsBridge.adjust(i);}
                     }
@@ -130,8 +131,8 @@ export component ToolsPage inherits Rectangle {
                 if ToolsBridge.filename == "" : VerticalLayout {
                     alignment: center;
                     spacing: 10px;
-                    Text { text: @tr("Choose an image to get started"); font-size: 19px; font-weight: 600; color: Theme.c392923; horizontal-alignment: center; }
-                    Label { text: @tr("PNG   ·   JPG   ·   WebP"); horizontal-alignment: center; }
+                    Text { text: @tr("Nuvra" => "Open image"); font-size: 19px; font-weight: 600; color: Theme.c392923; horizontal-alignment: center; }
+                    Label { text: "PNG   ·   JPG   ·   WebP"; horizontal-alignment: center; }
                 }
                 if ToolsBridge.filename == "" : TouchArea { enabled: !ToolsBridge.busy; mouse-cursor: pointer; clicked => { ToolsBridge.pick(false); } }
             }
@@ -140,19 +141,19 @@ export component ToolsPage inherits Rectangle {
                 VerticalLayout {
                     padding: 14px;
                     spacing: 6px;
-                    Action { label: ToolsBridge.filename == "" ? @tr("Open image") : @tr("Choose image"); available: !ToolsBridge.busy; active: ToolsBridge.filename == ""; pressed => { ToolsBridge.pick(false); } }
+                    Action { label: ToolsBridge.filename == "" ? @tr("Nuvra" => "Open image") : @tr("Nuvra" => "Open image"); available: !ToolsBridge.busy; active: ToolsBridge.filename == ""; pressed => { ToolsBridge.pick(false); } }
                     Label { text: ToolsBridge.filename; color: Theme.c392923; font-weight: 600; }
                     Label { text: ToolsBridge.dimensions; }
                     Rectangle { height: 1px; background: Theme.cede3db; }
-                    Label { text: @tr("Width (px)"); }
+                    Label { text: @tr("Nuvra" => "Width")+" (px)"; }
                     LineEdit {
                         text <=> ToolsBridge.pixels;
                         enabled: !ToolsBridge.busy && ToolsBridge.filename != "";
                         input-type: number;
                         edited(value) => { ToolsBridge.resize-info(value); }
                     }
-                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : @tr("Height") + "   " + ToolsBridge.target-height + " px"; }
-                    Label { text: @tr("Output format"); }
+                    Label { text: ToolsBridge.target-height == "" ? "W : H" : @tr("Nuvra" => "Height") + "   " + ToolsBridge.target-height + " px"; }
+                    Label { text: @tr("Nuvra" => "Output format"); }
                     HorizontalLayout {
                         spacing: 6px;
                         for fmt[idx] in ["PNG", "JPG", "WebP"] : Action {
@@ -162,24 +163,24 @@ export component ToolsPage inherits Rectangle {
                             pressed => { ToolsBridge.kind = idx; }
                         }
                     }
-                    if ToolsBridge.kind==1: HorizontalLayout { Label {text:@tr("Quality")+" "+ToolsBridge.quality;} Slider { minimum: 1; maximum:100; value:ToolsBridge.quality; changed(v)=>{ToolsBridge.quality=round(v);} } }
- Label { text: ToolsBridge.kind == 1 ? @tr("Transparent areas turn white.") : @tr("Transparency is preserved."); }
+                    if ToolsBridge.kind==1: HorizontalLayout { Label {text:@tr("Nuvra" => "Quality")+" "+ToolsBridge.quality;} Slider { minimum: 1; maximum:100; value:ToolsBridge.quality; changed(v)=>{ToolsBridge.quality=round(v);} } }
+ Label { text: ToolsBridge.kind == 1 ? "RGBA → RGB  ·  #FFFFFF" : "RGBA"; }
                     Rectangle { vertical-stretch: 1; }
-                    Action { label: ToolsBridge.busy ? @tr("Working…") : @tr("Save a copy"); active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
+                    Action { label: ToolsBridge.busy ? "…" : @tr("Nuvra" => "Save a copy"); active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
                 }
             }
         }
         if root.mode==0 && ToolsBridge.scanned!="": HorizontalLayout {
  spacing:10px; height:74px;
  TextEdit {text:ToolsBridge.scanned; read-only:true; wrap:word-wrap;}
- Action {label:@tr("Copy"); active:true; pressed=>{ToolsBridge.copy-scan();}}
- Action {label:@tr("Close"); pressed=>{ToolsBridge.scanned="";}}
+ Action {label:@tr("Nuvra" => "Copy"); active:true; pressed=>{ToolsBridge.copy-scan();}}
+ Action {label:@tr("Nuvra" => "Close"); pressed=>{ToolsBridge.scanned="";}}
  }
  if root.mode == 1 : VerticalLayout {
             spacing: 14px;
             HorizontalLayout {
                 spacing: 6px;
-                for op[idx] in [@tr("Format JSON"), @tr("Minify JSON"), @tr("UPPERCASE"), @tr("lowercase"), @tr("Fix spacing"), @tr("Clean URL")] : Action {
+                for op[idx] in [@tr("Nuvra" => "Format JSON"), @tr("Nuvra" => "Minify JSON"), @tr("Nuvra" => "UPPERCASE"), @tr("Nuvra" => "lowercase"), @tr("Nuvra" => "Fix spacing"), @tr("Nuvra" => "Clean URL")] : Action {
                     label: op;
                     available: ToolsBridge.source-text != "";
                     pressed => { ToolsBridge.transform(idx); }
@@ -187,7 +188,7 @@ export component ToolsPage inherits Rectangle {
             }
             HorizontalLayout {
                 spacing: 6px;
-                for op[idx] in [@tr("Base64 encode"), @tr("Base64 decode"), @tr("Unique lines"), @tr("Sort lines")] : Action {
+                for op[idx] in [@tr("Nuvra" => "Base64 encode"), @tr("Nuvra" => "Base64 decode"), @tr("Nuvra" => "Unique lines"), @tr("Nuvra" => "Sort lines")] : Action {
                     label: op;
                     available: ToolsBridge.source-text != "";
                     pressed => { ToolsBridge.transform(idx + 6); }
@@ -200,14 +201,14 @@ export component ToolsPage inherits Rectangle {
                     VerticalLayout {
                         padding: 16px;
                         spacing: 12px;
-                        Label { text: @tr("Paste text here"); color: Theme.c392923; font-weight: 600; }
+                        Label { text: @tr("Nuvra" => "Text"); color: Theme.c392923; font-weight: 600; }
                         TextEdit {
                             text <=> ToolsBridge.source-text;
                             wrap: word-wrap;
                             edited(value) => { ToolsBridge.count(value); }
                         }
-                        Label { text: ToolsBridge.stats; }
-                        Action { label: @tr("Clear"); pressed => { ToolsBridge.source-text = ""; ToolsBridge.result-text = ""; ToolsBridge.count(""); ToolsBridge.text-note = ""; } }
+                        Label { text: Theme.status(ToolsBridge.stats); }
+                        Action { label: @tr("Nuvra" => "Clear"); pressed => { ToolsBridge.source-text = ""; ToolsBridge.result-text = ""; ToolsBridge.count(""); ToolsBridge.text-note = ""; } }
                     }
                 }
                 Panel {
@@ -215,17 +216,17 @@ export component ToolsPage inherits Rectangle {
                     VerticalLayout {
                         padding: 16px;
                         spacing: 12px;
-                        Label { text: @tr("Result"); color: Theme.c392923; font-weight: 600; }
+                        Label { text: @tr("Nuvra" => "Result"); color: Theme.c392923; font-weight: 600; }
                         TextEdit { text: ToolsBridge.result-text; read-only: true; wrap: word-wrap; }
-                        Label { text: ToolsBridge.result-text != "" ? "Select text or copy the entire result." : "Choose an action above."; }
-                        Action { label: @tr("Copy result"); active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
+                        Label { text: ToolsBridge.result-text != "" ? "✓" : ""; }
+                        Action { label: @tr("Nuvra" => "Copy"); active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
                     }
                 }
             }
         }
         Label {
             height: 24px;
-            text: root.mode == 0 ? ToolsBridge.image-note : root.mode == 2 ? ToolsBridge.qr-note : ToolsBridge.text-note;
+            text: Theme.status(root.mode == 0 ? ToolsBridge.image-note : root.mode == 2 ? ToolsBridge.qr-note : ToolsBridge.text-note);
         }
     }
 }

@@ -3,116 +3,426 @@ msgstr ""
 "Language: hi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ फ़ाइलें"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "क्लिपबोर्ड से जोड़ें"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "कैनवास पर जोड़ें"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "फ़ाइलें जोड़ी गईं"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "सभी"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "पहले से जोड़ा गया"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "एनिमेशन"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "दिखावट"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "तीर"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 डिकोड"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 एन्कोड"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "कैनवास"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "कैप्चर"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "अक्षर"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "फ़ाइलें चुनें"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "URL साफ़ करें"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "साफ़ करें"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "क्लिपबोर्ड"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "क्लिपबोर्ड इतिहास"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "बंद करें"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "कॉपी किया गया"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "कॉपी करें"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "फ़ाइलें कॉपी करें"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "पथ कॉपी करें"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "गहरा"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "फ़ाइलें यहाँ छोड़ें"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "दीर्घवृत्त"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "खाली"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "रबर"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "बड़ा करें"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "पाठ निकालें"
 
-msgid "File stash"
-msgstr "फ़ाइलें"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "विफल"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "फ़ाइल पहले से मौजूद है"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "केवल फ़ाइलें"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "सिर्फ़ पहला फ़्रेम, मेटाडेटा के बिना।"
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "रिक्ति सुधारें"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "JSON सजाएँ"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "क्लिपबोर्ड से"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "QR बनाएँ"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "ग्रेस्केल"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "हस्तलिपि"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "ऊँचाई"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "ट्रे में छिपाएँ"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "होम"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "चित्र"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "अमान्य इनपुट"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "पिन किए रखें"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "भाषा"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "हल्का"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "रेखा"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "छोटी विंडो"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "JSON छोटा करें"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "प्रतिबिंब"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "निगरानी"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "पासवर्ड भी दर्ज हो सकते हैं। चित्र खुद जोड़ें।"
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "खिसकाएँ"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "कोई आइटम नहीं"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "कोई परिणाम नहीं"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "नोट"
 
-msgid "On this device"
-msgstr "इस डिवाइस पर"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "बंद"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "चालू"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "खोलें"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "चित्र खोलें"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "प्रोजेक्ट खोलने से कैनवास और बदलावों का इतिहास मिट जाएगा। जारी रखें?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "आउटपुट प्रारूप"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "दृश्य खिसकाएँ"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "चित्र चिपकाएँ"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "रुका हुआ"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "कलम"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "पिन करें"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "पिन किए"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "निजी सामग्री छोड़ी गई"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR कोड"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "गुणवत्ता"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "त्वरित टूल"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "QR पढ़ें"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "आयत"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "फिर करें"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "निकालें"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "रीसेट"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "परिणाम"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "घुमाएँ"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "सहेजें"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "PNG सहेजें"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "कॉपी सहेजें"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "सहेजा गया"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "इतिहास खोजें"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "सिर्फ़ इस सत्र में"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "सेटिंग्स"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "आकार"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "पंक्तियाँ क्रमित करें"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "वर्गाकार काटें"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "फ़ाइलें"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "पाठ"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "पाठ टूल"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "बहुत बड़ा"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "बड़े अक्षर"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "पूर्ववत"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "अलग पंक्तियाँ"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "पिन हटाएँ"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "चौड़ाई"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "शब्द"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "छोटे अक्षर"

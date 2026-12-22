@@ -3,116 +3,426 @@ msgstr ""
 "Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Файлы"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Добавить из буфера"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "На холст"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Файлы добавлены"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Все"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Уже добавлено"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Анимации"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Оформление"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Стрелка"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Декодировать Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Кодировать Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Холст"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Снимок"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Символы"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Выбрать файлы"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Очистить URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Очистить"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Буфер"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "История буфера"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Закрыть"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Скопировано"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Копировать"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Копировать файлы"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Копировать пути"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Тёмная"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Удалить"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Перетащите файлы сюда"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Эллипс"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Пусто"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Ластик"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Развернуть"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Извлечь текст"
 
-msgid "File stash"
-msgstr "Файлы"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Ошибка"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Файл уже существует"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Только файлы"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Только первый кадр без метаданных."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Исправить пробелы"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Формат JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Из буфера"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Создать QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Оттенки серого"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Рукописный"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Высота"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Свернуть в трей"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Главная"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Картинки"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Неверные данные"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Оставить закреплённые"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Язык"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Светлая"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Линия"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Мини-окно"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Сжать JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Отразить"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Отслеживание"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Может сохранять пароли. Добавляйте изображения вручную."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Переместить"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Записей нет"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Нет совпадений"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Заметка"
 
-msgid "On this device"
-msgstr "На этом устройстве"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Выкл."
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Вкл."
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Открыть"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Открыть фото"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Открытие проекта очистит холст и историю изменений. Продолжить?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Формат вывода"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Сдвиг"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Вставить фото"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Пауза"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Перо"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Закрепить"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Закреплённые"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Личные данные пропущены"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR-код"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Качество"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Быстрые действия"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Читать QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Прямоугольник"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Повторить"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Убрать"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Сбросить"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Результат"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Повернуть"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Сохранить"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Сохранить PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Сохранить копию"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Сохранено"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Поиск в истории"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Только этот сеанс"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Настройки"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Размер"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Сортировка строк"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Квадрат"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Файлы"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Текст"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Работа с текстом"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Слишком большой размер"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "ПРОПИСНЫЕ"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Отменить"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Уникальные строки"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Открепить"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Ширина"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Слова"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "строчные"

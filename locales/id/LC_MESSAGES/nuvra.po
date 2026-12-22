@@ -3,116 +3,426 @@ msgstr ""
 "Language: id\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Berkas"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Tambah dari papan klip"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Ke kanvas"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Berkas ditambahkan"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Semua"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Sudah ditambahkan"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animasi"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Tampilan"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Panah"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Dekode Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Enkode Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Batal"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Kanvas"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Tangkapan layar"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Karakter"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Pilih berkas"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Bersihkan URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Bersihkan"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Papan klip"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Riwayat papan klip"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Tutup"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Disalin"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Salin"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Salin berkas"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Salin jalur"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Gelap"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Hapus"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Letakkan berkas di sini"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Elips"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Kosong"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Penghapus"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Perluas"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Ekstrak teks"
 
-msgid "File stash"
-msgstr "Berkas"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Gagal"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Berkas sudah ada"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Hanya berkas"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Hanya bingkai pertama tanpa metadata."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Rapikan spasi"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Format JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Dari papan klip"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Buat QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Skala abu-abu"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Tulisan tangan"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Tinggi"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Sembunyikan ke baki"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Beranda"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Gambar"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Masukan salah"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Pertahankan sematan"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Bahasa"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Terang"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Garis"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Jendela mini"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Ringkas JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Cerminkan"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Pemantauan"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Kata sandi dapat terekam. Tambahkan gambar secara manual."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Pindah"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Belum ada item"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Tidak ada hasil"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Catatan"
 
-msgid "On this device"
-msgstr "Di perangkat ini"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Mati"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Aktif"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Buka"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Buka gambar"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Membuka proyek akan menghapus kanvas dan riwayat perubahan. Lanjutkan?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Format keluaran"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Geser"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Tempel gambar"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Dijeda"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Pena"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Sematkan"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Disematkan"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Konten pribadi dilewati"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "Kode QR"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Kualitas"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Alat cepat"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Baca QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Persegi panjang"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Ulangi"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Buang"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Atur ulang"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Hasil"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Putar"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Simpan"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Simpan PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Simpan salinan"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Tersimpan"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Cari riwayat"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Hanya sesi ini"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Pengaturan"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Ukuran"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Urutkan baris"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Potong persegi"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Berkas"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Teks"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Alat teks"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Terlalu besar"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "HURUF BESAR"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Tidak tersedia"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Urungkan"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Baris unik"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Lepas sematan"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Lebar"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Kata"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "huruf kecil"

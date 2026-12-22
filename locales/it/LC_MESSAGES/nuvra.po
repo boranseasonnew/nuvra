@@ -3,116 +3,426 @@ msgstr ""
 "Language: it\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ File"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Aggiungi dagli appunti"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Aggiungi alla tela"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "File aggiunti"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Tutto"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Già aggiunto"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animazioni"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Aspetto"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Freccia"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Decodifica Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Codifica Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Tela"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Cattura"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Caratteri"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Scegli file"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Pulisci URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Cancella"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Appunti"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Cronologia appunti"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Chiudi"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Copiato"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Copia"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Copia file"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Copia percorsi"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Scuro"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Elimina"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Rilascia qui i file"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Ellisse"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Vuoto"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Gomma"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Espandi"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Estrai testo"
 
-msgid "File stash"
-msgstr "File"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Errore"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "File già esistente"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Solo file"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Solo primo fotogramma senza metadati."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Sistema spazi"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Formatta JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Dagli appunti"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Crea QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Scala di grigi"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Corsivo"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Altezza"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Riduci a icona"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Inizio"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Immagini"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Dati non validi"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Mantieni fissati"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Lingua"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Chiaro"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Linea"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Mini finestra"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Riduci JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Specchia"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Monitoraggio"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Può salvare password. Aggiungi le immagini manualmente."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Sposta"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Nessun elemento"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Nessun risultato"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Nota"
 
-msgid "On this device"
-msgstr "Su questo dispositivo"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "No"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Sì"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Apri"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Apri immagine"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Aprire un progetto cancella la tela e la cronologia delle modifiche. Continuare?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Formato di uscita"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Scorri"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Incolla immagine"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "In pausa"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Penna"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Fissa"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Fissati"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Contenuto privato ignorato"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "Codice QR"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Qualità"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Strumenti rapidi"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Leggi QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Rettangolo"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Ripeti"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Ripristina"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Risultato"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Ruota"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Salva"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Salva PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Salva copia"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Salvato"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Cerca nella cronologia"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Solo questa sessione"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Opzioni"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Ordina righe"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Ritaglio quadrato"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "File"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Testo"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Strumenti di testo"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Troppo grande"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "MAIUSCOLE"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Non disponibile"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Annulla"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Righe uniche"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Sblocca"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Larghezza"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Parole"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "minuscole"

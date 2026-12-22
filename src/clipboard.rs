@@ -149,7 +149,7 @@ impl Entry {
         Ok(Self {
             key: 0,
             pinned: false,
-            text: format!("{w} × {h} pixels"),
+            text: format!("{w} × {h} px"),
             image: Some(ImageData {
                 width: w,
                 height: h,
@@ -398,6 +398,17 @@ pub fn setup(window: &AppWindow) {
         if let Some(win) = weak.upgrade() {
             let msg = dispatch(&win, action, key);
             if !msg.is_empty() {
+                if action != "tick" {
+                    win.react(match msg {
+                        "Copied to clipboard." => 29,
+                        "Item pinned." => 30,
+                        "Item unpinned." => 31,
+                        "Added from the clipboard." => 1,
+                        _ if matches!(action, "clear" | "prune" | "remove") => 14,
+                        _ if action == "start" => 35,
+                        _ => 34,
+                    });
+                }
                 win.global::<ClipboardBridge>().set_message(msg.into());
             }
         }
@@ -417,6 +428,7 @@ pub fn setup(window: &AppWindow) {
             });
         } else {
             timer.stop();
+            win.react(36);
             bridge.set_message("Auto-save is off.".into());
         }
     });

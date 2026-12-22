@@ -3,116 +3,426 @@ msgstr ""
 "Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Tệp"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Thêm từ bộ nhớ tạm"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Thêm vào bảng vẽ"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Đã thêm tệp"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Đã thêm trước đó"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Hiệu ứng"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Giao diện"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Mũi tên"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Giải mã Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Mã hóa Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Hủy"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Bảng vẽ"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Chụp màn hình"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Ký tự"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Chọn tệp"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Làm sạch URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Xóa"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Bộ nhớ tạm"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Lịch sử bộ nhớ tạm"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Đóng"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Sao chép"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Sao chép tệp"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Sao chép đường dẫn"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Tối"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Xóa"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Thả tệp vào đây"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Elip"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Trống"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Tẩy"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Mở rộng"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Trích văn bản"
 
-msgid "File stash"
-msgstr "Tệp"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Thất bại"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Tệp đã tồn tại"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Chỉ tệp"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Chỉ khung đầu, không có siêu dữ liệu."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Sửa khoảng trắng"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Định dạng JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Từ bộ nhớ tạm"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Tạo mã QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Thang xám"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Chữ viết tay"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Chiều cao"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Ẩn vào khay"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Trang chủ"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Hình ảnh"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Dữ liệu không hợp lệ"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Giữ mục ghim"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Sáng"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Đường thẳng"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Cửa sổ nhỏ"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Nén JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Lật ngang"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Theo dõi"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Có thể ghi lại mật khẩu. Hãy thêm ảnh thủ công."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Di chuyển"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Chưa có mục nào"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Không tìm thấy"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Ghi chú"
 
-msgid "On this device"
-msgstr "Trên thiết bị này"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Tắt"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Bật"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Mở"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Mở ảnh"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Mở dự án sẽ xóa bảng vẽ và lịch sử chỉnh sửa. Tiếp tục?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Định dạng đầu ra"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Di chuyển khung"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Dán ảnh"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Tạm dừng"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Bút"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Ghim"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Đã ghim"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Đã bỏ qua nội dung riêng tư"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "Mã QR"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Chất lượng"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Công cụ nhanh"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Đọc mã QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Làm lại"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Loại bỏ"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Kết quả"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Xoay"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Lưu"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Lưu PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Lưu bản sao"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Tìm trong lịch sử"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Chỉ phiên này"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Cài đặt"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Kích thước"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Sắp xếp dòng"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Cắt vuông"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Tệp"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Văn bản"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Công cụ văn bản"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Quá lớn"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "CHỮ HOA"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Không khả dụng"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Hoàn tác"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Dòng duy nhất"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Bỏ ghim"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Chiều rộng"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Từ"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "chữ thường"

@@ -3,116 +3,426 @@ msgstr ""
 "Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ 파일"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "클립보드에서 추가"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "캔버스에 추가"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "파일 추가됨"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "전체"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "이미 추가됨"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "애니메이션"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "모양"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "화살표"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 디코딩"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 인코딩"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "취소"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "캔버스"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "화면 캡처"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "문자 수"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "파일 선택"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "URL 정리"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "지우기"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "클립보드"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "클립보드 기록"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "닫기"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "복사됨"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "복사"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "파일 복사"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "경로 복사"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "어둡게"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "삭제"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "여기에 파일 놓기"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "타원"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "비어 있음"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "지우개"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "확대"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "텍스트 추출"
 
-msgid "File stash"
-msgstr "파일 보관함"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "실패"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "파일이 이미 있습니다"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "파일만 가능"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "첫 프레임만 저장되며 메타데이터는 제거됩니다."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "공백 정리"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "JSON 정렬"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "클립보드에서"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "QR 생성"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "회색조"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "손글씨"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "높이"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "트레이로 숨기기"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "홈"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "이미지"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "잘못된 입력"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "고정 항목 유지"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "언어"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "밝게"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "직선"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "미니 창"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "JSON 압축"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "좌우 반전"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "모니터링"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "비밀번호가 저장될 수 있습니다. 이미지는 직접 추가하세요."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "이동"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "항목 없음"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "결과 없음"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "메모"
 
-msgid "On this device"
-msgstr "이 기기에서"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "꺼짐"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "켜짐"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "열기"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "이미지 열기"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "프로젝트를 열면 현재 캔버스와 실행 취소 기록이 삭제됩니다. 계속할까요?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "출력 형식"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "화면 이동"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "이미지 붙여넣기"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "일시 중지"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "펜"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "고정"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "고정됨"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "비공개 콘텐츠 건너뜀"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR 코드"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "품질"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "빠른 도구"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "QR 읽기"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "사각형"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "다시 실행"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "제거"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "초기화"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "결과"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "회전"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "저장"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "PNG 저장"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "사본 저장"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "저장됨"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "기록 검색"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "현재 세션만"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "설정"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "크기"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "줄 정렬"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "정사각형 자르기"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "파일"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "텍스트"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "텍스트 도구"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "너무 큼"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "대문자"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "사용 불가"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "실행 취소"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "중복 줄 제거"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "고정 해제"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "너비"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "단어 수"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "소문자"

@@ -3,116 +3,426 @@ msgstr ""
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ ไฟล์"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "เพิ่มจากคลิปบอร์ด"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "เพิ่มลงผืนผ้าใบ"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "เพิ่มไฟล์แล้ว"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "เพิ่มแล้ว"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "ภาพเคลื่อนไหว"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "รูปแบบ"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "ลูกศร"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "ถอดรหัส Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "เข้ารหัส Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "ผืนผ้าใบ"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "จับภาพ"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "อักขระ"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "เลือกไฟล์"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "ล้าง URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "ล้าง"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "คลิปบอร์ด"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "ประวัติคลิปบอร์ด"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "ปิด"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "คัดลอก"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "คัดลอกไฟล์"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "คัดลอกเส้นทาง"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "มืด"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "ลบ"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "วางไฟล์ที่นี่"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "วงรี"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "ว่าง"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "ยางลบ"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "ขยาย"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "แยกข้อความ"
 
-msgid "File stash"
-msgstr "ไฟล์"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "ล้มเหลว"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "มีไฟล์นี้แล้ว"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "เฉพาะไฟล์"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "เฉพาะเฟรมแรกและลบข้อมูลเมตา"
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "จัดช่องว่าง"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "จัดรูปแบบ JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "จากคลิปบอร์ด"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "สร้าง QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "ระดับสีเทา"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "ลายมือ"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "ความสูง"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "ซ่อนในถาดระบบ"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "หน้าหลัก"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "รูปภาพ"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "ข้อมูลไม่ถูกต้อง"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "เก็บที่ปักหมุด"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "ภาษา"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "สว่าง"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "เส้น"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "หน้าต่างเล็ก"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "ย่อ JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "กลับด้าน"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "การติดตาม"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "อาจบันทึกรหัสผ่าน โปรดเพิ่มรูปภาพด้วยตนเอง"
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "ย้าย"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "ยังไม่มีรายการ"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "ไม่พบข้อมูล"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "โน้ต"
 
-msgid "On this device"
-msgstr "บนอุปกรณ์นี้"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "ปิด"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "เปิด"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "เปิด"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "เปิดรูปภาพ"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "การเปิดโครงการจะล้างผืนผ้าใบและประวัติการแก้ไข ต้องการดำเนินการต่อหรือไม่"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "รูปแบบผลลัพธ์"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "เลื่อนมุมมอง"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "วางรูปภาพ"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "หยุดชั่วคราว"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "ปากกา"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "ปักหมุด"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "ปักหมุดแล้ว"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "ข้ามเนื้อหาส่วนตัวแล้ว"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "รหัส QR"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "คุณภาพ"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "เครื่องมือด่วน"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "อ่าน QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "สี่เหลี่ยม"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "ทำซ้ำ"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "นำออก"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "ผลลัพธ์"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "หมุน"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "บันทึก"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "บันทึก PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "บันทึกสำเนา"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "บันทึกแล้ว"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "ค้นหาประวัติ"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "เฉพาะเซสชันนี้"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "ตั้งค่า"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "ขนาด"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "เรียงบรรทัด"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "ครอปสี่เหลี่ยมจัตุรัส"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "ไฟล์"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "ข้อความ"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "เครื่องมือข้อความ"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "ใหญ่เกินไป"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "ตัวพิมพ์ใหญ่"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "ไม่พร้อมใช้งาน"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "เลิกทำ"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "บรรทัดไม่ซ้ำ"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "เลิกปักหมุด"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "ความกว้าง"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "คำ"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "ตัวพิมพ์เล็ก"

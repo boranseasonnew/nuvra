@@ -3,116 +3,426 @@ msgstr ""
 "Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Soubory"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Přidat ze schránky"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Na plátno"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Soubory přidány"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Již přidáno"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animace"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Vzhled"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Šipka"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Dekódovat Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Kódovat Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Plátno"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Snímek"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Znaky"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Vybrat soubory"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Vyčistit URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Vymazat"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Schránka"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Historie schránky"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Zavřít"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Zkopírováno"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Kopírovat"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Kopírovat soubory"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Kopírovat cesty"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Tmavý"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Smazat"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Přetáhněte soubory sem"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Elipsa"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Prázdné"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Guma"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Rozbalit"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Číst text"
 
-msgid "File stash"
-msgstr "Soubory"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Chyba"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Soubor již existuje"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Pouze soubory"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Jen první snímek bez metadat."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Opravit mezery"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Formátovat JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Ze schránky"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Vytvořit QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Stupně šedi"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Rukopis"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Výška"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Skrýt do lišty"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Domů"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Obrázky"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Neplatný vstup"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Ponechat připnuté"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Jazyk"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Světlý"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Čára"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Miniokno"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Zmenšit JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Zrcadlit"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Sledování"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Může ukládat hesla. Obrázky přidávejte ručně."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Přesunout"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Žádné položky"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Žádné výsledky"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Poznámka"
 
-msgid "On this device"
-msgstr "Na tomto zařízení"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Vypnuto"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Zapnuto"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Otevřít"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Otevřít obrázek"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Otevření projektu vymaže plátno a historii změn. Pokračovat?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Výstupní formát"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Posun"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Vložit obrázek"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Pozastaveno"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Pero"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Připnout"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Připnuté"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Soukromý obsah přeskočen"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR kód"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Kvalita"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Rychlé nástroje"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Číst QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Obdélník"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Znovu"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Odebrat"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Obnovit"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Výsledek"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Otočit"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Uložit"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Uložit PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Uložit kopii"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Uloženo"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Hledat v historii"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Jen tato relace"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Nastavení"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Velikost"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Řadit řádky"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Čtvercový ořez"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Soubory"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Text"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Textové nástroje"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Příliš velké"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "VELKÁ PÍSMENA"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Nedostupné"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Zpět"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Unikátní řádky"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Odepnout"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Šířka"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Slova"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "malá písmena"

@@ -3,116 +3,426 @@ msgstr ""
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ ملفات"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "إضافة من الحافظة"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "إضافة إلى اللوحة"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "تمت إضافة الملفات"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "الكل"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "مضاف مسبقًا"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "الحركات"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "المظهر"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "سهم"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "فك Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "ترميز Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "اللوحة"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "التقاط"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "الأحرف"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "اختر الملفات"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "تنظيف الرابط"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "مسح"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "الحافظة"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "سجل الحافظة"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "إغلاق"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "نسخ"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "نسخ الملفات"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "نسخ المسارات"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "داكن"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "حذف"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "أفلت الملفات هنا"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "شكل بيضاوي"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "فارغ"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "ممحاة"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "توسيع"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "استخراج النص"
 
-msgid "File stash"
-msgstr "الملفات"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "فشل"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "الملف موجود بالفعل"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "ملفات فقط"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "الإطار الأول فقط دون بيانات وصفية."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "ضبط المسافات"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "تنسيق JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "من الحافظة"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "إنشاء QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "تدرج رمادي"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "خط يدوي"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "الارتفاع"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "إخفاء في شريط المهام"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "الرئيسية"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "الصور"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "إدخال غير صالح"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "إبقاء المثبت"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "اللغة"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "فاتح"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "خط"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "نافذة صغيرة"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "ضغط JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "عكس"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "المراقبة"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "قد تُحفظ كلمات المرور. أضف الصور يدويًا."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "نقل"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "لا عناصر"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "لا نتائج"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "ملاحظة"
 
-msgid "On this device"
-msgstr "على هذا الجهاز"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "متوقف"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "مفعّل"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "فتح"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "فتح صورة"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "سيؤدي فتح مشروع إلى مسح اللوحة وسجل التعديلات. هل تريد المتابعة؟"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "صيغة الإخراج"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "تحريك العرض"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "لصق صورة"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "متوقف"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "قلم"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "تثبيت"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "مثبت"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "تم تخطي محتوى خاص"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "رمز QR"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "الجودة"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "أدوات سريعة"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "قراءة QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "مستطيل"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "إعادة"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "إزالة"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "إعادة ضبط"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "النتيجة"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "تدوير"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "حفظ"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "حفظ PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "حفظ نسخة"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "تم الحفظ"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "بحث في السجل"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "لهذه الجلسة فقط"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "الإعدادات"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "الحجم"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "ترتيب الأسطر"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "قص مربع"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "الملفات"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "النص"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "أدوات النص"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "كبير جدًا"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "أحرف كبيرة"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "غير متاح"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "تراجع"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "أسطر فريدة"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "إلغاء التثبيت"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "العرض"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "الكلمات"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "أحرف صغيرة"

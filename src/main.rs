@@ -3,14 +3,21 @@ mod canvas;
 mod clipboard;
 mod desktop;
 mod motion;
+impl AppWindow {
+    fn react(&self, icon: i32) {
+        self.invoke_motion_event(10 + icon);
+    }
+}
 mod scan;
 mod stash;
+mod status;
 mod tools;
 slint::include_modules!();
 use slint::ComponentHandle;
 
 fn main() -> Result<(), slint::PlatformError> {
     let window = AppWindow::new()?;
+    status::setup(&window);
     canvas::setup(&window);
     clipboard::setup(&window);
     tools::setup(&window);
@@ -28,6 +35,9 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
     let dir = std::env::var_os("NUVRA_TEST_SNAPSHOTS")?;
     if std::env::var_os("NUVRA_TEST_MOTION").is_some() {
         return Some(motion_test(window, dir));
+    }
+    if std::env::var_os("NUVRA_TEST_LANGS").is_some() {
+        return Some(locale_test(window, dir));
     }
     let timer = slint::Timer::default();
     let weak = window.as_weak();
@@ -121,6 +131,51 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
     Some(timer)
 }
 
+#[cfg(debug_assertions)]
+fn locale_test(window: &AppWindow, dir: std::ffi::OsString) -> slint::Timer {
+    use slint::Model;
+    let mut index = 0usize;
+    let weak = window.as_weak();
+    let timer = slint::Timer::default();
+    window.set_page(7);
+    window.set_dark(false);
+    timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_millis(120),
+        move || {
+            let Some(ui) = weak.upgrade() else { return };
+            if index > 0 {
+                let frame = ui.window().take_snapshot().unwrap();
+                let code = crate::desktop::LANGUAGES[index - 1];
+                let home = ui.get_names().row_data(0).unwrap();
+                let po = std::fs::read_to_string(format!("locales/{code}/LC_MESSAGES/nuvra.po"))
+                    .unwrap();
+                assert!(
+                    po.replace("\r\n", "\n")
+                        .contains(&format!("msgid \"Home\"\nmsgstr \"{home}\"")),
+                    "{code}: {home}"
+                );
+                image::save_buffer(
+                    std::path::Path::new(&dir).join(format!("lang-{code}.png")),
+                    frame.as_bytes(),
+                    frame.width(),
+                    frame.height(),
+                    image::ColorType::Rgba8,
+                )
+                .unwrap();
+            }
+            if index == 22 {
+                slint::quit_event_loop().unwrap();
+                return;
+            }
+            crate::desktop::select_language(&ui, index);
+            assert_eq!(ui.get_language(), index as i32);
+            index += 1;
+        },
+    );
+    timer
+}
+
 // Exercise hover, cancellation, acceptance and the static preference with local fixtures.
 #[cfg(debug_assertions)]
 fn motion_test(window: &AppWindow, dir: std::ffi::OsString) -> slint::Timer {
@@ -137,6 +192,31 @@ fn motion_test(window: &AppWindow, dir: std::ffi::OsString) -> slint::Timer {
         move || {
             let Some(ui) = weak.upgrade() else { return };
             let path = std::path::Path::new(&dir);
+            if tick == 2 && std::env::var_os("NUVRA_TEST_FOX").is_some() {
+                for (idx, mood) in [29, 30, 8, 34, 12, 13, 15].into_iter().enumerate() {
+                    ui.react(mood);
+                    assert_eq!(ui.get_mood(), mood);
+                    for frame_id in 0..18 {
+                        ui.set_beat((frame_id as f32 / 12.).min(1.));
+                        let frame = ui.window().take_snapshot().unwrap();
+                        let mut crop = Vec::new();
+                        for row in frame
+                            .as_bytes()
+                            .chunks_exact(frame.width() as usize * 4)
+                            .take(80)
+                        {
+                            crop.extend_from_slice(&row[..200 * 4]);
+                        }
+                        std::fs::write(
+                            path.join(format!("fox{:03}.rgba", idx * 18 + frame_id)),
+                            crop,
+                        )
+                        .unwrap();
+                    }
+                }
+                slint::quit_event_loop().unwrap();
+                return;
+            }
             // Record consistent 30 fps sample times even on slow debug renderers.
             if tick == 2 && std::env::var_os("NUVRA_RENDER_PREVIEW").is_some() {
                 for i in 0..84 {

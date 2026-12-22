@@ -3,116 +3,426 @@ msgstr ""
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Filer"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Lägg till från urklipp"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Till duken"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Filer tillagda"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Alla"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Redan tillagt"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animationer"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Utseende"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Pil"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Avkoda Base64"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Koda Base64"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Duk"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Skärmklipp"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Tecken"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Välj filer"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "Rensa URL"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Rensa"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Urklipp"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Urklippshistorik"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Stäng"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Kopierat"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Kopiera"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Kopiera filer"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Kopiera sökvägar"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Mörkt"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Ta bort"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Släpp filer här"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Ellips"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Tomt"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Suddgummi"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Expandera"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Läs text"
 
-msgid "File stash"
-msgstr "Filer"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Misslyckades"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Filen finns redan"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Endast filer"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Endast första bilden utan metadata."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Rätta mellanrum"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "Formatera JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Från urklipp"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "Skapa QR"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Gråskala"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Handstil"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Höjd"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Dölj i systemfältet"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Hem"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Bilder"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Ogiltig inmatning"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Behåll fästa"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Språk"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Ljust"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Linje"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Minifönster"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "Komprimera JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Spegla"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Bevakning"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Kan spara lösenord. Lägg till bilder manuellt."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Flytta"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Inga urklipp"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Inga träffar"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Notis"
 
-msgid "On this device"
-msgstr "På den här enheten"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Av"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "På"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Öppna"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Öppna bild"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Duken och ändringshistoriken rensas när du öppnar ett projekt. Fortsätta?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Utdataformat"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Panorera"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Klistra in bild"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Pausad"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Penna"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Fäst"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Fästa"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Privat innehåll hoppades över"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR-kod"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Kvalitet"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Snabbverktyg"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "Läs QR"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Rektangel"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Gör om"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Ta bort"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Återställ"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Resultat"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Rotera"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Spara"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "Spara PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Spara kopia"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Sparat"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Sök i historiken"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Endast denna session"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Inställningar"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Storlek"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Sortera rader"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Kvadratisk beskärning"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Filer"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Text"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Textverktyg"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "För stort"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "VERSALER"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Ej tillgängligt"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Ångra"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Unika rader"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Lossa"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Bredd"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Ord"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "gemener"

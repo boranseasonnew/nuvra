@@ -3,116 +3,426 @@ msgstr ""
 "Language: nl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ Bestanden"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Toevoegen van klembord"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "Naar canvas"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Toegevoegd"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Alles"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Al toegevoegd"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animaties"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "Weergave"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Pijl"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 decoderen"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 coderen"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "Canvas"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "Opname"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Tekens"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "Kies bestanden"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "URL opschonen"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "Wissen"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "Klembord"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "Klembordgeschiedenis"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "Sluiten"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "Kopiëren"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "Bestanden kopiëren"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "Paden kopiëren"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "Donker"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "Zet bestanden hier neer"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Ellips"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Leeg"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Gum"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Vergroten"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "Tekst uitlezen"
 
-msgid "File stash"
-msgstr "Bestanden"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Mislukt"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Bestand bestaat al"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Alleen bestanden"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Alleen het eerste beeld zonder metadata."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Spaties corrigeren"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "JSON opmaken"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Van klembord"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "QR maken"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Grijstinten"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "Handschrift"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Hoogte"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Naar systeemvak"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "Start"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "Afbeeldingen"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Ongeldige invoer"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Pins behouden"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "Taal"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "Licht"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Lijn"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Minivenster"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "JSON verkleinen"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Spiegelen"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Bewaking"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Kan wachtwoorden opslaan. Voeg afbeeldingen handmatig toe."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Nog geen items"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Geen resultaten"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "Notitie"
 
-msgid "On this device"
-msgstr "Op dit apparaat"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Uit"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Aan"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "Openen"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "Afbeelding openen"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Dit wist het huidige canvas en de bewerkingsgeschiedenis. Doorgaan?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Uitvoerformaat"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Verschuiven"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "Plak afbeelding"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "Gepauzeerd"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Pen"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Vastmaken"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Vastgezet"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Privé-inhoud overgeslagen"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "QR-code"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "Kwaliteit"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "Snelle tools"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "QR lezen"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Rechthoek"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "Opnieuw"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "Weghalen"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Herstellen"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Resultaat"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Draaien"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "Opslaan"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "PNG opslaan"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "Kopie opslaan"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Opgeslagen"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Geschiedenis doorzoeken"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Alleen deze sessie"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "Instellingen"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Grootte"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Regels sorteren"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Vierkant uitsnijden"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "Bestanden"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "Tekst"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "Teksttools"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Te groot"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "HOOFDLETTERS"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "Ongedaan"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Unieke regels"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Losmaken"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Breedte"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Woorden"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "kleine letters"

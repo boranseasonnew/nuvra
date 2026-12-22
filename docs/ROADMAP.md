@@ -1,5 +1,12 @@
 # Nuvra roadmap
 
+## 0.5 · Icon toolbar and languages
+
+- Icon navigation, action badges and fox reactions
+- Localized labels and status vocabulary in 22 catalogs
+- Editable Canvas notes and text with undo and redo
+- Configurable Windows shortcut key
+
 ## 0.4 · Desktop motion and mini window
 
 - Always-on-top mini Stash with file collection and copy
@@ -26,10 +33,10 @@
 ## Next milestones
 
 1. Test the clipboard, file dialogs, keyboard navigation and scaling on Windows. Measure idle memory, launch time and latency with a large image.
-2. Allow custom shortcuts and improve keyboard focus and tray recovery.
-3. Add precise object selection, text editing, project recovery and SVG export to Canvas.
+2. Expand shortcut choices and improve keyboard focus and tray recovery.
+3. Add precise object selection, project recovery and SVG export to Canvas.
 4. Improve OCR language selection and add PDF tools. Keep larger media dependencies optional.
 5. Test native builds on macOS, Linux X11 and Wayland. Keep manual paste available when background monitoring is unsupported.
-6. Finish the 22-language plan, signed distribution and release checks. Publish the prepared GitHub Pages site after review.
+6. Review translations with native speakers and finish signed distribution and release checks. Publish the prepared GitHub Pages site after review.
 
 These are development goals. No release dates or resource budgets are guaranteed.

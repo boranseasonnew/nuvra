@@ -16,9 +16,10 @@ fn save(ui: &AppWindow) {
     let result = (|| -> std::io::Result<()> {
         let f = prefs().ok_or(std::io::ErrorKind::NotFound)?;
         std::fs::create_dir_all(f.parent().unwrap())?;
-        let json = serde_json::json!({"motion":ui.get_motion(),"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
+        let json = serde_json::json!({"shortcut":ui.get_shortcut(),"motion":ui.get_motion(),"language":LANGUAGES[ui.get_language() as usize],"dark":ui.get_dark(),"hotkey":ui.get_hotkey()});
         std::fs::write(f, json.to_string())
     })();
+    ui.react(if result.is_err() { 34 } else { 33 });
     ui.set_pref_note(
         if result.is_err() {
             "Could not save preferences."
@@ -28,11 +29,11 @@ fn save(ui: &AppWindow) {
         .into(),
     );
 }
-const LANGUAGES: [&str; 22] = [
+pub(crate) const LANGUAGES: [&str; 22] = [
     "en", "tr", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "uk", "ru", "cs", "sv", "id", "ar",
     "hi", "ja", "ko", "zh-CN", "zh-TW", "vi", "th",
 ];
-fn select_language(ui: &AppWindow, index: usize) {
+pub(crate) fn select_language(ui: &AppWindow, index: usize) {
     if let Some(code) = LANGUAGES.get(index) {
         if slint::select_bundled_translation(code).is_ok() {
             ui.set_language(index as i32)
@@ -58,6 +59,7 @@ pub fn setup(ui: &AppWindow) {
             save(&ui)
         }
     });
+    ui.set_shortcut(settings["shortcut"].as_u64().unwrap_or(0).min(5) as i32);
     ui.set_motion(settings["motion"].as_bool().unwrap_or(true));
     ui.set_dark(settings["dark"].as_bool().unwrap_or(false));
     let weak = ui.as_weak();
@@ -172,12 +174,18 @@ mod win {
         // HWND belongs to this UI thread for the lifetime of the Slint window.
         let ok = unsafe {
             if enabled {
-                RegisterHotKey(hwnd, KEY, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, b'N' as u32)
+                RegisterHotKey(
+                    hwnd,
+                    KEY,
+                    MOD_CONTROL | MOD_ALT | MOD_NOREPEAT,
+                    b"NQJKVX"[ui.get_shortcut() as usize] as u32,
+                )
             } else {
                 UnregisterHotKey(hwnd, KEY)
             }
         };
         if ok == 0 {
+            ui.react(34);
             ui.set_pref_note("Shortcut unavailable. Another app may already be using it.".into());
             return false;
         }

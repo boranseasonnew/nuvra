@@ -8,19 +8,27 @@ A local desktop toolkit for your clipboard, sketches, images, text and files.</p
   <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-> **0.4.0 preview** · Rust + Slint · Windows first · English by default
+> **0.5.0 preview** · Rust + Slint · Windows first · English by default
 
 ![Nuvra on Windows](docs/media/home.png)
 
 ## Collect files across windows
 
-Select **Mini window** on Home to keep a small Stash above other windows. Drop files into it, choose **Copy files**, then paste into the destination folder. **Expand** or **Esc** restores the workspace.
+Select the **Mini window** icon in the top right to keep a small Stash above other windows. Drop files into it, choose **Copy files**, then paste into the destination folder. **Expand** or **Esc** restores the workspace.
 
 ![Mini window on Windows](docs/media/mini.png)
 
 Drag a file over Nuvra to open the fox folder. Move away to cancel. When a new file joins Stash, the sheet folds into the folder. The animation runs on Nuvra’s own timer, including when Windows animations are off. Use **Settings → Animations** to switch to instant feedback. This preference is saved locally.
 
 ![File drop animation preview](docs/media/collect.gif)
+
+## Find your tools
+
+Hover over a toolbar icon for its name and shortcut. The gear opens Settings. The fox changes expression and shows a short action badge as you work. The animation switch also controls the fox.
+
+![Fox action previews](docs/media/fox.gif)
+
+In Canvas, select the lined sheet beside **Text**, click an existing text object or note, edit the text and press Enter. Undo and redo include text edits.
 
 ## Inside Nuvra
 
@@ -34,7 +42,7 @@ Drag a file over Nuvra to open the fox folder. Move away to cancel. When a new f
 | **Text** | Format JSON, change letter case, tidy whitespace or remove common tracking parameters from a URL. |
 | **Stash** | Drop files from several folders into Nuvra. Copy the files or their paths together without moving the originals. |
 
-Use **Ctrl + K** inside Nuvra to open the radial menu. Press a number to switch workspaces or Esc to dismiss it. **Ctrl + 1–5** jumps directly to a tool and **Ctrl + 0** returns home.
+Use **Ctrl + K** inside Nuvra to open the radial menu. Press a number to switch workspaces or Esc to dismiss it. **Ctrl + 1–6** jumps directly to a tool and **Ctrl + 0** returns home.
 
 ![Quick menu](docs/media/wheel.png)
 
@@ -48,11 +56,11 @@ Use **Ctrl + K** inside Nuvra to open the radial menu. Press a number to switch 
 
 ## Windows shortcuts and theme
 
-Open **Settings** to switch between light and dark mode. Enable **Ctrl + Alt + N** to bring up the quick panel from another app. Use **Hide to tray** to keep Nuvra running. Click the tray icon to restore the window. Closing the window exits the app.
+Open **Settings** to switch between light and dark mode. Choose N, Q, J, K, V or X with the shortcut switched off. Enable **Ctrl + Alt + N** (default key) to bring up the quick panel from another app. Use **Hide to tray** to keep Nuvra running. Click the tray icon to restore the window. Closing the window exits the app.
 
 ![Dark mode settings](docs/media/settings.png)
 
-The selector offers 22 languages including English. Translations cover core commands. Some descriptions and runtime messages remain in English. Windows OCR uses installed recognition languages independently of the interface.
+All 22 bundled catalogs cover the interface labels and localized status vocabulary. Some messages are condensed outside English. Translation quality, installed fonts and bidirectional layout need wider testing. Windows OCR uses installed recognition languages independently of the interface.
 
 ## What gets saved?
 

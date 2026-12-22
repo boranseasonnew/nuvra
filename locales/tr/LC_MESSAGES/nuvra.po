@@ -3,305 +3,426 @@ msgstr ""
 "Language: tr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "Add from clipboard"
-msgstr "Panodan ekle"
-
-msgid "Add to canvas"
-msgstr "Tuvale ekle"
-
-msgid "All"
-msgstr "Tümü"
-
-msgid "Appearance"
-msgstr "Görünüm"
-
-msgid "Arrow"
-msgstr "Ok"
-
-msgid "Canvas"
-msgstr "Tuval"
-
-msgid "Capture"
-msgstr "Ekran alıntısı"
-
-msgid "Choose an image to get started"
-msgstr "Başlamak için bir görsel seç"
-
-msgid "Choose files"
-msgstr "Dosya seç"
-
-msgid "Choose image"
-msgstr "Görsel seç"
-
-msgid "Clear"
-msgstr "Temizle"
-
-msgid "Clipboard"
-msgstr "Pano"
-
-msgid "Clipboard history"
-msgstr "Pano geçmişi"
-
-msgid "Close"
-msgstr "Kapat"
-
-msgid "Copy"
-msgstr "Kopyala"
-
-msgid "Copy result"
-msgstr "Sonucu kopyala"
-
-msgid "Dark"
-msgstr "Koyu"
-
-msgid "Desktop access"
-msgstr "Masaüstü erişimi"
-
-msgid "Disable global shortcut"
-msgstr "Genel kısayolu kapat"
-
-msgid "Draw or add a note"
-msgstr "Çizim yap veya not ekle"
-
-msgid "Drop files here"
-msgstr "Dosyaları buraya bırak"
-
-msgid "Ellipse"
-msgstr "Elips"
-
-msgid "Enable global shortcut"
-msgstr "Genel kısayolu etkinleştir"
-
-msgid "Eraser"
-msgstr "Silgi"
-
-msgid "Extract text"
-msgstr "Metni çıkar"
-
-msgid "File stash"
-msgstr "Dosya alanı"
-
-msgid "Gather files from different folders and copy them together."
-msgstr "Farklı klasörlerdeki dosyaları topla ve birlikte kopyala."
-
-msgid "Generate QR"
-msgstr "QR oluştur"
-
-msgid "Hand"
-msgstr "El yazısı"
-
-msgid "Height"
-msgstr "Yükseklik"
-
-msgid "Hide to tray"
-msgstr "Sistem tepsisine gizle"
-
-msgid "Home"
-msgstr "Ana sayfa"
-
-msgid "Images"
-msgstr "Görseller"
-
-msgid "Language"
-msgstr "Dil"
-
-msgid "Light"
-msgstr "Açık"
-
-msgid "Line"
-msgstr "Çizgi"
-
-msgid "Monitoring"
-msgstr "İzleniyor"
-
-msgid "Move"
-msgstr "Taşı"
-
-msgid "No clips yet"
-msgstr "Henüz kayıt yok"
-
-msgid "Note"
-msgstr "Not"
-
-msgid "On this device"
-msgstr "Bu cihazda"
-
-msgid "Open"
-msgstr "Aç"
-
-msgid "Open image"
-msgstr "Görsel aç"
-
-msgid "Output format"
-msgstr "Çıktı biçimi"
-
-msgid "Pan"
-msgstr "Kaydır"
-
-msgid "Paste image"
-msgstr "Görsel yapıştır"
-
-msgid "Paste text here"
-msgstr "Metni buraya yapıştır"
-
-msgid "Paused"
-msgstr "Duraklatıldı"
-
-msgid "Pen"
-msgstr "Kalem"
-
-msgid "Pinned"
-msgstr "Sabitlenenler"
-
-msgid "Preview translations · Some labels remain in English."
-msgstr "Önizleme · Bazı metinler İngilizce kalabilir."
-
-msgid "Processed on this device"
-msgstr "Bu cihazda işlenir"
-
-msgid "QR code"
-msgstr "QR kodu"
-
-msgid "Quality"
-msgstr "Kalite"
-
-msgid "Quick tools"
-msgstr "Hızlı araçlar"
-
-msgid "Read QR"
-msgstr "QR oku"
-
-msgid "Read text from an image"
-msgstr "Görseldeki yazıyı oku"
-
-msgid "Rectangle"
-msgstr "Dikdörtgen"
-
-msgid "Redo"
-msgstr "Yinele"
-
-msgid "Result"
-msgstr "Sonuç"
-
-msgid "Save"
-msgstr "Kaydet"
-
-msgid "Save PNG"
-msgstr "PNG kaydet"
-
-msgid "Save a copy"
-msgstr "Kopyasını kaydet"
-
-msgid "Search history"
-msgstr "Geçmişte ara"
-
-msgid "Select a screen area"
-msgstr "Ekrandan bir alan seç"
-
-msgid "Settings"
-msgstr "Ayarlar"
-
-msgid "Size"
-msgstr "Boyut"
-
-msgid "Stash"
-msgstr "Dosyalar"
-
-msgid "Text"
-msgstr "Metin"
-
-msgid "Text or link"
-msgstr "Metin veya bağlantı"
-
-msgid "Text tools"
-msgstr "Metin araçları"
-
-msgid "To read a code, open it in Images."
-msgstr "QR okumak için Görseller bölümünde aç."
-
-msgid "Turn a link into a code"
-msgstr "Bağlantıyı koda dönüştür"
-
-msgid "Turn off"
-msgstr "Kapat"
-
-msgid "Turn on"
-msgstr "Aç"
-
-msgid "Undo"
-msgstr "Geri al"
-
-msgid "Width"
-msgstr "Genişlik"
-
-msgid "Width (px)"
-msgstr "Genişlik (px)"
-
-msgid "Mini window"
-msgstr "Mini pencere"
-
-msgid "Expand"
-msgstr "Genişlet"
-
-msgid "Drop to collect"
-msgstr "Toplamak için bırak"
-
-msgid "Added to Stash"
-msgstr "Dosyalara eklendi"
-
-msgid "Your files stay where they are."
-msgstr "Dosyaların yerinde kalır."
-
-msgid "Animations"
-msgstr "Animasyonlar"
-
-msgid "On"
-msgstr "Açık"
-
-msgid "Off"
-msgstr "Kapalı"
-
-msgid "Independent of Windows animation settings"
-msgstr "Windows animasyon ayarından bağımsız çalışır"
-
-msgid "Rotate"
-msgstr "Döndür"
-
-msgid "Mirror"
-msgstr "Aynala"
-
-msgid "Grayscale"
-msgstr "Gri tonlama"
-
-msgid "Square crop"
-msgstr "Kare kırp"
-
-msgid "Reset"
-msgstr "Sıfırla"
-
+msgctxt "Nuvra"
 msgid "+ Add files"
 msgstr "+ Dosya ekle"
 
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "Panodan ekle"
+
+msgctxt "Nuvra"
+msgid "Add to canvas"
+msgstr "Tuvale ekle"
+
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "Dosyalara eklendi"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "Tümü"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "Zaten eklendi"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "Animasyonlar"
+
+msgctxt "Nuvra"
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "Ok"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 çöz"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 kodla"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "İptal"
+
+msgctxt "Nuvra"
+msgid "Canvas"
+msgstr "Tuval"
+
+msgctxt "Nuvra"
+msgid "Capture"
+msgstr "Ekran alıntısı"
+
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "Karakter"
+
+msgctxt "Nuvra"
+msgid "Choose files"
+msgstr "Dosya seç"
+
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "URL temizle"
+
+msgctxt "Nuvra"
+msgid "Clear"
+msgstr "Temizle"
+
+msgctxt "Nuvra"
+msgid "Clipboard"
+msgstr "Pano"
+
+msgctxt "Nuvra"
+msgid "Clipboard history"
+msgstr "Pano geçmişi"
+
+msgctxt "Nuvra"
+msgid "Close"
+msgstr "Kapat"
+
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgctxt "Nuvra"
+msgid "Copy"
+msgstr "Kopyala"
+
+msgctxt "Nuvra"
 msgid "Copy files"
 msgstr "Dosyaları kopyala"
 
+msgctxt "Nuvra"
 msgid "Copy paths"
 msgstr "Yolları kopyala"
 
-msgid "Clear list"
-msgstr "Listeyi temizle"
+msgctxt "Nuvra"
+msgid "Dark"
+msgstr "Koyu"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "Nuvra"
+msgid "Drop files here"
+msgstr "Dosyaları buraya bırak"
+
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "Elips"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "Boş"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "Silgi"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "Genişlet"
+
+msgctxt "Nuvra"
+msgid "Extract text"
+msgstr "Metni çıkar"
+
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "Başarısız"
+
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "Dosya zaten var"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "Yalnızca dosyalar"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "Yalnızca ilk kare. Üst veriler kaldırılır."
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "Boşlukları düzelt"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "JSON biçimlendir"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "Panodan"
+
+msgctxt "Nuvra"
+msgid "Generate QR"
+msgstr "QR oluştur"
+
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "Gri tonlama"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "El yazısı"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "Yükseklik"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "Tepsiye gizle"
+
+msgctxt "Nuvra"
+msgid "Home"
+msgstr "Ana sayfa"
+
+msgctxt "Nuvra"
+msgid "Images"
+msgstr "Görseller"
+
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "Geçersiz girdi"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "Sabitleri koru"
+
+msgctxt "Nuvra"
+msgid "Language"
+msgstr "Dil"
+
+msgctxt "Nuvra"
+msgid "Light"
+msgstr "Açık"
+
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "Çizgi"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "Mini pencere"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "JSON küçült"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "Aynala"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "Pano takibi"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "Pano takibi parolaları da kaydedebilir. Görselleri elle ekle."
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "Taşı"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "Pano boş"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "Eşleşme yok"
+
+msgctxt "Nuvra"
+msgid "Note"
+msgstr "Not"
+
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "Kapalı"
+
+msgctxt "Nuvra"
+msgid "On"
+msgstr "Açık"
+
+msgctxt "Nuvra"
+msgid "Open"
+msgstr "Aç"
+
+msgctxt "Nuvra"
+msgid "Open image"
+msgstr "Görsel aç"
+
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "Proje açılırsa mevcut tuval ve geri alma geçmişi silinir. Devam edilsin mi?"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "Çıktı biçimi"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "Kaydır"
+
+msgctxt "Nuvra"
+msgid "Paste image"
+msgstr "Görsel yapıştır"
+
+msgctxt "Nuvra"
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "Kalem"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "Sabitle"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "Sabitlenenler"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "Özel içerik atlandı"
+
+msgctxt "Nuvra"
+msgid "QR code"
+msgstr "QR kodu"
+
+msgctxt "Nuvra"
+msgid "Quality"
+msgstr "Kalite"
+
+msgctxt "Nuvra"
+msgid "Quick tools"
+msgstr "Hızlı araçlar"
+
+msgctxt "Nuvra"
+msgid "Read QR"
+msgstr "QR oku"
+
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "Dikdörtgen"
+
+msgctxt "Nuvra"
+msgid "Redo"
+msgstr "Yinele"
+
+msgctxt "Nuvra"
 msgid "Remove"
 msgstr "Kaldır"
 
-msgid "From clipboard"
-msgstr "Panodan al"
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "Sıfırla"
 
-msgid "Drop files into this window to start a stash"
-msgstr "Dosyaları bu pencereye bırak"
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "Sonuç"
 
-msgid "A temporary file list. Removing an entry leaves the original file untouched."
-msgstr "Bu liste geçicidir. Listeden kaldırdığın dosya bilgisayarında kalır."
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "Döndür"
 
-msgid "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
-msgstr "Görünüm, hareket, dil ve kısayol tercihleri kaydedilir. Pano takibi başlangıçta kapalıdır."
+msgctxt "Nuvra"
+msgid "Save"
+msgstr "Kaydet"
+
+msgctxt "Nuvra"
+msgid "Save PNG"
+msgstr "PNG kaydet"
+
+msgctxt "Nuvra"
+msgid "Save a copy"
+msgstr "Kopyasını kaydet"
+
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "Geçmişte ara"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "Yalnızca bu oturum"
+
+msgctxt "Nuvra"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "Boyut"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "Satırları sırala"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "Kare kırp"
+
+msgctxt "Nuvra"
+msgid "Stash"
+msgstr "Dosyalar"
+
+msgctxt "Nuvra"
+msgid "Text"
+msgstr "Metin"
+
+msgctxt "Nuvra"
+msgid "Text tools"
+msgstr "Metin araçları"
+
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "Çok büyük"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "BÜYÜK HARF"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
+msgctxt "Nuvra"
+msgid "Undo"
+msgstr "Geri al"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "Tekrarsız satırlar"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "Sabitlemeyi kaldır"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "Genişlik"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "Kelime"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "küçük harf"

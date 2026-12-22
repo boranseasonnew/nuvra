@@ -3,116 +3,426 @@ msgstr ""
 "Language: zh-CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "Nuvra"
+msgid "+ Add files"
+msgstr "+ 文件"
+
+msgctxt "Nuvra"
+msgid "Add from clipboard"
+msgstr "从剪贴板添加"
+
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr "添加到画布"
 
+msgctxt "Nuvra"
+msgid "Added to Stash"
+msgstr "文件已添加"
+
+msgctxt "Nuvra"
+msgid "All"
+msgstr "全部"
+
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr "已添加"
+
+msgctxt "Nuvra"
+msgid "Animations"
+msgstr "动画"
+
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr "外观"
 
+msgctxt "Nuvra"
+msgid "Arrow"
+msgstr "箭头"
+
+msgctxt "Nuvra"
+msgid "Base64 decode"
+msgstr "Base64 解码"
+
+msgctxt "Nuvra"
+msgid "Base64 encode"
+msgstr "Base64 编码"
+
+msgctxt "Nuvra"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr "画布"
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr "截图"
 
+msgctxt "Nuvra"
+msgid "Characters"
+msgstr "字符数"
+
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr "选择文件"
 
+msgctxt "Nuvra"
+msgid "Clean URL"
+msgstr "清理网址"
+
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr "清空"
 
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr "剪贴板"
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr "剪贴板历史"
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr "关闭"
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr "已复制"
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr "复制"
 
+msgctxt "Nuvra"
+msgid "Copy files"
+msgstr "复制文件"
+
+msgctxt "Nuvra"
+msgid "Copy paths"
+msgstr "复制路径"
+
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr "深色"
 
+msgctxt "Nuvra"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr "将文件拖放到这里"
 
+msgctxt "Nuvra"
+msgid "Ellipse"
+msgstr "椭圆"
+
+msgctxt "Nuvra"
+msgid "Empty"
+msgstr "空"
+
+msgctxt "Nuvra"
+msgid "Eraser"
+msgstr "橡皮擦"
+
+msgctxt "Nuvra"
+msgid "Expand"
+msgstr "展开"
+
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr "提取文字"
 
-msgid "File stash"
-msgstr "文件暂存"
+msgctxt "Nuvra"
+msgid "Failed"
+msgstr "失败"
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr "文件已存在"
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr "仅限文件"
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr "仅保留第一帧，移除元数据。"
+
+msgctxt "Nuvra"
+msgid "Fix spacing"
+msgstr "清理空格"
+
+msgctxt "Nuvra"
+msgid "Format JSON"
+msgstr "格式化 JSON"
+
+msgctxt "Nuvra"
+msgid "From clipboard"
+msgstr "从剪贴板"
+
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr "生成二维码"
 
+msgctxt "Nuvra"
+msgid "Grayscale"
+msgstr "灰度"
+
+msgctxt "Nuvra"
+msgid "Hand"
+msgstr "手写"
+
+msgctxt "Nuvra"
+msgid "Height"
+msgstr "高度"
+
+msgctxt "Nuvra"
+msgid "Hide to tray"
+msgstr "隐藏到托盘"
+
+msgctxt "Nuvra"
 msgid "Home"
 msgstr "主页"
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr "图像"
 
+msgctxt "Nuvra"
+msgid "Invalid input"
+msgstr "输入无效"
+
+msgctxt "Nuvra"
+msgid "Keep pins"
+msgstr "保留置顶项"
+
+msgctxt "Nuvra"
 msgid "Language"
 msgstr "语言"
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr "浅色"
 
+msgctxt "Nuvra"
+msgid "Line"
+msgstr "直线"
+
+msgctxt "Nuvra"
+msgid "Mini window"
+msgstr "迷你窗口"
+
+msgctxt "Nuvra"
+msgid "Minify JSON"
+msgstr "压缩 JSON"
+
+msgctxt "Nuvra"
+msgid "Mirror"
+msgstr "镜像"
+
+msgctxt "Nuvra"
+msgid "Monitoring"
+msgstr "监控"
+
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr "可能会记录密码。请手动添加图片。"
+
+msgctxt "Nuvra"
+msgid "Move"
+msgstr "移动"
+
+msgctxt "Nuvra"
+msgid "No clips yet"
+msgstr "暂无记录"
+
+msgctxt "Nuvra"
+msgid "No matches found"
+msgstr "无匹配结果"
+
+msgctxt "Nuvra"
 msgid "Note"
 msgstr "便签"
 
-msgid "On this device"
-msgstr "在此设备上"
+msgctxt "Nuvra"
+msgid "Off"
+msgstr "关"
 
+msgctxt "Nuvra"
+msgid "On"
+msgstr "开"
+
+msgctxt "Nuvra"
 msgid "Open"
 msgstr "打开"
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr "打开图像"
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr "打开项目会清空当前画布和撤销历史。继续吗？"
+
+msgctxt "Nuvra"
+msgid "Output format"
+msgstr "输出格式"
+
+msgctxt "Nuvra"
+msgid "Pan"
+msgstr "平移"
+
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr "粘贴图像"
 
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr "已暂停"
 
+msgctxt "Nuvra"
+msgid "Pen"
+msgstr "画笔"
+
+msgctxt "Nuvra"
+msgid "Pin"
+msgstr "置顶"
+
+msgctxt "Nuvra"
+msgid "Pinned"
+msgstr "已置顶"
+
+msgctxt "Nuvra"
+msgid "Private content skipped"
+msgstr "已跳过隐私内容"
+
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr "二维码"
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr "质量"
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr "快捷工具"
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr "读取二维码"
 
+msgctxt "Nuvra"
+msgid "Rectangle"
+msgstr "矩形"
+
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr "重做"
 
+msgctxt "Nuvra"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "Nuvra"
+msgid "Reset"
+msgstr "重置"
+
+msgctxt "Nuvra"
+msgid "Result"
+msgstr "结果"
+
+msgctxt "Nuvra"
+msgid "Rotate"
+msgstr "旋转"
+
+msgctxt "Nuvra"
 msgid "Save"
 msgstr "保存"
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr "保存 PNG"
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr "保存副本"
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr "已保存"
+
+msgctxt "Nuvra"
+msgid "Search history"
+msgstr "搜索历史"
+
+msgctxt "Nuvra"
+msgid "Session only"
+msgstr "仅限本次会话"
+
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr "设置"
 
+msgctxt "Nuvra"
+msgid "Size"
+msgstr "大小"
+
+msgctxt "Nuvra"
+msgid "Sort lines"
+msgstr "行排序"
+
+msgctxt "Nuvra"
+msgid "Square crop"
+msgstr "裁剪为正方形"
+
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr "文件"
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr "文本"
 
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr "文本工具"
 
+msgctxt "Nuvra"
+msgid "Too large"
+msgstr "过大"
+
+msgctxt "Nuvra"
+msgid "UPPERCASE"
+msgstr "大写"
+
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr "不可用"
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr "撤销"
+
+msgctxt "Nuvra"
+msgid "Unique lines"
+msgstr "行去重"
+
+msgctxt "Nuvra"
+msgid "Unpin"
+msgstr "取消置顶"
+
+msgctxt "Nuvra"
+msgid "Width"
+msgstr "宽度"
+
+msgctxt "Nuvra"
+msgid "Words"
+msgstr "词数"
+
+msgctxt "Nuvra"
+msgid "lowercase"
+msgstr "小写"

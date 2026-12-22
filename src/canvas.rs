@@ -276,7 +276,7 @@ impl Drawing {
         }
         Ok(drawing)
     }
-    fn file_action(&mut self, save: bool) -> Result<String, String> {
+    fn file_action(&mut self, save: bool, warning: &str) -> Result<String, String> {
         use std::io::{Read, Write};
         let dialog = rfd::FileDialog::new().add_filter("Nuvra Canvas", &["nuvra"]);
         if save {
@@ -306,7 +306,11 @@ impl Drawing {
                 .map_err(|_| "Could not read the project.")?;
             let incoming = Self::decode(&bytes)?;
             if !self.history.is_empty() || !self.future.is_empty() {
-                let choice=rfd::MessageDialog::new().set_title("Replace canvas?").set_description("Opening this project will discard the current canvas and undo history. Save first if you need a copy.").set_buttons(rfd::MessageButtons::OkCancel).show();
+                let choice = rfd::MessageDialog::new()
+                    .set_title("Nuvra")
+                    .set_description(warning)
+                    .set_buttons(rfd::MessageButtons::OkCancel)
+                    .show();
                 if choice != rfd::MessageDialogResult::Ok {
                     return Ok(String::new());
                 }
@@ -347,6 +351,7 @@ impl Drawing {
             .map_or(0, |i| i + 1);
         let mut items = Vec::new();
         let mut shifts = std::collections::HashMap::new();
+        let mut updates = std::collections::HashMap::new();
         for (i, m) in self
             .history
             .iter()
@@ -356,6 +361,10 @@ impl Drawing {
             .chain(self.draft.as_ref().map(|m| (self.history.len(), m)))
         {
             if let Some(idx) = m.target {
+                if m.tool == 11 {
+                    updates.insert(idx, m.label.clone());
+                    continue;
+                }
                 let delta = shifts.entry(idx).or_insert((0., 0.));
                 let end = m.points.last().unwrap();
                 delta.0 += end.0 - m.points[0].0;
@@ -366,6 +375,9 @@ impl Drawing {
         }
         let z = self.scale();
         for (i, m) in &mut items {
+            if let Some(text) = updates.remove(i) {
+                m.label = text;
+            }
             let d = shifts.get(i).copied().unwrap_or_default();
             for p in &mut m.points {
                 *p = (
@@ -401,6 +413,24 @@ impl Drawing {
             let r = 8. + m.width.min(12.) / 2.;
             (p.0 >= x - r && p.0 <= a + r && p.1 >= y - r && p.1 <= b + r).then_some(i)
         })
+    }
+    fn revise(&mut self, index: usize, text: &str) -> bool {
+        if text.trim().is_empty() || text.chars().count() > 512 {
+            return false;
+        }
+        let Some(mut item) = self.history.get(index).cloned().flatten() else {
+            return false;
+        };
+        if !matches!(item.tool, 6 | 9) {
+            return false;
+        }
+        item.target = Some(index);
+        item.tool = 11;
+        item.label = Rc::new(text.to_owned());
+        self.history.push(Some(item));
+        self.future.clear();
+        self.cache = None;
+        true
     }
     fn preview(&mut self) -> Pixmap {
         if self.draft.is_none()
@@ -564,6 +594,21 @@ pub fn setup(window: &AppWindow) {
         d.show(&win);
         win.set_page(2);
     });
+    let editor = state.clone();
+    let weak = window.as_weak();
+    bridge.on_revise(move || {
+        let Some(window) = weak.upgrade() else { return };
+        let bridge = window.global::<CanvasBridge>();
+        let mut drawing = editor.borrow_mut();
+        if drawing.revise(bridge.get_selected() as usize, &bridge.get_lettering()) {
+            drawing.show(&window);
+            window.react(33);
+            bridge.set_selected(-1);
+        } else {
+            window.react(34);
+            bridge.set_notice("Use up to 512 characters".into());
+        }
+    });
     let pen = state.clone();
     let weak = window.as_weak();
     bridge.on_draw(move |phase, x, y, tool, ink, width| {
@@ -572,6 +617,26 @@ pub fn setup(window: &AppWindow) {
         let color = Color::from_rgba8(ink.red(), ink.green(), ink.blue(), 255);
         let mut drawing = pen.borrow_mut();
         let bridge = window.global::<CanvasBridge>();
+        if phase == 0 {
+            bridge.set_selected(-1);
+        }
+        if tool == 11 {
+            if phase == 0 {
+                if let Some(index) = drawing.hit(pos)
+                    && let Some((_, m)) = drawing
+                        .scene()
+                        .into_iter()
+                        .find(|(id, m)| *id == index && matches!(m.tool, 6 | 9))
+                {
+                    bridge.set_lettering(m.label.as_str().into());
+                    bridge.set_selected(index as i32);
+                    window.react(4);
+                } else {
+                    window.react(34);
+                }
+            }
+            return;
+        }
         let label = bridge.get_lettering();
         if phase == 0 && matches!(tool, 6 | 9) {
             let error = if label.trim().is_empty() {
@@ -584,6 +649,7 @@ pub fn setup(window: &AppWindow) {
                 ""
             };
             if !error.is_empty() {
+                window.react(34);
                 bridge.set_notice(error.into());
                 return;
             }
@@ -592,6 +658,9 @@ pub fn setup(window: &AppWindow) {
             return;
         }
         drawing.pointer(phase, pos, tool, color, width);
+        if phase == 2 {
+            window.react([2, 19, 20, 21, 22, 23, 4, 16, 17, 18][tool as usize]);
+        }
         if phase == 0 && matches!(tool, 6 | 9) {
             if let Some(mark) = drawing.draft.as_mut() {
                 mark.label = Rc::new(label.to_string());
@@ -603,11 +672,26 @@ pub fn setup(window: &AppWindow) {
     let weak = window.as_weak();
     bridge.on_action(move |op| {
         let Some(window) = weak.upgrade() else { return };
+        window.global::<CanvasBridge>().set_selected(-1);
         if op == 7 || op == 8 {
             let Ok(mut drawing) = state.try_borrow_mut() else {
                 return;
             };
-            let message = drawing.file_action(op == 7).unwrap_or_else(|e| e);
+            let message = match drawing.file_action(
+                op == 7,
+                &window.global::<CanvasBridge>().get_replace_warning(),
+            ) {
+                Ok(msg) => {
+                    if !msg.is_empty() {
+                        window.react(if op == 7 { 15 } else { 5 });
+                    }
+                    msg
+                }
+                Err(e) => {
+                    window.react(34);
+                    e
+                }
+            };
             drawing.show(&window);
             window.global::<CanvasBridge>().set_notice(message.into());
         } else if op == 3 {
@@ -629,9 +713,11 @@ pub fn setup(window: &AppWindow) {
                     Err(error) => format!("Could not save · {error}"),
                 }
             };
+            window.react(if result.starts_with("Saved") { 32 } else { 34 });
             window.global::<CanvasBridge>().set_notice(result.into());
         } else {
             let mut drawing = state.borrow_mut();
+            window.react([12, 13, 14, 32, 36, 35, 28][op as usize]);
             if op >= 4 {
                 drawing.zoom(op);
             } else {
@@ -685,6 +771,24 @@ mod tests {
         assert_eq!(restored.preview(), d.preview());
         assert_eq!(restored.preview().pixel(30, 30).unwrap().red(), 210);
         assert!(decode_image("bad-data").is_err());
+    }
+    #[test]
+    fn edit_text_undo_and_reopen() {
+        let mut d = Drawing::default();
+        drag(&mut d, 9);
+        assert!(d.revise(0, "Nuvra"));
+        assert!(!d.revise(0, ""));
+        assert_eq!(
+            Drawing::decode(&d.encode().unwrap()).unwrap().scene()[0]
+                .1
+                .label
+                .as_str(),
+            "Nuvra"
+        );
+        d.edit(0);
+        assert!(d.scene()[0].1.label.is_empty());
+        d.edit(1);
+        assert_eq!(d.scene()[0].1.label.as_str(), "Nuvra");
     }
     #[test]
     fn project_round_trip() {

@@ -1,418 +1,428 @@
 msgid ""
 msgstr ""
-"Language: pot\n"
+"Language: \n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "  ·  Pinned"
-msgstr ""
-
-msgid " / 40   ·   This session only"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "+ Add files"
 msgstr ""
 
-msgid "A temporary file list. Removing an entry leaves the original file untouched."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Add from clipboard"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Add to canvas"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Added to Stash"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "All"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Already added"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Animations"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Appearance"
 msgstr ""
 
-msgid "Appearance, motion, language and shortcut preferences are saved. Clipboard monitoring always starts off."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Arrow"
 msgstr ""
 
-msgid "Auto-save captures text copied from any app, including possible passwords. Add images manually."
-msgstr ""
-
-msgid "Auto-save is off"
-msgstr ""
-
-msgid "Auto-save is on"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Base64 decode"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Base64 encode"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Cancel"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Canvas"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Capture"
 msgstr ""
 
-msgid "Choose an image to get started"
+msgctxt "Nuvra"
+msgid "Characters"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Choose files"
 msgstr ""
 
-msgid "Choose image"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Clean URL"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Clear"
 msgstr ""
 
-msgid "Clear history"
-msgstr ""
-
-msgid "Clear list"
-msgstr ""
-
-msgid "Click the fox in the Windows tray to restore. Closing the window quits Nuvra."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Clipboard"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Clipboard history"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Close"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Copied"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Copy"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Copy files"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Copy paths"
 msgstr ""
 
-msgid "Copy result"
-msgstr ""
-
-msgid "Copy something, then select “Add from clipboard”."
-msgstr ""
-
-msgid "Ctrl + Alt + N opens the quick panel from other apps while Nuvra is running."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Dark"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Delete"
 msgstr ""
 
-msgid "Delete all"
-msgstr ""
-
-msgid "Delete all clips, including pinned items?"
-msgstr ""
-
-msgid "Desktop access"
-msgstr ""
-
-msgid "Disable global shortcut"
-msgstr ""
-
-msgid "Draw or add a note"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Drop files here"
 msgstr ""
 
-msgid "Drop files into this window to start a stash"
-msgstr ""
-
-msgid "Drop to collect"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Ellipse"
 msgstr ""
 
-msgid "Enable global shortcut"
+msgctxt "Nuvra"
+msgid "Empty"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Eraser"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Expand"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Extract text"
 msgstr ""
 
-msgid "File stash"
+msgctxt "Nuvra"
+msgid "Failed"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "File already exists"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Files only"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "First frame only. Metadata removed."
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Fix spacing"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Format JSON"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "From clipboard"
 msgstr ""
 
-msgid "Gather files from different folders and copy them together."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Generate QR"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Grayscale"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Hand"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Height"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Hide to tray"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Home"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Images"
 msgstr ""
 
-msgid "Independent of Windows animation settings"
+msgctxt "Nuvra"
+msgid "Invalid input"
 msgstr ""
 
-msgid "Keep pins only"
+msgctxt "Nuvra"
+msgid "Keep pins"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Language"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Light"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Line"
 msgstr ""
 
-msgid "Local desktop tools for your everyday work."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Mini window"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Minify JSON"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Mirror"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Monitoring"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Monitoring may capture passwords. Images are manual."
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Move"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "No clips yet"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "No matches found"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Note"
 msgstr ""
 
-msgid "Nuvra   /   0.4.0 Preview"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Off"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "On"
 msgstr ""
 
-msgid "On this device"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Open"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Open image"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Opening a project clears the current canvas and undo history. Continue?"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Output format"
 msgstr ""
 
-msgid "PNG   ·   JPG   ·   WebP"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Pan"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Paste image"
 msgstr ""
 
-msgid "Paste text here"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Paused"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Pen"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Pin"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Pinned"
 msgstr ""
 
-msgid "Preview translations · Some labels remain in English."
+msgctxt "Nuvra"
+msgid "Private content skipped"
 msgstr ""
 
-msgid "Processed on this device"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "QR code"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Quality"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Quick tools"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Read QR"
 msgstr ""
 
-msgid "Read text from an image"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Rectangle"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Redo"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Remove"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Reset"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Result"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Rotate"
 msgstr ""
 
-msgid "Sans"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Save"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Save PNG"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Save a copy"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Saved"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Search history"
 msgstr ""
 
-msgid "Select a screen area"
+msgctxt "Nuvra"
+msgid "Session only"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Settings"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Size"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Sort lines"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Square crop"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Stash"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Text"
 msgstr ""
 
-msgid "Text or link"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "Text tools"
 msgstr ""
 
-msgid "To read a code, open it in Images."
+msgctxt "Nuvra"
+msgid "Too large"
 msgstr ""
 
-msgid "Transparency is preserved."
-msgstr ""
-
-msgid "Transparent areas turn white."
-msgstr ""
-
-msgid "Tray controls are unavailable in this session."
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Turn a link into a code"
-msgstr ""
-
-msgid "Turn off"
-msgstr ""
-
-msgid "Turn on"
-msgstr ""
-
-msgid "Type here, then click the canvas to place your text"
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "UPPERCASE"
 msgstr ""
 
+msgctxt "Nuvra"
+msgid "Unavailable"
+msgstr ""
+
+msgctxt "Nuvra"
 msgid "Undo"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Unique lines"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Unpin"
 msgstr ""
 
+msgctxt "Nuvra"
 msgid "Width"
 msgstr ""
 
-msgid "Width (px)"
+msgctxt "Nuvra"
+msgid "Words"
 msgstr ""
 
-msgid "Working…"
-msgstr ""
-
-msgid "Your files stay where they are."
-msgstr ""
-
+msgctxt "Nuvra"
 msgid "lowercase"
 msgstr ""

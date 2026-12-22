@@ -124,6 +124,11 @@ pub fn setup(ui: &AppWindow) {
                 Ok("Ready to scan.")
             }
         })();
+        match &result {
+            Ok("") => {}
+            Ok(_) => ui.react(if save { 32 } else { 7 }),
+            Err(_) => ui.react(34),
+        }
         if result.is_err() {
             t.set_qr_preview(Image::default());
         }
