@@ -58,7 +58,29 @@ fn apply(files: &mut Vec<PathBuf>, op: i32) -> Result<String, &'static str> {
 }
 pub fn setup(window: &AppWindow) {
     let weak = window.as_weak();
-    let files = Rc::new(RefCell::new(Vec::new()));
+    let files = Rc::new(RefCell::new(Vec::<PathBuf>::new()));
+    let drag = files.clone();
+    let owner = window.as_weak();
+    window.on_drag_files(move |index| {
+        let paths = drag.borrow().clone();
+        if paths.is_empty() {
+            return;
+        }
+        let picked = if index < 0 {
+            &paths[..]
+        } else if let Some(p) = paths.get(index as usize) {
+            std::slice::from_ref(p)
+        } else {
+            return;
+        };
+        #[cfg(windows)]
+        if let Some(ui) = owner.upgrade() {
+            if crate::native::drag(picked).is_err() {
+                ui.set_feedback("Could not copy this selection.".into());
+                ui.react(34)
+            }
+        }
+    });
     let dropped = files.clone();
     let target = window.as_weak();
     window.on_dropped(move |name| {

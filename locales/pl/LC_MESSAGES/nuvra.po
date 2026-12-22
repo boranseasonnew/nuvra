@@ -426,3 +426,135 @@ msgstr "Słowa"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "małe litery"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "System"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "Skróty"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "Zawsze na wierzchu"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "Uruchom po zalogowaniu"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "Zamknij do zasobnika"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "Zapamiętaj okno"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "Przyciągaj miniokno"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "Zmniejsz przy przeciąganiu"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "Zakończ"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "Skrót globalny"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "Szyfrowana historia tekstu"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "Usuwaj nieprzypięte"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "Pomiń aplikacje"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "Autoodzyskiwanie"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "Przytnij"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "Rozmyj"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "Pikselizuj"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "Zaczernij"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "Porównaj"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "Seria"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "Siatka"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "Przyciągaj"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "Wybierz"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "Na wierzch"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "Na spód"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "Przytrzymaj dla oryginału"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "Wyłącz skrót przed zmianą klawiszy."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "Wyłączenie usuwa zapisaną historię."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "Filtr pomija nieznane źródła."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "Lokalny plik bez szyfrowania co 15 s. Wyłączenie usuwa go."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "Pobierz aktualizację"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "Brak aktualizacji"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "Zainstalowano. Uruchom Nuvra ponownie."

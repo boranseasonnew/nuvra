@@ -161,8 +161,16 @@ impl Mark {
         } else {
             let mut path = PathBuilder::new();
             path.move_to(x, y);
-            for &(px, py) in &self.points[1..] {
-                path.line_to(px, py);
+            if self.tool == 0 && self.points.len() > 2 {
+                for pair in self.points[1..].windows(2) {
+                    let (p, q) = (pair[0], pair[1]);
+                    path.quad_to(p.0, p.1, (p.0 + q.0) / 2., (p.1 + q.1) / 2.);
+                }
+                path.line_to(a, b);
+            } else {
+                for &(px, py) in &self.points[1..] {
+                    path.line_to(px, py);
+                }
             }
             if self.tool == 4 {
                 let angle = (b - y).atan2(a - x);
@@ -189,6 +197,8 @@ impl Mark {
 // Keep vector commands for undo. None represents a reversible clear.
 #[derive(Default)]
 struct Drawing {
+    selection: Vec<usize>,
+    guides: Vec<Point>,
     offset: Point,
     zoom_steps: i32,
     anchor: Option<Point>,
@@ -351,6 +361,7 @@ impl Drawing {
             .map_or(0, |i| i + 1);
         let mut items = Vec::new();
         let mut shifts = std::collections::HashMap::new();
+        let mut commands = Vec::new();
         let mut updates = std::collections::HashMap::new();
         for (i, m) in self
             .history
@@ -361,6 +372,10 @@ impl Drawing {
             .chain(self.draft.as_ref().map(|m| (self.history.len(), m)))
         {
             if let Some(idx) = m.target {
+                if m.tool >= 12 {
+                    commands.push((i, m));
+                    continue;
+                }
                 if m.tool == 11 {
                     updates.insert(idx, m.label.clone());
                     continue;
@@ -387,32 +402,28 @@ impl Drawing {
             }
             m.width *= z;
         }
+        for (id, cmd) in commands {
+            Self::apply_command(&mut items, cmd, z);
+            if cmd.tool == 17
+                && let Some((idx, m)) = items.last_mut()
+                && *idx == usize::MAX
+            {
+                *idx = id;
+                if let Some(d) = shifts.get(&id) {
+                    for p in &mut m.points {
+                        p.0 += d.0 * z;
+                        p.1 += d.1 * z;
+                    }
+                }
+            }
+        }
         items
     }
     fn hit(&self, p: Point) -> Option<usize> {
-        self.scene().into_iter().rev().find_map(|(i, m)| {
-            if m.tool == 5 {
-                return None;
-            }
-            let (mut x, mut y) = m.points[0];
-            let (mut a, mut b) = (x, y);
-            for &(u, v) in &m.points {
-                x = x.min(u);
-                y = y.min(v);
-                a = a.max(u);
-                b = b.max(v);
-            }
-            if m.tool == 9 {
-                a += m.width * 11.;
-                b += m.width * 7.;
-            }
-            if m.tool == 6 {
-                a += m.width * 0.65 * m.label.chars().count() as f32;
-                b += m.width * 1.4;
-            }
-            let r = 8. + m.width.min(12.) / 2.;
-            (p.0 >= x - r && p.0 <= a + r && p.1 >= y - r && p.1 <= b + r).then_some(i)
-        })
+        self.scene()
+            .into_iter()
+            .rev()
+            .find_map(|(i, m)| m.accurate_hit(p).then_some(i))
     }
     fn revise(&mut self, index: usize, text: &str) -> bool {
         if text.trim().is_empty() || text.chars().count() > 512 {
@@ -501,6 +512,7 @@ impl Drawing {
     }
 
     fn edit(&mut self, op: i32) {
+        self.selection.clear();
         self.draft = None;
         self.cache = None;
         match op {
@@ -524,7 +536,8 @@ impl Drawing {
 
     fn show(&mut self, window: &AppWindow) {
         let bridge = window.global::<CanvasBridge>();
-        let surface = self.preview();
+        let surface = self.decorated(bridge.get_grid());
+        bridge.set_count(self.selection.len() as i32);
         let pixels = SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(surface.data(), W, H);
         bridge.set_paper(Image::from_rgba8_premultiplied(pixels));
         bridge.set_zoom((self.scale() * 100.).round() as i32);
@@ -560,9 +573,60 @@ fn decode_image(label: &str) -> Result<Rc<Pixmap>, String> {
         .map(Rc::new)
         .map_err(|e| e.to_string())
 }
+include!("board.rs");
 pub fn setup(window: &AppWindow) {
     let state = Rc::new(RefCell::new(Drawing::default()));
     let bridge = window.global::<CanvasBridge>();
+    let auto = state.clone();
+    let timer = slint::Timer::default();
+    let weak = window.as_weak();
+    window.on_sync_canvas(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        let Some(file) = crate::desktop::prefs().map(|f| f.with_file_name("Recovery.nuvra")) else {
+            return;
+        };
+        timer.stop();
+        if !ui.get_recovery() {
+            let _ = std::fs::remove_file(file);
+            return;
+        }
+        if auto.borrow().history.is_empty()
+            && file.metadata().is_ok_and(|m| m.len() <= MAX_DOC as u64)
+            && let Ok(bytes) = std::fs::read(&file)
+            && let Ok(mut d) = Drawing::decode(&bytes)
+        {
+            d.show(&ui);
+            *auto.borrow_mut() = d;
+        }
+        let auto = auto.clone();
+        let weak = ui.as_weak();
+        let mut last = Vec::new();
+        timer.start(
+            slint::TimerMode::Repeated,
+            std::time::Duration::from_secs(15),
+            move || {
+                let Ok(d) = auto.try_borrow() else { return };
+                if d.draft.is_some() || d.anchor.is_some() {
+                    return;
+                }
+                let Ok(data) = d.encode() else { return };
+                if data == last {
+                    return;
+                }
+                let tmp = file.with_extension("tmp");
+                let _ = std::fs::create_dir_all(file.parent().unwrap());
+                if std::fs::write(&tmp, &data)
+                    .and_then(|_| std::fs::rename(&tmp, &file))
+                    .is_ok()
+                {
+                    last = data;
+                } else if let Some(ui) = weak.upgrade() {
+                    ui.global::<CanvasBridge>()
+                        .set_notice("Saving failed. Check disk space.".into());
+                }
+            },
+        );
+    });
     let insert = state.clone();
     let weak = window.as_weak();
     bridge.on_insert_image(move |label| {
@@ -620,6 +684,27 @@ pub fn setup(window: &AppWindow) {
         if phase == 0 {
             bridge.set_selected(-1);
         }
+        if tool == 12 || tool == 5 {
+            if phase == 0 {
+                if let Some(id) = drawing.hit(pos) {
+                    if tool == 5 {
+                        drawing.selection = vec![id];
+                        drawing.operation(12);
+                    } else if drawing.selection.contains(&id) {
+                        drawing.selection.retain(|&v| v != id);
+                    } else {
+                        drawing.selection.push(id);
+                    }
+                } else {
+                    drawing.selection.clear();
+                }
+                drawing.show(&window);
+            }
+            return;
+        }
+        if phase == 0 {
+            drawing.selection.clear();
+        }
         if tool == 11 {
             if phase == 0 {
                 if let Some(index) = drawing.hit(pos)
@@ -657,7 +742,31 @@ pub fn setup(window: &AppWindow) {
         if phase != 0 && tool != 8 && drawing.draft.is_none() {
             return;
         }
-        drawing.pointer(phase, pos, tool, color, width);
+        drawing.guides.clear();
+        let mut point = pos;
+        if matches!(tool, 1..=4) && phase != 0 && bridge.get_align() {
+            for (_, m) in drawing
+                .scene()
+                .into_iter()
+                .filter(|(i, _)| *i < drawing.history.len())
+                .collect::<Vec<_>>()
+            {
+                let c = m.center();
+                if (c.0 - pos.0).abs() < 7. {
+                    point.0 = c.0;
+                    if phase == 1 {
+                        drawing.guides.push((c.0, f32::NAN));
+                    }
+                }
+                if (c.1 - pos.1).abs() < 7. {
+                    point.1 = c.1;
+                    if phase == 1 {
+                        drawing.guides.push((f32::NAN, c.1));
+                    }
+                }
+            }
+        }
+        drawing.pointer(phase, point, tool, color, width);
         if phase == 2 {
             window.react([2, 19, 20, 21, 22, 23, 4, 16, 17, 18][tool as usize]);
         }
@@ -673,6 +782,19 @@ pub fn setup(window: &AppWindow) {
     bridge.on_action(move |op| {
         let Some(window) = weak.upgrade() else { return };
         window.global::<CanvasBridge>().set_selected(-1);
+        if op >= 9 {
+            let mut d = state.borrow_mut();
+            if op == 9 || op == 10 {
+                let result = d.export_doc(op == 10).unwrap_or_else(|e| e);
+                window.global::<CanvasBridge>().set_notice(result.into());
+                return;
+            }
+            if (12..=17).contains(&op) {
+                d.operation(op);
+            }
+            d.show(&window);
+            return;
+        }
         if op == 7 || op == 8 {
             let Ok(mut drawing) = state.try_borrow_mut() else {
                 return;

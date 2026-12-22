@@ -426,3 +426,135 @@ msgstr "Slova"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "malá písmena"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "Systém"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "Zkratky"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "Vždy nahoře"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "Spustit při přihlášení"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "Zavřít do lišty"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "Pamatovat okno"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "Přichytit miniokno"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "Zmenšit při přetažení"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "Ukončit"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "Globální zkratka"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "Šifrovaná historie textu"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "Smazat nepřipnuté"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "Vynechat aplikace"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "Automatická obnova"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "Oříznout"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "Rozmazat"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "Pixelovat"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "Začernit"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "Porovnat"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "Dávka"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "Mřížka"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "Přichytit"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "Vybrat"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "Dopředu"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "Dozadu"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "Podržet pro originál"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "Před změnou zkratku vypněte."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "Vypnutím se smaže uložená historie."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "Filtr přeskakuje neznámé zdroje."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "Nešifrovaný místní soubor každých 15 s. Vypnutím se smaže."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "Získat aktualizaci"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "Žádné aktualizace"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "Nainstalováno. Spusťte Nuvru znovu."

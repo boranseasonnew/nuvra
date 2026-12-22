@@ -426,3 +426,135 @@ msgstr "शब्द"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "छोटे अक्षर"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "सिस्टम"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "हमेशा ऊपर"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "लॉगिन पर शुरू करें"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "ट्रे में बंद करें"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "विंडो याद रखें"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "मिनी विंडो किनारे लगाएँ"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "फ़ाइल खींचने पर छोटा करें"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "बाहर निकलें"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "वैश्विक शॉर्टकट"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "एन्क्रिप्टेड टेक्स्ट इतिहास"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "बिना पिन वाले हटाएँ"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "ऐप छोड़ें"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "स्वतः पुनर्प्राप्ति"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "काटें"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "धुंधला करें"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "पिक्सेल करें"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "काला करें"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "तुलना"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "बैच"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "ग्रिड"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "संरेखण"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "चुनें"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "आगे"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "पीछे"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "मूल देखने के लिए दबाए रखें"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "बदलने से पहले शॉर्टकट बंद करें।"
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "बंद करने पर सहेजा इतिहास मिट जाएगा।"
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "फ़िल्टर अज्ञात स्रोत छोड़ता है।"
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "हर 15 सेकंड पर बिना एन्क्रिप्शन की स्थानीय फ़ाइल। बंद करने पर मिट जाएगी।"
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "अपडेट लें"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "कोई अपडेट नहीं"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "इंस्टॉल हो गया। Nuvra फिर से खोलें।"

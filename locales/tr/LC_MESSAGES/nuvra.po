@@ -426,3 +426,135 @@ msgstr "Kelime"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "küçük harf"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "Sistem"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "Kısayollar"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "Her zaman üstte"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "Oturum açınca başlat"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "Kapatınca tepsiye küçült"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "Pencere konumunu ve boyutunu hatırla"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "Mini pencereyi kenara yasla"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "Dosya sürüklenince küçült"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "Çıkış"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "Genel kısayol"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "Şifreli metin geçmişi"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "Sabitlenmeyenleri silme süresi"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "Uygulamaları hariç tut"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "Otomatik kurtarma"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "Kırp"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "Bulanıklaştır"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "Pikselleştir"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "Karart"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "Karşılaştır"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "Toplu"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "Izgara"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "Hizala"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "Seç"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "Öne getir"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "Arkaya gönder"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "Aslı için basılı tut"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "Tuşları değiştirmeden önce kısayolu kapat."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "Kapatırsan kayıtlı geçmiş silinir."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "Filtre açıkken kaynağı bilinmeyen içerikler atlanır."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "15 saniyede bir şifresiz yerel kayıt oluşturulur. Kapatırsan bu dosya silinir."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "Güncellemeyi al"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "Yeni güncelleme yok"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "Kuruldu. Yeni sürüm için Nuvra’yı kapatıp aç."

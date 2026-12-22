@@ -55,6 +55,9 @@ pub fn setup(ui: &AppWindow) {
     ui.global::<Theme>().on_translate(|s, terms| {
         let t = |i: usize| terms.row_data(i).unwrap_or_default().to_string();
         let text = s.as_str();
+        if text.contains("✓") || text.ends_with(" KB") || text.ends_with("!") {
+            return s;
+        }
         let value = match text {
             "" => String::new(),
             "Preferences saved." | "QR saved." | "Saved editable project." => t(0),
@@ -84,6 +87,7 @@ pub fn setup(ui: &AppWindow) {
             "Item pinned." => t(15),
             "Item unpinned." => t(16),
             "New clips are kept until you close Nuvra." => t(17),
+            "Encrypted text history" => t(26),
             "Auto-save is off." => t(18),
             "Opening image…" | "Saving a copy…" | "Processing…" => "…".into(),
             "Exports omit source metadata and keep the first frame only." => t(19),

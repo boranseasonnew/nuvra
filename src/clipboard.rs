@@ -91,7 +91,48 @@ struct History {
     last_hash: Option<u64>,
 }
 
+fn now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+}
+fn swatch(text: &str) -> Option<slint::Color> {
+    let h = text.trim().strip_prefix('#')?;
+    if !h.is_ascii() || !matches!(h.len(), 3 | 6) {
+        return None;
+    }
+    let h = if h.len() == 3 {
+        h.chars().flat_map(|c| [c, c]).collect::<String>()
+    } else {
+        h.into()
+    };
+    let n = u32::from_str_radix(&h, 16).ok()?;
+    Some(slint::Color::from_argb_encoded(0xff000000 | n))
+}
+fn looks_like_code(s: &str) -> bool {
+    let s = s.trim();
+    [
+        "fn ",
+        "const ",
+        "let ",
+        "def ",
+        "class ",
+        "import ",
+        "function ",
+        "SELECT ",
+        "use ",
+        "<html",
+    ]
+    .iter()
+    .any(|v| s.starts_with(v))
+        || s.contains("=>")
+        || s.contains("();")
+        || (s.starts_with('{') && s.ends_with('}'))
+}
 struct Entry {
+    created: u64,
+    group: i32,
     key: i32,
     pinned: bool,
     text: String,
@@ -113,6 +154,8 @@ impl Entry {
         }
         let link = Url::parse(text.trim()).is_ok_and(|u| matches!(u.scheme(), "http" | "https"));
         Ok(Self {
+            created: now(),
+            group: 0,
             key: 0,
             pinned: false,
             text,
@@ -147,6 +190,8 @@ impl Entry {
             thumb.height(),
         ));
         Ok(Self {
+            created: now(),
+            group: 0,
             key: 0,
             pinned: false,
             text: format!("{w} × {h} px"),
@@ -193,7 +238,8 @@ impl History {
             e.text == entry.text
                 && e.image.as_ref().map(|im| &im.bytes) == entry.image.as_ref().map(|im| &im.bytes)
         }) {
-            let old = items.remove(idx);
+            let mut old = items.remove(idx);
+            old.created = now();
             items.insert(0, old);
             return "This item is already in your history.";
         }
@@ -223,6 +269,62 @@ impl History {
         "Added from the clipboard."
     }
 
+    fn expire(&mut self, index: i32) -> bool {
+        let before = self.entries.len();
+        let secs = [0, 300, 3600, 86400, 604800][index as usize];
+        let n = now();
+        if secs != 0 {
+            self.entries
+                .retain(|e| e.pinned || n.saturating_sub(e.created) < secs);
+        }
+        self.entries.len() != before
+    }
+    #[cfg(windows)]
+    fn persist(&self, enabled: bool) -> std::io::Result<()> {
+        let file = crate::desktop::prefs()
+            .ok_or(std::io::ErrorKind::NotFound)?
+            .with_file_name("history.dpapi");
+        if !enabled {
+            if file.exists() {
+                std::fs::remove_file(file)?;
+            }
+            return Ok(());
+        }
+        let rows: Vec<_> = self
+            .entries
+            .iter()
+            .filter(|e| e.image.is_none())
+            .map(|e| (&e.text, e.pinned, e.group, e.created))
+            .collect();
+        let bytes = crate::native::protect(&serde_json::to_vec(&rows)?, true)?;
+        std::fs::create_dir_all(file.parent().unwrap())?;
+        let tmp = file.with_extension("tmp");
+        std::fs::write(&tmp, bytes)?;
+        std::fs::rename(tmp, file)
+    }
+    #[cfg(windows)]
+    fn restore(&mut self) -> std::io::Result<()> {
+        let file = crate::desktop::prefs()
+            .ok_or(std::io::ErrorKind::NotFound)?
+            .with_file_name("history.dpapi");
+        if !file.exists() {
+            return Ok(());
+        }
+        if file.metadata()?.len() > 20 * 1024 * 1024 {
+            return Err(std::io::ErrorKind::InvalidData.into());
+        }
+        let bytes = crate::native::protect(&std::fs::read(file)?, false)?;
+        let rows: Vec<(String, bool, i32, u64)> = serde_json::from_slice(&bytes)?;
+        for (s, p, g, t) in rows.into_iter().take(LIMIT).rev() {
+            if let Ok(mut e) = Entry::text(s) {
+                e.created = t;
+                e.group = g.clamp(0, 3);
+                e.pinned = p;
+                self.insert(e);
+            }
+        }
+        Ok(())
+    }
     fn render(&self, win: &AppWindow) {
         let ui = win.global::<ClipboardBridge>();
         let q = ui.get_query().trim().to_lowercase();
@@ -235,12 +337,18 @@ impl History {
                     2 => e.kind == "Link",
                     3 => e.image.is_some(),
                     4 => e.pinned,
+                    5 => swatch(&e.text).is_some(),
+                    6 => looks_like_code(&e.text),
+                    7..=9 => e.group == ui.get_filter_index() - 6,
                     _ => true,
                 };
                 show && (q.is_empty() || e.text.to_lowercase().contains(&q))
             })
             .map(|e| ClipboardRow {
                 key: e.key,
+                group: e.group,
+                swatch: swatch(&e.text).unwrap_or_default(),
+                code: looks_like_code(&e.text),
                 pinned: e.pinned,
                 kind: e.kind.into(),
                 sample: e
@@ -309,6 +417,47 @@ impl History {
 pub fn setup(window: &AppWindow) {
     let state = Rc::new(RefCell::new(History::default()));
     let ui = window.global::<ClipboardBridge>();
+    #[cfg(windows)]
+    if window.get_encrypted() {
+        let mut h = state.borrow_mut();
+        if h.restore().is_err() {
+            window.set_encrypted(false);
+            ui.set_message("Could not open the file.".into());
+        } else if h.expire(window.get_expire()) {
+            let _ = h.persist(true);
+        }
+        h.render(window);
+    }
+    let persistence = state.clone();
+    let weak = window.as_weak();
+    let sweep = Timer::default();
+    let sweep_data = state.clone();
+    let owner = window.as_weak();
+    sweep.start(TimerMode::Repeated, Duration::from_secs(30), move || {
+        if let Some(win) = owner.upgrade() {
+            let mut h = sweep_data.borrow_mut();
+            if h.expire(win.get_expire()) {
+                h.render(&win);
+                #[cfg(windows)]
+                if win.get_encrypted() {
+                    let _ = h.persist(true);
+                }
+            }
+        }
+    });
+    window.on_sync_history(move || {
+        let _keep = &sweep;
+        if let Some(win) = weak.upgrade() {
+            let mut h = persistence.borrow_mut();
+            h.expire(win.get_expire());
+            h.render(&win);
+            #[cfg(windows)]
+            if h.persist(win.get_encrypted()).is_err() {
+                win.set_pref_note("Could not save preferences.".into());
+                win.react(34);
+            }
+        }
+    });
     let other = state.clone();
     let edit_window = window.as_weak();
     ui.on_to_text(move |key| {
@@ -342,9 +491,24 @@ pub fn setup(window: &AppWindow) {
                     let _ = baseline.capture(false);
                     data.last_hash = baseline.last_hash;
                 }
-                "New clips are kept until you close Nuvra."
+                if window.get_encrypted() {
+                    "Encrypted text history"
+                } else {
+                    "New clips are kept until you close Nuvra."
+                }
             }
-            "capture" | "tick" => data.capture(action == "capture").unwrap_or_else(|e| e),
+            "capture" | "tick" => {
+                #[cfg(windows)]
+                if crate::native::excluded(&window.get_ignored()) {
+                    data.sequence = sequence();
+                    return if action == "tick" {
+                        ""
+                    } else {
+                        "Skipped potentially sensitive content."
+                    };
+                }
+                data.capture(action == "capture").unwrap_or_else(|e| e)
+            }
             "clear" => {
                 data.entries.clear();
                 "History cleared. Your system clipboard is unchanged."
@@ -362,13 +526,26 @@ pub fn setup(window: &AppWindow) {
                     "pin" => {
                         let e = &mut data.entries[i];
                         e.pinned = !e.pinned;
+                        if !e.pinned {
+                            e.group = 0;
+                        }
                         if e.pinned {
                             "Item pinned."
                         } else {
                             "Item unpinned."
                         }
                     }
-                    "copy" => {
+                    "group" => {
+                        let e = &mut data.entries[i];
+                        e.group = (e.group + 1) % 4;
+                        e.pinned = e.group != 0;
+                        if e.pinned {
+                            "Item pinned."
+                        } else {
+                            "Item unpinned."
+                        }
+                    }
+                    "copy" | "paste" => {
                         if data.entries[i].copy().is_ok() {
                             #[cfg(windows)]
                             {
@@ -389,6 +566,10 @@ pub fn setup(window: &AppWindow) {
         };
         if action != "tick" || !message.is_empty() {
             data.render(window);
+            #[cfg(windows)]
+            if action != "refresh" && window.get_encrypted() && data.persist(true).is_err() {
+                return "Could not save preferences.";
+            }
         }
         message
     };
@@ -397,6 +578,13 @@ pub fn setup(window: &AppWindow) {
     let handle = move |action: &str, key: i32| {
         if let Some(win) = weak.upgrade() {
             let msg = dispatch(&win, action, key);
+            #[cfg(windows)]
+            let msg =
+                if action == "paste" && msg == "Copied to clipboard." && !crate::native::paste() {
+                    "Could not copy this selection."
+                } else {
+                    msg
+                };
             if !msg.is_empty() {
                 if action != "tick" {
                     win.react(match msg {
@@ -444,12 +632,26 @@ pub fn setup(window: &AppWindow) {
     ui.on_pin(move |k| h("pin", k));
     let h = handle.clone();
     ui.on_copy_entry(move |k| h("copy", k));
+    let h = handle.clone();
+    ui.on_group(move |k| h("group", k));
+    let h = handle.clone();
+    ui.on_paste_entry(move |k| h("paste", k));
     ui.on_remove_entry(move |k| handle("remove", k));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn colors_code_and_expiration() {
+        assert_eq!(swatch("#aB1").unwrap().green(), 187);
+        assert!(swatch("#1234").is_none() && looks_like_code("fn run() {}"));
+        let mut h = History::default();
+        h.insert(Entry::text("example".into()).unwrap());
+        h.entries[0].created = 0;
+        assert!(h.expire(1));
+        assert!(h.entries.is_empty());
+    }
     #[test]
     fn rejects_common_secrets() {
         for s in [

@@ -426,3 +426,135 @@ msgstr "Ord"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "gemener"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "System"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "Kortkommandon"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "Alltid överst"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "Starta vid inloggning"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "Stäng till meddelandefältet"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "Kom ihåg fönster"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "Fäst minifönster"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "Förminska när filer dras"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "Avsluta"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "Globalt kortkommando"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "Krypterad texthistorik"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "Radera lösa objekt"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "Ignorera appar"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "Autoåterställning"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "Beskär"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "Oskärpa"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "Pixelera"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "Maskera"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "Jämför"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "Grupp"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "Rutnät"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "Fäst"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "Välj"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "Framåt"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "Bakåt"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "Håll för original"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "Stäng av kortkommandot innan du ändrar det."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "Avstängning raderar sparad historik."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "Filtret hoppar över okända källor."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "Lokal okrypterad fil var 15:e sekund. Den raderas vid avstängning."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "Hämta uppdatering"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "Inga uppdateringar"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "Installerad. Öppna Nuvra igen."

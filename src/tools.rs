@@ -152,6 +152,15 @@ pub(crate) fn export(
     path: &Path,
     quality: u8,
 ) -> Result<(), String> {
+    let bytes = encode(img, size, format, quality)?;
+    save_new(path, &bytes)
+}
+fn encode(
+    img: &DynamicImage,
+    size: (u32, u32),
+    format: ImageFormat,
+    quality: u8,
+) -> Result<Vec<u8>, String> {
     let scaled;
     let img = if img.dimensions() == size {
         img
@@ -180,6 +189,9 @@ pub(crate) fn export(
         img.write_to(&mut bytes, format)
     }
     .map_err(|_| "Could not convert the image.")?;
+    Ok(bytes.into_inner())
+}
+pub fn save_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -191,11 +203,7 @@ pub(crate) fn export(
                 "Could not create the file."
             }
         })?;
-    if file
-        .write_all(bytes.get_ref())
-        .and_then(|_| file.sync_all())
-        .is_err()
-    {
+    if file.write_all(bytes).and_then(|_| file.sync_all()).is_err() {
         drop(file);
         let _ = std::fs::remove_file(path);
         return Err("Could not save the file. Check available disk space.".into());
@@ -235,6 +243,7 @@ pub fn setup(window: &AppWindow) {
     let b = window.global::<ToolsBridge>();
     let original = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
     let backup = original.clone();
+    let original_for_capture = original.clone();
 
     let current = Arc::new(Mutex::new(None::<Arc<DynamicImage>>));
     let state = current.clone();
@@ -271,6 +280,17 @@ pub fn setup(window: &AppWindow) {
                         *state.lock().unwrap() = Some(Arc::new(img));
                         *backup.lock().unwrap() = None;
                         b.set_modified(false);
+                        b.set_zone(-1);
+                        b.set_compare(false);
+                        b.set_estimate("".into());
+                        b.set_source_size(
+                            std::fs::metadata(&path)
+                                .ok()
+                                .filter(|_| !paste)
+                                .map(|m| format!("{} KB", m.len().div_ceil(1024)))
+                                .unwrap_or_default()
+                                .into(),
+                        );
                         b.set_preview(slint::Image::from_rgba8(preview));
                         b.set_filename(
                             path.file_name()
@@ -326,6 +346,7 @@ pub fn setup(window: &AppWindow) {
         let Some(img) = state.lock().unwrap().clone() else {
             return;
         };
+        let coords = [b.get_l(), b.get_t(), b.get_r(), b.get_b()];
         let mut backup = original.lock().unwrap();
         let source = if op == 4 {
             let Some(src) = backup.take() else { return };
@@ -339,15 +360,22 @@ pub fn setup(window: &AppWindow) {
         let weak = weak.clone();
         let state = state.clone();
         std::thread::spawn(move || {
-            let result = preview(if op == 4 {
-                Arc::unwrap_or_clone(source)
+            let result = if op >= 5 {
+                crate::media::region(&source, op, coords).and_then(preview)
             } else {
-                adjust(&source, op)
-            });
+                preview(if op == 4 {
+                    Arc::unwrap_or_clone(source)
+                } else {
+                    adjust(&source, op)
+                })
+            };
             let _ = weak.upgrade_in_event_loop(move |win| {
                 let b = win.global::<ToolsBridge>();
                 b.set_busy(false);
                 if let Ok((img, pixels)) = result {
+                    b.set_zone(-1);
+                    b.set_compare(false);
+                    b.set_estimate("".into());
                     let (w, h) = img.dimensions();
                     *state.lock().unwrap() = Some(Arc::new(img));
                     b.set_preview(slint::Image::from_rgba8(pixels));
@@ -357,28 +385,91 @@ pub fn setup(window: &AppWindow) {
                     b.set_pixels(w.to_string().into());
                     b.set_target_height(h.to_string().into());
                     b.set_image_note("The source file is unchanged.".into());
+                } else {
+                    win.react(34);
+                    b.set_image_note("Invalid selection".into());
                 }
             });
         });
     });
     let weak = window.as_weak();
+    let shot = current.clone();
+    let snapshot = std::rc::Rc::new(std::cell::RefCell::new(None::<DynamicImage>));
+    let clip = snapshot.clone();
+    let backup = original_for_capture.clone();
+    b.on_finish_snip(move |keep| {
+        let Some(win) = weak.upgrade() else { return };
+        let b = win.global::<ToolsBridge>();
+        let Some(screen) = clip.borrow_mut().take() else {
+            return;
+        };
+        b.set_shot(slint::Image::default());
+        b.set_capturing(false);
+        win.window().set_fullscreen(false);
+        if !keep {
+            return;
+        }
+        let coords = [b.get_l(), b.get_t(), b.get_r(), b.get_b()];
+        let Ok((img, pixels)) = crate::media::region(&screen, 5, coords).and_then(preview) else {
+            return;
+        };
+        let (w, h) = img.dimensions();
+        *backup.lock().unwrap() = None;
+        *shot.lock().unwrap() = Some(Arc::new(img));
+        b.set_modified(false);
+        b.set_compare(false);
+        b.set_zone(-1);
+        b.set_scanned("".into());
+        b.set_source_size("".into());
+        b.set_estimate("".into());
+        b.set_preview(slint::Image::from_rgba8(pixels));
+        b.set_filename("Capture.png".into());
+        b.set_dimensions(format!("{w} × {h} px").into());
+        b.set_pixels(w.to_string().into());
+        b.set_target_height(h.to_string().into());
+        b.set_image_note("".into());
+        win.react(6);
+    });
+    let weak = window.as_weak();
     b.on_snip(move || {
         let Some(win) = weak.upgrade() else { return };
+        let b = win.global::<ToolsBridge>();
+        if b.get_busy() || b.get_capturing() {
+            return;
+        }
         win.set_page(3);
-        win.react(6);
         #[cfg(windows)]
-        let message = if std::process::Command::new("explorer.exe")
-            .arg("ms-screenclip:")
-            .spawn()
-            .is_ok()
         {
-            "Select an area, then click Paste image here."
-        } else {
-            "Press Win + Shift + S, then click Paste image."
-        };
+            b.set_busy(true);
+            win.window().set_minimized(true);
+            let weak = weak.clone();
+            let snapshot = snapshot.clone();
+            slint::Timer::single_shot(std::time::Duration::from_millis(380), move || {
+                let Some(win) = weak.upgrade() else { return };
+                let b = win.global::<ToolsBridge>();
+                let img = crate::native::screen();
+                win.window().set_minimized(false);
+                b.set_busy(false);
+                let Some(img) = img else {
+                    win.react(34);
+                    b.set_image_note("Capture unavailable".into());
+                    return;
+                };
+                let rgba = img.as_rgba8().unwrap();
+                b.set_shot(slint::Image::from_rgba8(
+                    SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(
+                        rgba.as_raw(),
+                        rgba.width(),
+                        rgba.height(),
+                    ),
+                ));
+                *snapshot.borrow_mut() = Some(img);
+                b.set_capturing(true);
+                win.window().set_fullscreen(true);
+            });
+        }
         #[cfg(not(windows))]
-        let message = "Copy a screenshot with your system tool, then click Paste image.";
-        win.global::<ToolsBridge>().set_image_note(message.into());
+        b.set_image_note("Copy a screenshot with your system tool, then click Paste image.".into());
     });
     let weak = window.as_weak();
     let state = current.clone();
@@ -389,11 +480,12 @@ pub fn setup(window: &AppWindow) {
             return;
         };
         b.set_busy(true);
+        let locale = b.get_recognition().to_string();
         b.set_image_note("Processing…".into());
         let weak = weak.clone();
         std::thread::spawn(move || {
             let result = match op {
-                0 => crate::scan::ocr(&img),
+                0 => crate::scan::ocr(&img, &locale),
                 1 => crate::scan::read(&img),
                 _ => crate::canvas::encode_image(&img),
             };
@@ -412,6 +504,117 @@ pub fn setup(window: &AppWindow) {
                     Ok(s) => {
                         win.react(if op == 0 { 8 } else { 7 });
                         b.set_scanned(s.into());
+                    }
+                }
+            });
+        });
+    });
+    let weak = window.as_weak();
+    let state = current.clone();
+    b.on_extra(move |op| {
+        let Some(win) = weak.upgrade() else { return };
+        let b = win.global::<ToolsBridge>();
+        if b.get_busy() {
+            return;
+        }
+        let img = state.lock().unwrap().clone();
+        let (ext, fmt) = match b.get_kind() {
+            1 => ("jpg", ImageFormat::Jpeg),
+            2 => ("webp", ImageFormat::WebP),
+            _ => ("png", ImageFormat::Png),
+        };
+        let quality = b.get_quality().clamp(1, 100) as u8;
+        let mut jobs = vec![];
+        let mut doc = None;
+        if op == 2 {
+            let Some(paths) = rfd::FileDialog::new()
+                .add_filter("PNG / JPG / WebP", &["png", "jpg", "jpeg", "webp"])
+                .pick_files()
+            else {
+                return;
+            };
+            let Some(dir) = rfd::FileDialog::new().pick_folder() else {
+                return;
+            };
+            for (i, path) in paths.into_iter().enumerate() {
+                let target = dir.join(format!(
+                    "{}-nuvra-{}.{ext}",
+                    path.file_stem().unwrap_or_default().to_string_lossy(),
+                    i + 1
+                ));
+                jobs.push((path, target));
+            }
+        } else if img.is_none() {
+            return;
+        }
+        if op == 3 {
+            doc = rfd::FileDialog::new()
+                .set_file_name("Image.pdf")
+                .add_filter("PDF", &["pdf"])
+                .save_file();
+            if doc.is_none() {
+                return;
+            }
+        }
+        let px = b.get_pixels().to_string();
+        b.set_busy(true);
+        b.set_compare(false);
+        b.set_image_note("Processing…".into());
+        let weak = weak.clone();
+        std::thread::spawn(move || {
+            let mut compare = None;
+            let mut colors = String::new();
+            let result = (|| -> Result<String, String> {
+                if op == 2 {
+                    let total = jobs.len();
+                    let mut saved = 0;
+                    for (path, target) in jobs {
+                        if let Ok((src, _)) = load(&path)
+                            && export(&src, src.dimensions(), fmt, &target, quality).is_ok()
+                        {
+                            saved += 1;
+                        }
+                    }
+                    return Ok(format!(
+                        "{saved}/{total} {}",
+                        if total == saved { "✓" } else { "!" }
+                    ));
+                }
+                let img = img.unwrap();
+                if op == 1 {
+                    colors = crate::media::palette(&img).join("   ");
+                    return Ok("✓".into());
+                }
+                if let Some(mut path) = doc {
+                    path.set_extension("pdf");
+                    save_new(&path, &crate::media::pdf(&img)?)?;
+                    return Ok("✓ PDF".into());
+                }
+                let size = dimensions(img.dimensions(), &px).ok_or("Invalid width")?;
+                let bytes = encode(&img, size, fmt, quality)?;
+                let other = image::load_from_memory(&bytes).map_err(|e| e.to_string())?;
+                compare = Some(preview(other)?.1);
+                Ok(format!("{} KB", bytes.len().div_ceil(1024)))
+            })();
+            let _ = weak.upgrade_in_event_loop(move |win| {
+                let b = win.global::<ToolsBridge>();
+                b.set_busy(false);
+                match result {
+                    Ok(msg) => {
+                        if let Some(out) = compare {
+                            b.set_after(slint::Image::from_rgba8(out));
+                            b.set_compare(true);
+                            b.set_estimate(msg.clone().into());
+                        }
+                        if op == 1 {
+                            b.set_scanned(colors.into());
+                        }
+                        win.react(if msg.ends_with('!') { 34 } else { 33 });
+                        b.set_image_note(msg.into());
+                    }
+                    Err(e) => {
+                        win.react(34);
+                        b.set_image_note(e.into());
                     }
                 }
             });

@@ -426,3 +426,135 @@ msgstr "字數"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "小寫"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "系統"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "快速鍵"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "保持在最上層"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "登入時啟動"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "關閉至系統匣"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "記住視窗"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "迷你視窗靠邊"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "拖曳檔案時縮小"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "結束"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "全域快速鍵"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "加密文字記錄"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "未釘選項目過期時間"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "忽略應用程式"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "自動復原"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "裁切"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "模糊"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "馬賽克"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "塗黑"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "比較"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "批次"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "格線"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "對齊"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "選取"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "移至最前"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "移至最後"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "按住查看原圖"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "變更前請停用快速鍵。"
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "關閉將刪除已儲存的記錄。"
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "篩選時略過不明來源。"
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "每15秒在本機儲存未加密檔案。關閉時刪除。"
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "取得更新"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "沒有更新"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "已安裝。請重新開啟 Nuvra。"

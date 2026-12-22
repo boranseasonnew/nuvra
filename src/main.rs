@@ -2,7 +2,14 @@
 mod canvas;
 mod clipboard;
 mod desktop;
+mod media;
 mod motion;
+#[cfg(windows)]
+mod native;
+#[cfg(windows)]
+mod signature;
+#[cfg(windows)]
+mod update;
 impl AppWindow {
     fn react(&self, icon: i32) {
         self.invoke_motion_event(10 + icon);
@@ -19,15 +26,24 @@ fn main() -> Result<(), slint::PlatformError> {
     let window = AppWindow::new()?;
     status::setup(&window);
     canvas::setup(&window);
-    clipboard::setup(&window);
+
     tools::setup(&window);
     scan::setup(&window);
     stash::setup(&window);
     motion::setup(&window);
     desktop::setup(&window);
+    if window.get_recovery() {
+        window.invoke_sync_canvas();
+    }
+    clipboard::setup(&window);
     #[cfg(debug_assertions)]
     let _smoke = smoke_test(&window);
-    window.run()
+    let result = window.run();
+    #[cfg(windows)]
+    if let Ok(mut closing) = update::INSTALLING.lock() {
+        *closing = true;
+    }
+    result
 }
 
 #[cfg(debug_assertions)]
@@ -93,6 +109,22 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 );
             }
             if page == 7 {
+                let idx = ui.get_section();
+                std::fs::copy(
+                    std::path::Path::new(&dir).join("page7.png"),
+                    std::path::Path::new(&dir).join(format!("section{idx}.png")),
+                )
+                .unwrap();
+                if idx < 5 {
+                    ui.set_section(idx + 1);
+                    return;
+                }
+                ui.set_section(0);
+                std::fs::copy(
+                    std::path::Path::new(&dir).join("section0.png"),
+                    std::path::Path::new(&dir).join("page7.png"),
+                )
+                .unwrap();
                 let t = ui.global::<ToolsBridge>();
                 t.set_qr_text("https://github.com/boranseasonnew/nuvra".into());
                 t.invoke_qr(false);

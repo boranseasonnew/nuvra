@@ -53,7 +53,14 @@ export component Glyph inherits Rectangle {
             "M5 12H19M12 5V19",
             "M21 12A9 9 0 1 1 12 3A7 7 0 0 0 21 12Z",
             "M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12ZM12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5",
-            "M5 5H19V19H5ZM9 9H15V15H9Z"
+            "M5 5H19V19H5ZM9 9H15V15H9Z",
+            "M8 5h2v2H8zM14 5h2v2h-2zM8 11h2v2H8zM14 11h2v2h-2zM8 17h2v2H8zM14 17h2v2h-2z",
+            "M2 5H22V19H2ZM5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15H16",
+            "M12 19V5M5 12L12 5L19 12M4 2H20",
+            "M12 5V19M5 12L12 19L19 12M4 22H20",
+            "M4 20L20 4M6 4H20V18",
+            "M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14H16M12 10V18",
+            "M4 4H20V20H4ZM12 4V20M4 12H20M8 4V20M16 4V20M4 8H20M4 16H20"
         ][root.idx];
     }
 }
@@ -67,7 +74,7 @@ export component IconButton inherits Rectangle {
     in property <length> side: 40px;
     callback pressed();
     width: side; height: side;
-    border-radius: 12px;
+    border-radius: 11px;border-width:focus.has-focus?2px:0px;border-color:#128678;
     accessible-role: button;
     accessible-label: label;
     accessible-action-default => { if root.available { root.pressed(); } }

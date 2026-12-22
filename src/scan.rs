@@ -47,14 +47,21 @@ pub fn read(img: &DynamicImage) -> Result<String, String> {
 }
 
 #[cfg(windows)]
-pub fn ocr(img: &DynamicImage) -> Result<String, String> {
+pub fn ocr(img: &DynamicImage, locale: &str) -> Result<String, String> {
     use windows::{
         Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap},
         Media::Ocr::OcrEngine,
         Security::Cryptography::CryptographicBuffer,
     };
     let run = || -> windows::core::Result<String> {
-        let engine = OcrEngine::TryCreateFromUserProfileLanguages()?;
+        let engine = if locale.is_empty() || locale == "Auto" {
+            OcrEngine::TryCreateFromUserProfileLanguages()?
+        } else {
+            let lang = windows::Globalization::Language::CreateLanguage(
+                &windows::core::HSTRING::from(locale),
+            )?;
+            OcrEngine::TryCreateFromLanguage(&lang)?
+        };
         let limit = OcrEngine::MaxImageDimension()?.min(4096);
         let gray = if img.width().max(img.height()) > limit {
             img.thumbnail(limit, limit).to_luma8()
@@ -84,7 +91,7 @@ pub fn ocr(img: &DynamicImage) -> Result<String, String> {
     }
 }
 #[cfg(not(windows))]
-pub fn ocr(_: &DynamicImage) -> Result<String, String> {
+pub fn ocr(_: &DynamicImage, _: &str) -> Result<String, String> {
     Err("OCR requires Windows in this preview.".into())
 }
 
@@ -150,7 +157,7 @@ fn qr_roundtrip() {
 #[ignore = "requires a Windows OCR language pack"]
 fn windows_ocr() {
     let image = image::open("docs/media/home.png").unwrap();
-    let text = ocr(&image).unwrap();
+    let text = ocr(&image, "").unwrap();
     println!("{text}");
     assert!(text.len() > 20);
 }

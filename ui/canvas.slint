@@ -3,6 +3,8 @@ import { Theme } from "theme.slint";
 import { LineEdit } from "std-widgets.slint";
 
 export global CanvasBridge {
+    in-out property <int> count;
+    in-out property <bool> grid:true;in-out property <bool> align:true;
     out property <string> replace-warning:@tr("Nuvra" => "Opening a project clears the current canvas and undo history. Continue?");
     in-out property <bool> hand;
     in-out property <int> zoom: 100;
@@ -25,16 +27,19 @@ component Chip inherits Rectangle {
     height: 34px;
     min-width: caption.preferred-width + 17px;
     border-radius: 9px;
-    background: tap.pressed ? Theme.ce7ad84 : primary ? #623820 : active ? Theme.cf2b183 : tap.has-hover && available ? Theme.cf5ede6 : transparent;
+    background: tap.pressed ? Theme.ce7ad84 : primary ? #254934 : active ? Theme.cf2b183 : tap.has-hover && available ? Theme.cf5ede6 : transparent;
     opacity: available ? 1 : 0.38;
     caption := Text {
         text: root.label;
         font-size: 13px;
         font-weight: 600;
-        color: root.primary ? white : Theme.c392923;
+        color: root.primary ? white : root.active ? #231b15 : Theme.c392923;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
+    accessible-role:button;accessible-label:label;accessible-action-default=>{if root.available {root.select();}}
+    border-width:focus.has-focus?2px:0px;border-color:#168171;
+    focus:=FocusScope {enabled:root.available;key-pressed(e)=>{if e.text==Key.Return || e.text==" " {root.select();return accept;}return reject;}}
     tap := TouchArea {
         enabled: root.available;
         mouse-cursor: pointer;
@@ -73,6 +78,10 @@ export component CanvasPage inherits Rectangle {
             IconButton {side:34px;icon:12;label:@tr("Nuvra" => "Undo"); available: CanvasBridge.can-undo; pressed => { CanvasBridge.action(0); } }
             IconButton {side:34px;icon:13;label:@tr("Nuvra" => "Redo"); available: CanvasBridge.can-redo; pressed => { CanvasBridge.action(1); } }
             IconButton {side:34px;icon:14;label:@tr("Nuvra" => "Clear"); available: CanvasBridge.can-undo; pressed => { CanvasBridge.action(2); } }
+            IconButton {icon:53;side:34px;label:@tr("Nuvra" => "Grid");active:CanvasBridge.grid;pressed=>{CanvasBridge.grid=!CanvasBridge.grid;CanvasBridge.action(11);}}
+            IconButton {icon:37;side:34px;label:@tr("Nuvra" => "Snap");active:CanvasBridge.align;pressed=>{CanvasBridge.align=!CanvasBridge.align;}}
+            Chip {label:"SVG";select=>{CanvasBridge.action(9);}}
+            Chip {label:"PDF";select=>{CanvasBridge.action(10);}}
             Chip { label: "PNG"; primary: true; select => { CanvasBridge.action(3); } }
         }
         Rectangle {
@@ -85,6 +94,7 @@ export component CanvasPage inherits Rectangle {
                 padding: 8px;
                 spacing: 3px;
                 IconButton {side:34px;icon:18;label:@tr("Nuvra" => "Note");active:root.tool==9;pressed=>{root.tool=9;}}
+                IconButton {side:34px;icon:41;label:@tr("Nuvra" => "Select");active:root.tool==12;pressed=>{root.tool=12;}}
                 for name[i] in [@tr("Nuvra" => "Pen"), @tr("Nuvra" => "Line"), @tr("Nuvra" => "Rectangle"), @tr("Nuvra" => "Ellipse"), @tr("Nuvra" => "Arrow"), @tr("Nuvra" => "Eraser"), @tr("Nuvra" => "Text")]: IconButton {
                     side:34px; icon:[2,19,20,21,22,23,4][i];label: name;
                     active: root.tool == i;
@@ -128,6 +138,14 @@ export component CanvasPage inherits Rectangle {
             Text {text:@tr("Nuvra" => "Text")+" / "+@tr("Nuvra" => "Note");color:Theme.c392923;}
             LineEdit {enabled:CanvasBridge.selected>=0;text <=> CanvasBridge.lettering;accepted(s)=>{if CanvasBridge.selected>=0 {CanvasBridge.revise();}}}
             IconButton {side:34px;icon:33;label:@tr("Nuvra" => "Save");available:CanvasBridge.selected>=0;pressed=>{CanvasBridge.revise();}}
+        }
+        if root.tool==12: HorizontalLayout {
+            height:42px;spacing:8px;alignment:center;
+            Text {text:CanvasBridge.count+"  ×";color:Theme.c392923;}
+            for name[i] in [@tr("Nuvra" => "Delete"),@tr("Nuvra" => "Front"),@tr("Nuvra" => "Back"),"+","−",@tr("Nuvra" => "Arrow")]:IconButton {
+                icon:[14,49,50,35,36,51][i];label:name;available:i==5?CanvasBridge.count==2:CanvasBridge.count>0;
+                pressed=>{CanvasBridge.action(i+12);}
+            }
         }
         board := Rectangle { min-height: 180px; preferred-height: 360px; min-width: 320px; preferred-width: 640px;
             vertical-stretch: 1;

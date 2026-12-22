@@ -426,3 +426,135 @@ msgstr "الكلمات"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "أحرف صغيرة"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "النظام"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "دائماً في المقدمة"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "تشغيل عند الدخول"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "إغلاق إلى شريط المهام"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "تذكر النافذة"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "تثبيت النافذة المصغرة"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "تصغير عند سحب ملف"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "خروج"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "اختصار عام"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "سجل نصوص مشفر"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "انتهاء العناصر غير المثبتة"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "تجاهل التطبيقات"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "استرداد تلقائي"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "قص"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "تمويه"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "بكسلة"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "حجب"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "مقارنة"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "دفعة"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "شبكة"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "محاذاة"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "تحديد"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "للأمام"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "للخلف"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "اضغط مطولاً للأصل"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "عطل الاختصار قبل تغيير المفاتيح."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "التعطيل يحذف السجل المحفوظ."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "يتجاهل المرشح المصادر المجهولة."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "ملف محلي غير مشفر كل 15 ثانية. التعطيل يحذفه."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "الحصول على التحديث"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "لا توجد تحديثات"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "تم التثبيت. أعد فتح Nuvra."

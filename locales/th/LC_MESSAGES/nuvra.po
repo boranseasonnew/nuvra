@@ -426,3 +426,135 @@ msgstr "คำ"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "ตัวพิมพ์เล็ก"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "ระบบ"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "ปุ่มลัด"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "อยู่ด้านบนเสมอ"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "เปิดเมื่อเข้าสู่ระบบ"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "ปิดลงถาดระบบ"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "จำหน้าต่าง"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "ชิดขอบหน้าต่างเล็ก"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "ย่อเมื่อลากไฟล์"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "ออก"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "ปุ่มลัดส่วนกลาง"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "ประวัติข้อความเข้ารหัส"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "ลบรายการที่ไม่ปักหมุด"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "ละเว้นแอป"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "กู้คืนอัตโนมัติ"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "ครอบตัด"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "เบลอ"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "พิกเซล"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "ปิดทับ"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "เทียบ"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "หลายไฟล์"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "ตาราง"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "จัดแนว"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "เลือก"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "ด้านหน้า"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "ด้านหลัง"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "กดค้างเพื่อดูต้นฉบับ"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "ปิดปุ่มลัดก่อนแก้ไข"
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "การปิดจะลบประวัติที่บันทึก"
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "ตัวกรองข้ามแหล่งที่ไม่รู้จัก"
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "ไฟล์ภายในไม่เข้ารหัสทุก 15 วินาที ปิดเพื่อลบไฟล์"
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "รับการอัปเดต"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "ไม่มีการอัปเดต"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "ติดตั้งแล้ว เปิด Nuvra อีกครั้ง"

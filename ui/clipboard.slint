@@ -1,9 +1,10 @@
+import { Action } from "tools.slint";
 import { IconButton } from "icons.slint";
 import { Theme } from "theme.slint";
 import { LineEdit, ListView } from "std-widgets.slint";
 
 export struct ClipboardRow {
-    key: int,
+    key: int,group:int,swatch:color,code:bool,
     kind: string,
     sample: string,
     pinned: bool,
@@ -18,7 +19,7 @@ export global ClipboardBridge {
     in-out property <string> query;
     in-out property <int> filter-index;
     callback monitor();
-    callback capture();
+    callback capture();callback group(int);callback paste-entry(int);
     callback refresh();
     callback copy-entry(int);
     callback pin(int);
@@ -26,33 +27,6 @@ export global ClipboardBridge {
     callback clear-history();
     callback prune();
     callback to-text(int);
-}
-
-component Action inherits Rectangle {
-    in property <string> label;
-    in property <bool> accent;
-    in property <bool> quiet;
-    callback clicked();
-    height: 34px;
-    min-width: caption.preferred-width + 24px;
-    horizontal-stretch: 0;
-    border-radius: 10px;
-    background: hit.pressed ? Theme.ce4b899 : hit.has-hover ? (accent ? Theme.cefa373 : Theme.ceee3da) : accent ? Theme.cf2b183 : quiet ? transparent : Theme.cf2ebe5;
-    caption := Text {
-        text: root.label;
-        color: Theme.c392923;
-        font-size: 13px;
-        font-weight: 600;
-        horizontal-alignment: center;
-        vertical-alignment: center;
-    }
-    hit := TouchArea {
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
-    }
-    accessible-role: button;
-    accessible-label: label;
-    accessible-action-default => { root.clicked(); }
 }
 
 export component ClipboardPage inherits Rectangle {
@@ -65,7 +39,7 @@ export component ClipboardPage inherits Rectangle {
         HorizontalLayout {
             spacing: 10px;
             Text { text: @tr("Nuvra" => "Clipboard history"); font-size: 26px; font-weight: 700; color: Theme.c392923; vertical-alignment: center; horizontal-stretch: 1; }
-            Action { label: @tr("Nuvra" => "Add from clipboard"); accent: true; clicked => { ClipboardBridge.capture(); } }
+            Action { width:235px; label: @tr("Nuvra" => "Add from clipboard"); active: true; pressed => { ClipboardBridge.capture(); } }
         }
         Rectangle {
             height: 88px;
@@ -85,8 +59,8 @@ export component ClipboardPage inherits Rectangle {
                     }
                 }
                 VerticalLayout {
-                    alignment: center;
-                    Action { label: ClipboardBridge.monitoring ? @tr("Nuvra" => "Off") : @tr("Nuvra" => "On"); clicked => { ClipboardBridge.monitor(); } }
+                    alignment: center;width:112px;
+                    Action { label: ClipboardBridge.monitoring ? @tr("Nuvra" => "Off") : @tr("Nuvra" => "On"); pressed => { ClipboardBridge.monitor(); } }
                 }
             }
         }
@@ -98,11 +72,11 @@ export component ClipboardPage inherits Rectangle {
                 edited(value) => { ClipboardBridge.refresh(); }
                 horizontal-stretch: 1;
             }
-            for item[i] in [@tr("Nuvra" => "All"), @tr("Nuvra" => "Text"), "URL", @tr("Nuvra" => "Images"), @tr("Nuvra" => "Pinned")]: Action {
+            for item[i] in [@tr("Nuvra" => "All"), @tr("Nuvra" => "Text"), "URL", @tr("Nuvra" => "Images"), @tr("Nuvra" => "Pinned"),"#","</>","A","B","C"]: Action {
                 label: item;
-                accent: ClipboardBridge.filter-index == i;
-                quiet: true;
-                clicked => { ClipboardBridge.filter-index = i; ClipboardBridge.refresh(); }
+                active: ClipboardBridge.filter-index == i;
+
+                pressed => { ClipboardBridge.filter-index = i; ClipboardBridge.refresh(); }
             }
         }
         Rectangle {
@@ -122,21 +96,24 @@ export component ClipboardPage inherits Rectangle {
                 width: parent.width - 12px;
                 height: parent.height - 12px;
                 for entry in ClipboardBridge.rows: Rectangle {
-                    height: 74px;
+                    height: entry.kind=="Image"?130px:82px;
                     HorizontalLayout {
                         padding: 12px;
                         spacing: 8px;
-                        if entry.kind == "Image": Image { source: entry.picture; width: 52px; image-fit: contain; }
+                        if entry.swatch.alpha>0: Rectangle {width:54px;height:54px;border-radius:12px;background:entry.swatch;}
+                        if entry.kind == "Image": Image { source: entry.picture; width: 158px; image-fit: contain; }
                         VerticalLayout {
                             horizontal-stretch: 1;
                             Text { text: (entry.kind=="Image" ? @tr("Nuvra" => "Images") : entry.kind=="Link" ? "URL" : @tr("Nuvra" => "Text")) + (entry.pinned ? " · "+@tr("Nuvra" => "Pinned") : ""); color: Theme.c99512a; font-size: 12px; font-weight: 600; }
-                            Text { text: entry.sample; color: Theme.c392923; font-size: 14px; overflow: elide; min-width: 20px; }
+                            Text { text: (entry.code?"</>  ":"")+entry.sample;font-family:entry.code?"JetBrains Mono":"Inter"; color: Theme.c392923; font-size: 14px; overflow: elide; min-width: 20px; }
                         }
                         HorizontalLayout {
                             padding-top: 8px;
                             spacing: 4px;
                             horizontal-stretch: 0;
                             if entry.kind != "Image": IconButton {icon:2;label:@tr("Nuvra" => "Text");  pressed => { ClipboardBridge.to-text(entry.key); } }
+                            Rectangle {width:42px;Text {text:["☆","A","B","C"][entry.group];font-size:19px;color:Theme.c99512a;horizontal-alignment:center;}TouchArea{mouse-cursor:pointer;clicked=>{ClipboardBridge.group(entry.key);}}}
+                            IconButton {icon:52;label:"Ctrl + V";pressed=>{ClipboardBridge.paste-entry(entry.key);}}
                             IconButton {icon:30;label:entry.pinned ? @tr("Nuvra" => "Unpin") : @tr("Nuvra" => "Pin");  pressed => { ClipboardBridge.pin(entry.key); } }
                             IconButton {icon:14;label:@tr("Nuvra" => "Delete");  pressed => { root.confirming = false; ClipboardBridge.remove-entry(entry.key); } }
                             IconButton {icon:29;label:@tr("Nuvra" => "Copy"); pressed => { ClipboardBridge.copy-entry(entry.key); } }
@@ -155,11 +132,11 @@ export component ClipboardPage inherits Rectangle {
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            if !root.confirming && ClipboardBridge.count > 0: Action { label: @tr("Nuvra" => "Keep pins"); clicked => { ClipboardBridge.prune(); } }
-            if root.confirming: Action { label: @tr("Nuvra" => "Cancel"); quiet: true; clicked => { root.confirming = false; } }
+            if !root.confirming && ClipboardBridge.count > 0: Action { label: @tr("Nuvra" => "Keep pins"); pressed => { ClipboardBridge.prune(); } }
+            if root.confirming: Action { label: @tr("Nuvra" => "Cancel");  pressed => { root.confirming = false; } }
             if ClipboardBridge.count > 0: Action {
                 label: root.confirming ? @tr("Nuvra" => "Delete") : @tr("Nuvra" => "Clear");
-                clicked => {
+                pressed => {
                     if root.confirming { ClipboardBridge.clear-history(); }
                     root.confirming = !root.confirming;
                 }

@@ -426,3 +426,135 @@ msgstr "Woorden"
 msgctxt "Nuvra"
 msgid "lowercase"
 msgstr "kleine letters"
+
+msgctxt "Nuvra"
+msgid "System"
+msgstr "Systeem"
+
+msgctxt "Nuvra"
+msgid "Shortcuts"
+msgstr "Sneltoetsen"
+
+msgctxt "Nuvra"
+msgid "Always on top"
+msgstr "Altijd bovenaan"
+
+msgctxt "Nuvra"
+msgid "Launch at login"
+msgstr "Start bij aanmelden"
+
+msgctxt "Nuvra"
+msgid "Close to tray"
+msgstr "Sluit naar systeemvak"
+
+msgctxt "Nuvra"
+msgid "Remember window"
+msgstr "Venster onthouden"
+
+msgctxt "Nuvra"
+msgid "Snap mini window"
+msgstr "Minivenster vastzetten"
+
+msgctxt "Nuvra"
+msgid "Mini on file hover"
+msgstr "Verklein bij slepen"
+
+msgctxt "Nuvra"
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgctxt "Nuvra"
+msgid "Global shortcut"
+msgstr "Algemene sneltoets"
+
+msgctxt "Nuvra"
+msgid "Encrypted text history"
+msgstr "Versleutelde tekstgeschiedenis"
+
+msgctxt "Nuvra"
+msgid "Expire unpinned items"
+msgstr "Losse items laten verlopen"
+
+msgctxt "Nuvra"
+msgid "Ignore apps"
+msgstr "Apps negeren"
+
+msgctxt "Nuvra"
+msgid "Auto recovery"
+msgstr "Autoherstel"
+
+msgctxt "Nuvra"
+msgid "Crop"
+msgstr "Bijsnijden"
+
+msgctxt "Nuvra"
+msgid "Blur"
+msgstr "Vervagen"
+
+msgctxt "Nuvra"
+msgid "Pixelate"
+msgstr "Pixeleren"
+
+msgctxt "Nuvra"
+msgid "Redact"
+msgstr "Zwart maken"
+
+msgctxt "Nuvra"
+msgid "Compare"
+msgstr "Vergelijk"
+
+msgctxt "Nuvra"
+msgid "Batch"
+msgstr "Groep"
+
+msgctxt "Nuvra"
+msgid "Grid"
+msgstr "Raster"
+
+msgctxt "Nuvra"
+msgid "Snap"
+msgstr "Uitlijnen"
+
+msgctxt "Nuvra"
+msgid "Select"
+msgstr "Selecteer"
+
+msgctxt "Nuvra"
+msgid "Front"
+msgstr "Naar voren"
+
+msgctxt "Nuvra"
+msgid "Back"
+msgstr "Naar achter"
+
+msgctxt "Nuvra"
+msgid "Hold for original"
+msgstr "Houd vast voor origineel"
+
+msgctxt "Nuvra"
+msgid "Disable the shortcut before changing its keys."
+msgstr "Schakel de sneltoets uit voor wijziging."
+
+msgctxt "Nuvra"
+msgid "Turning this off deletes saved history."
+msgstr "Uitschakelen wist de opgeslagen geschiedenis."
+
+msgctxt "Nuvra"
+msgid "Unknown sources are skipped when filtering."
+msgstr "Het filter slaat onbekende bronnen over."
+
+msgctxt "Nuvra"
+msgid "Unencrypted local file every 15 s. Disabling deletes it."
+msgstr "Elke 15 s een onversleuteld lokaal bestand. Uitschakelen wist het."
+
+msgctxt "Nuvra"
+msgid "Get update"
+msgstr "Update installeren"
+
+msgctxt "Nuvra"
+msgid "No updates available"
+msgstr "Geen updates beschikbaar"
+
+msgctxt "Nuvra"
+msgid "Installed. Reopen Nuvra to use the new version."
+msgstr "Geïnstalleerd. Open Nuvra opnieuw."
