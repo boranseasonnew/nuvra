@@ -1,43 +1,41 @@
 <p align="center">
-  <img src="assets/nuvra.png" width="104" height="104" alt="Nuvra’s pixel fox perched on a lowercase n">
+  <img src="assets/nuvra.png" width="108" height="108" alt="Nuvra pixel fox">
 </p>
-
 <h1 align="center">Nuvra</h1>
-
+<p align="center"><strong>Copy. Sketch. Convert.</strong><br>
+A local desktop toolkit for your clipboard, sketches, images and text.</p>
 <p align="center">
-  A desktop browser project for people who like a quiet interface and a fast keyboard.<br>
-  Block trackers by default, see what a page tried to load, and make every shortcut your own.
+  <a href="#inside-nuvra">Features</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 
-<p align="center">
-  <strong>Planning</strong> &nbsp;·&nbsp; Windows x64 first &nbsp;·&nbsp; No builds yet
-</p>
+> **0.1.0 preview** · Rust + Slint · Windows first · Turkish interface
 
-<p align="center">
-  <a href="docs/ROADMAP.md">Roadmap</a> &nbsp; / &nbsp;
-  <a href="docs/ROADMAP.md#first-build">First build</a> &nbsp; / &nbsp;
-  <a href="docs/ROADMAP.md#release-checks">Release checks</a>
-</p>
+## Inside Nuvra
 
-## What we're designing
-
-Imagine opening a link, checking what was blocked, then jumping back to a tab you opened yesterday. That's the first workflow we want to get right.
-
-| When you want to… | Nuvra should let you… |
+| Workspace | What you can do |
 | --- | --- |
-| See who tried to track you | Open a site panel with blocked requests grouped by domain. |
-| Fix a page that won't load | Relax protection for that site and undo the exception in one click. |
-| Find a tab without reaching for the mouse | Open a command palette, type part of the title and press Enter. |
-| Share a shorter link | Copy a cleaned URL without changing the page you're on. |
+| **Pano** · Clipboard | Capture a snippet, search recent copies and pin the ones you want to keep during the session. |
+| **Tuval** · Canvas | Draw a quick diagram with a pen, arrows and shapes, undo a stroke and save a PNG. |
+| **Görsel** · Images | Preview an image, resize it proportionally and export a new PNG, JPEG or WebP file. |
+| **Metin** · Text | Format JSON, change Turkish letter case, tidy whitespace or remove common tracking parameters from a URL. |
 
-## Privacy defaults
+## Privacy
 
-Our targets are local browsing data, no required account and no usage telemetry. Each background connection should have a documented purpose. Security updates and filter updates need to stay visible to the user.
+Clipboard monitoring starts **off**. Manual capture works without turning on history. The app keeps its clipboard list in memory, including pinned entries. Closing Nuvra clears that list. Your system clipboard and operating system history are separate.
 
-We also want to reduce cross-site fingerprinting. We'll test how much information sites can link across visits and whether protections break everyday tasks like editing images or joining a call.
+Keep monitoring paused when copying passwords or private data. Filters cannot recognize every secret. No account or hosted processing service is required.
 
-## Where development starts
+## Build
 
-We're evaluating [Helium](https://github.com/imputnet/helium) and its [Windows build tools](https://github.com/imputnet/helium-windows) as a Chromium base. First we'll reproduce an unchanged build, then give Nuvra its own application identity and profile directory.
+Install stable Rust and the native build tools for your platform. Run these commands from the repository root.
 
-This repository currently contains the logo and development plan. There is no browser source or installer here yet.
+~~~sh
+cargo test --locked
+cargo run --release --locked
+~~~
+
+Windows x64 is the first test target. macOS and Linux builds still need native verification. See the [roadmap](docs/ROADMAP.md) for platform work and planned tools.
+
+## Türkçe
+
+Nuvra, kopyaladığın içerikleri düzenlemek, çizim yapmak ve dosyaları dönüştürmek için yerel çalışan bir masaüstü uygulaması. Pano takibi ilk açılışta kapalıdır. Geçmiş yalnızca uygulama açıkken bellekte tutulur.
