@@ -1,0 +1,75 @@
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+mod canvas;
+mod clipboard;
+mod stash;
+mod tools;
+slint::include_modules!();
+use slint::ComponentHandle;
+
+fn main() -> Result<(), slint::PlatformError> {
+    let window = AppWindow::new()?;
+    canvas::setup(&window);
+    clipboard::setup(&window);
+    tools::setup(&window);
+    stash::setup(&window);
+    #[cfg(debug_assertions)]
+    let _smoke = smoke_test(&window);
+    window.run()
+}
+
+#[cfg(debug_assertions)]
+fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
+    let dir = std::env::var_os("NUVRA_TEST_SNAPSHOTS")?;
+    let timer = slint::Timer::default();
+    let weak = window.as_weak();
+    timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_millis(750),
+        move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let page = ui.get_page();
+            let frame = ui.window().take_snapshot().unwrap();
+            let path = std::path::Path::new(&dir).join(format!("page{page}.png"));
+            image::save_buffer(
+                path,
+                frame.as_bytes(),
+                frame.width(),
+                frame.height(),
+                image::ColorType::Rgba8,
+            )
+            .unwrap();
+            if page == 1 {
+                let drawing = ui.global::<CanvasBridge>();
+                let ink = slint::Color::from_rgb_u8(57, 41, 35);
+                let accent = slint::Color::from_rgb_u8(213, 86, 69);
+                for (tool, x, y, a, b, color, size, label) in [
+                    (2, 0.10, 0.39, 0.36, 0.61, ink, 5.0, ""),
+                    (4, 0.40, 0.50, 0.60, 0.50, accent, 7.0, ""),
+                    (3, 0.64, 0.34, 0.90, 0.66, ink, 5.0, ""),
+                    (6, 0.16, 0.45, 0.16, 0.45, ink, 48.0, "Sketch"),
+                    (6, 0.71, 0.45, 0.71, 0.45, ink, 48.0, "Share"),
+                ] {
+                    drawing.set_lettering(label.into());
+                    drawing.invoke_draw(0, x, y, tool, color, size);
+                    drawing.invoke_draw(2, a, b, tool, color, size);
+                }
+            }
+            if page == 3 {
+                let tools = ui.global::<ToolsBridge>();
+                tools
+                    .set_source_text("https://example.org/ideas?utm_source=share&view=grid".into());
+                tools.invoke_transform(5);
+                assert_eq!(
+                    tools.get_result_text().as_str(),
+                    "https://example.org/ideas?view=grid"
+                );
+            }
+            if page == 6 {
+                slint::quit_event_loop().unwrap()
+            } else {
+                ui.set_page(page + 1)
+            }
+        },
+    );
+    Some(timer)
+}

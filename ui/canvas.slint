@@ -1,0 +1,166 @@
+import { LineEdit } from "std-widgets.slint";
+
+export global CanvasBridge {
+    in-out property <string> lettering;
+    in-out property <image> paper;
+    in-out property <bool> can-undo;
+    in-out property <bool> can-redo;
+    in-out property <string> notice;
+    callback draw(int, float, float, int, color, float);
+    callback action(int);
+}
+
+component Chip inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    in property <bool> available: true;
+    in property <bool> primary;
+    callback select();
+    height: 34px;
+    min-width: caption.preferred-width + 22px;
+    border-radius: 9px;
+    background: tap.pressed ? #e7ad84 : primary ? #392923 : active ? #f2b183 : tap.has-hover && available ? #f5ede6 : transparent;
+    opacity: available ? 1 : 0.38;
+    caption := Text {
+        text: root.label;
+        font-size: 13px;
+        font-weight: 600;
+        color: root.primary ? white : #392923;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    tap := TouchArea {
+        enabled: root.available;
+        mouse-cursor: pointer;
+        clicked => { root.select(); }
+    }
+}
+
+export component CanvasPage inherits Rectangle {
+    in-out property <string> status;
+    private property <int> tool: 0;
+    private property <color> ink: #392923;
+    private property <int> thickness: 5;
+    private property <int> text-size: 32;
+    background: #faf7f3;
+    VerticalLayout {
+        padding: 18px;
+        spacing: 12px;
+        HorizontalLayout {
+            height: 34px;
+            spacing: 4px;
+            Text {
+                text: "Canvas";
+                font-size: 23px;
+                font-weight: 700;
+                color: #392923;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Chip { label: "Undo"; available: CanvasBridge.can-undo; select => { CanvasBridge.action(0); } }
+            Chip { label: "Redo"; available: CanvasBridge.can-redo; select => { CanvasBridge.action(1); } }
+            Chip { label: "Clear"; available: CanvasBridge.can-undo; select => { CanvasBridge.action(2); } }
+            Chip { label: "Save PNG"; primary: true; select => { CanvasBridge.action(3); } }
+        }
+        Rectangle {
+            height: 50px;
+            background: white;
+            border-radius: 14px;
+            border-width: 1px;
+            border-color: #ece3da;
+            HorizontalLayout {
+                padding: 8px;
+                spacing: 3px;
+                for name[i] in ["Pen", "Line", "Rectangle", "Ellipse", "Arrow", "Eraser", "Text"]: Chip {
+                    label: name;
+                    active: root.tool == i;
+                    select => { root.tool = i; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                for swatch in [#392923, #d55645, #ed9142, #ebc039, #35806c, #477ac4, #955bb4, #d85e92]: Rectangle {
+                    width: 29px;
+                    height: 29px;
+                    border-radius: 15px;
+                    border-width: 2px;
+                    border-color: root.ink == swatch ? swatch : hover.has-hover ? #e9ddd3 : transparent;
+                    Rectangle {
+                        width: 21px;
+                        height: 21px;
+                        border-radius: 11px;
+                        background: swatch;
+                    }
+                    hover := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.ink = swatch;
+                            if root.tool == 5 { root.tool = 0; }
+                        }
+                    }
+                }
+            }
+        }
+        if root.tool == 6: HorizontalLayout {
+            height: 36px;
+            LineEdit {
+                text <=> CanvasBridge.lettering;
+                placeholder-text: "Type here, then click the canvas to place your text";
+            }
+        }
+        board := Rectangle { min-height: 180px; preferred-height: 360px; min-width: 320px; preferred-width: 640px;
+            vertical-stretch: 1;
+            background: #f0e9e2;
+            border-radius: 14px;
+            paper := Rectangle {
+                width: min(board.width - 28px, (board.height - 28px) * 16 / 9);
+                height: self.width * 9 / 16;
+                background: white;
+                drop-shadow-color: #3929231a;
+                drop-shadow-blur: 12px;
+                drop-shadow-offset-y: 3px;
+                Image { x: 0px; y: 0px;
+                    width: 100%;
+                    height: 100%;
+                    source: CanvasBridge.paper;
+                    image-fit: fill;
+                }
+                pad := TouchArea {
+                    mouse-cursor: crosshair;
+                    function send(phase: int) {
+                        CanvasBridge.draw(phase, self.mouse-x / self.width, self.mouse-y / self.height,
+                            root.tool, root.ink, root.tool == 6 ? root.text-size : root.thickness);
+                    }
+                    pointer-event(e) => {
+                        if e.button == PointerEventButton.left {
+                            if e.kind == PointerEventKind.down { self.send(0); }
+                            if e.kind == PointerEventKind.up { self.send(2); }
+                        }
+                        if e.kind == PointerEventKind.cancel { self.send(3); }
+                    }
+                    moved => { if self.pressed { self.send(1); } }
+                }
+            }
+        }
+        HorizontalLayout {
+            height: 34px;
+            spacing: 4px;
+            Text { text: root.tool == 6 ? "Size" : "Width"; color: #715e52; font-size: 13px; vertical-alignment: center; }
+            for size in (root.tool == 6 ? [16, 24, 32, 48, 72] : [2, 5, 10, 20, 40]): Chip {
+                label: size + " px";
+                active: (root.tool == 6 ? root.text-size : root.thickness) == size;
+                select => {
+                    if root.tool == 6 { root.text-size = size; }
+                    else { root.thickness = size; }
+                }
+            }
+            Text {
+                horizontal-stretch: 1;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+                font-size: 12px;
+                color: #715e52;
+                overflow: elide;
+                text: CanvasBridge.notice == "" ? "1280 × 720  ·  Save as PNG before closing" : CanvasBridge.notice;
+            }
+        }
+    }
+}

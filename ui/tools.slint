@@ -1,0 +1,190 @@
+import { LineEdit, TextEdit } from "std-widgets.slint";
+
+export global ToolsBridge {
+    in-out property <image> preview;
+    in-out property <string> filename;
+    in-out property <string> dimensions;
+    in-out property <string> pixels;
+    in-out property <string> target-height;
+    in-out property <int> kind;
+    in-out property <bool> busy;
+    in-out property <string> source-text;
+    in-out property <string> result-text;
+    in-out property <string> stats;
+    in-out property <string> image-note;
+    in-out property <string> text-note;
+    callback pick();
+    callback resize-info(string);
+    callback save();
+    callback transform(int);
+    callback count(string);
+    callback copy-result();
+}
+
+export component Action inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    in property <bool> available: true;
+    callback pressed();
+    height: 40px;
+    min-width: caption.preferred-width + 18px;
+    horizontal-stretch: 1;
+    border-radius: 10px;
+    background: !available ? #eee9e5 : area.pressed ? #e4a477 : active ? #f2b183 : area.has-hover ? #ffe7d5 : #fffdfb;
+    border-width: 1px;
+    border-color: active && available ? #e7a376 : #e7ded6;
+    caption := Text {
+        text: root.label;
+        font-size: 13px;
+        font-weight: 600;
+        color: root.available ? #392923 : #978780;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    area := TouchArea {
+        enabled: root.available;
+        mouse-cursor: pointer;
+        clicked => { root.pressed(); }
+    }
+}
+
+component Label inherits Text {
+    color: #79665d;
+    font-size: 14px;
+    overflow: elide;
+}
+
+component Panel inherits Rectangle {
+    background: #fffdfb;
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: #e9e0d8;
+}
+
+export component ToolsPage inherits Rectangle {
+    in property <int> mode;
+    in-out property <string> status: mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
+    background: #faf7f3;
+    VerticalLayout {
+        padding: 24px;
+        spacing: 16px;
+        HorizontalLayout {
+            spacing: 12px;
+            Text {
+                text: root.mode == 0 ? "Image converter" : "Text tools";
+                font-size: 26px;
+                font-weight: 700;
+                color: #392923;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Label { text: "Processed on this device"; vertical-alignment: center; }
+        }
+        if root.mode == 0 : HorizontalLayout {
+            spacing: 16px;
+            Panel {
+                horizontal-stretch: 1;
+                background: #f3ede7;
+                if ToolsBridge.filename != "" : Image {
+                    x: 16px;
+                    y: 16px;
+                    width: parent.width - 32px;
+                    height: parent.height - 32px;
+                    source: ToolsBridge.preview;
+                    image-fit: contain;
+                }
+                if ToolsBridge.filename == "" : VerticalLayout {
+                    alignment: center;
+                    spacing: 10px;
+                    Text { text: "Choose an image to get started"; font-size: 19px; font-weight: 600; color: #392923; horizontal-alignment: center; }
+                    Label { text: "PNG   ·   JPG   ·   WebP"; horizontal-alignment: center; }
+                }
+                if ToolsBridge.filename == "" : TouchArea { enabled: !ToolsBridge.busy; mouse-cursor: pointer; clicked => { ToolsBridge.pick(); } }
+            }
+            Panel {
+                width: 288px;
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 10px;
+                    Action { label: ToolsBridge.filename == "" ? "Open image" : "Choose another image"; available: !ToolsBridge.busy; active: ToolsBridge.filename == ""; pressed => { ToolsBridge.pick(); } }
+                    Label { text: ToolsBridge.filename; color: #392923; font-weight: 600; }
+                    Label { text: ToolsBridge.dimensions; }
+                    Rectangle { height: 1px; background: #ede3db; }
+                    Label { text: "Width (px)"; }
+                    LineEdit {
+                        text <=> ToolsBridge.pixels;
+                        enabled: !ToolsBridge.busy && ToolsBridge.filename != "";
+                        input-type: number;
+                        edited(value) => { ToolsBridge.resize-info(value); }
+                    }
+                    Label { text: ToolsBridge.target-height == "" ? "Aspect ratio is locked" : "Height  ·  " + ToolsBridge.target-height + " px"; }
+                    Label { text: "Output format"; }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        for fmt[idx] in ["PNG", "JPG", "WebP"] : Action {
+                            label: fmt;
+                            active: ToolsBridge.kind == idx;
+                            available: !ToolsBridge.busy;
+                            pressed => { ToolsBridge.kind = idx; }
+                        }
+                    }
+                    Label { text: ToolsBridge.kind == 1 ? "Transparent areas turn white." : "Transparency is preserved."; }
+                    Rectangle { vertical-stretch: 1; }
+                    Action { label: ToolsBridge.busy ? "Working…" : "Save a copy"; active: true; available: !ToolsBridge.busy && ToolsBridge.target-height != ""; pressed => { ToolsBridge.save(); } }
+                }
+            }
+        }
+        if root.mode == 1 : VerticalLayout {
+            spacing: 14px;
+            HorizontalLayout {
+                spacing: 6px;
+                for op[idx] in ["Format JSON", "Minify JSON", "UPPERCASE", "lowercase", "Fix spacing", "Clean URL"] : Action {
+                    label: op;
+                    available: ToolsBridge.source-text != "";
+                    pressed => { ToolsBridge.transform(idx); }
+                }
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                for op[idx] in ["Base64 encode", "Base64 decode", "Unique lines", "Sort lines"] : Action {
+                    label: op;
+                    available: ToolsBridge.source-text != "";
+                    pressed => { ToolsBridge.transform(idx + 6); }
+                }
+            }
+            HorizontalLayout {
+                spacing: 14px;
+                Panel {
+                    horizontal-stretch: 1;
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 12px;
+                        Label { text: "Paste text here"; color: #392923; font-weight: 600; }
+                        TextEdit {
+                            text <=> ToolsBridge.source-text;
+                            wrap: word-wrap;
+                            edited(value) => { ToolsBridge.count(value); }
+                        }
+                        Label { text: ToolsBridge.stats; }
+                        Action { label: "Clear"; pressed => { ToolsBridge.source-text = ""; ToolsBridge.count(""); } }
+                    }
+                }
+                Panel {
+                    horizontal-stretch: 1;
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 12px;
+                        Label { text: "Result"; color: #392923; font-weight: 600; }
+                        TextEdit { text: ToolsBridge.result-text; read-only: true; wrap: word-wrap; }
+                        Label { text: ToolsBridge.result-text != "" ? "Select text or copy the entire result." : "Choose an action above."; }
+                        Action { label: "Copy result"; active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
+                    }
+                }
+            }
+        }
+        Label {
+            height: 24px;
+            text: root.mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
+        }
+    }
+}
