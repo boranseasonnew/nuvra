@@ -634,3 +634,11 @@ msgstr "窗口"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "自动隐藏"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "搜索工具"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "使用结果"

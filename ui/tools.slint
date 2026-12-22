@@ -29,6 +29,7 @@ export global ToolsBridge {
     in-out property <bool> busy;
     in-out property <string> source-text;
     in-out property <string> result-text;
+    in-out property <int> result-length;
     in-out property <string> stats;
     in-out property <string> image-note;
     in-out property <string> text-note;
@@ -41,9 +42,25 @@ export global ToolsBridge {
  in-out property <string> qr-note;
  in-out property <image> qr-preview;
  callback qr(bool);
+ callback copy-qr();
     callback resize-info(string);
     callback save();
     callback transform(int);
+    in-out property <string> previous;
+    public function apply-result() {
+        if self.result-text!="" {
+            self.previous=self.source-text;
+            self.source-text=self.result-text;
+            self.count(self.source-text);
+        }
+    }
+    public function restore-text() {
+        if self.previous!="" {
+            self.source-text=self.previous;
+            self.previous="";
+            self.count(self.source-text);
+        }
+    }
     callback count(string);
     callback copy-result();
 }
@@ -93,6 +110,7 @@ component Panel inherits Rectangle {
 }
 
 export component ToolsPage inherits Rectangle {
+    in property <bool> windows;
     in property <int> mode; private property <image> empty;
     in-out property <string> status: mode == 0 ? ToolsBridge.image-note : ToolsBridge.text-note;
     background: Theme.cfaf7f3;
@@ -112,8 +130,8 @@ export component ToolsPage inherits Rectangle {
             if root.mode==0:HorizontalLayout {spacing:8px;height:40px;
                 IconButton {icon:12;label:@tr("Nuvra" => "Undo");available:ToolsBridge.undoable && !ToolsBridge.busy;pressed=>{ToolsBridge.adjust(11);}}
                 IconButton {icon:13;label:@tr("Nuvra" => "Redo");available:ToolsBridge.redoable && !ToolsBridge.busy;pressed=>{ToolsBridge.adjust(12);}}
-                Rectangle {width:162px;ComboBox {width:100%;model:[@tr("Nuvra" => "Capture"),@tr("Nuvra" => "All")+" · 1 + 2",@tr("Nuvra" => "Window")];current-index:ToolsBridge.capture-mode;selected(v)=>{ToolsBridge.capture-mode=self.current-index;}}}
-                Rectangle {width:90px;ComboBox {width:100%;model:["0 s","3 s","5 s","10 s"];current-index:ToolsBridge.delay;selected(v)=>{ToolsBridge.delay=self.current-index;}}}
+                if root.windows:Rectangle {width:162px;ComboBox {width:100%;model:[@tr("Nuvra" => "Capture"),@tr("Nuvra" => "All")+" · 1 + 2",@tr("Nuvra" => "Window")];current-index:ToolsBridge.capture-mode;selected(v)=>{ToolsBridge.capture-mode=self.current-index;}}}
+                if root.windows:Rectangle {width:90px;ComboBox {width:100%;model:["0 s","3 s","5 s","10 s"];current-index:ToolsBridge.delay;selected(v)=>{ToolsBridge.delay=self.current-index;}}}
                 Rectangle {width:128px;LineEdit {width:100%;placeholder-text:@tr("Nuvra" => "Batch")+" · px";input-type:number;text <=> ToolsBridge.batch-width;}}
                 if ToolsBridge.kind==1:Rectangle {width:96px;LineEdit {width:100%;input-type:number;placeholder-text:"KB";text <=> ToolsBridge.target-kb;edited(v)=>{ToolsBridge.compare=false;}}}
             }
@@ -123,8 +141,11 @@ export component ToolsPage inherits Rectangle {
  Panel { horizontal-stretch: 1; VerticalLayout { padding:24px; spacing:16px;
  Label { text:@tr("Nuvra" => "Text")+" / URL"; }
  TextEdit {text <=> ToolsBridge.qr-text; wrap:word-wrap; edited(s)=>{ToolsBridge.qr-preview=empty; ToolsBridge.qr-note="";} }
- Action {label:@tr("Nuvra" => "Generate QR"); active:true; pressed=>{ToolsBridge.qr(false);}}
- Action {label:@tr("Nuvra" => "Save PNG"); pressed=>{ToolsBridge.qr(true);}}
+ Action {label:@tr("Nuvra" => "Generate QR");available:ToolsBridge.qr-text!="";active:true; pressed=>{ToolsBridge.qr(false);}}
+ HorizontalLayout {spacing:10px;
+    Action {label:@tr("Nuvra" => "Copy");available:ToolsBridge.qr-preview.width>0;pressed=>{ToolsBridge.copy-qr();}}
+    Action {label:@tr("Nuvra" => "Save PNG");available:ToolsBridge.qr-text!="";pressed=>{ToolsBridge.qr(true);}}
+ }
  Label {text:@tr("Nuvra" => "Images")+"  →  "+@tr("Nuvra" => "Read QR");}
  }}
  Panel { horizontal-stretch:1; Image {source:ToolsBridge.qr-preview; x:24px; y:24px; width:parent.width - 48px; height:parent.height - 48px; image-fit:contain;} }
@@ -132,9 +153,10 @@ export component ToolsPage inherits Rectangle {
  if root.mode == 0 : HorizontalLayout {
  spacing:8px;
  Action {label:@tr("Nuvra" => "Paste image"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.pick(true);}}
- Action {label:@tr("Nuvra" => "Capture"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.snip();}}
- Rectangle {width:115px;ComboBox {width:100%;model:["Auto","en-US","tr-TR","fr-FR","de-DE","es-ES","it-IT","pt-BR","nl-NL","pl-PL","uk-UA","ru-RU","cs-CZ","sv-SE","id-ID","ar-SA","hi-IN","ja-JP","ko-KR","zh-CN","zh-TW","vi-VN","th-TH"];current-value:ToolsBridge.recognition;selected(v)=>{ToolsBridge.recognition=v;}}}
- for name[i] in [@tr("Nuvra" => "Extract text"),@tr("Nuvra" => "Read QR"),@tr("Nuvra" => "Add to canvas")]: Action {label:name; available:!ToolsBridge.busy && ToolsBridge.filename!=""; pressed=>{ToolsBridge.scan(i);}}
+ if root.windows:Action {label:@tr("Nuvra" => "Capture"); available:!ToolsBridge.busy; pressed=>{ToolsBridge.snip();}}
+ if root.windows:Rectangle {width:115px;ComboBox {width:100%;model:["Auto","en-US","tr-TR","fr-FR","de-DE","es-ES","it-IT","pt-BR","nl-NL","pl-PL","uk-UA","ru-RU","cs-CZ","sv-SE","id-ID","ar-SA","hi-IN","ja-JP","ko-KR","zh-CN","zh-TW","vi-VN","th-TH"];current-value:ToolsBridge.recognition;selected(v)=>{ToolsBridge.recognition=v;}}}
+ if root.windows:Action {label:@tr("Nuvra" => "Extract text");available:!ToolsBridge.busy && ToolsBridge.filename!="";pressed=>{ToolsBridge.scan(0);}}
+ for name[i] in [@tr("Nuvra" => "Read QR"),@tr("Nuvra" => "Add to canvas")]: Action {label:name; available:!ToolsBridge.busy && ToolsBridge.filename!=""; pressed=>{ToolsBridge.scan(i+1);}}
  }
  if root.mode == 0 : HorizontalLayout {
             spacing: 16px;
@@ -267,10 +289,13 @@ export component ToolsPage inherits Rectangle {
                         TextEdit {
                             text <=> ToolsBridge.source-text;
                             wrap: word-wrap;
-                            edited(value) => { ToolsBridge.count(value); }
+                            edited(value) => { ToolsBridge.previous=""; ToolsBridge.count(value); }
                         }
                         Label { text: Theme.status(ToolsBridge.stats); }
-                        Action { label: @tr("Nuvra" => "Clear"); pressed => { ToolsBridge.source-text = ""; ToolsBridge.result-text = ""; ToolsBridge.count(""); ToolsBridge.text-note = ""; } }
+                        HorizontalLayout {spacing:8px;
+                            IconButton {icon:12;label:@tr("Nuvra" => "Undo");available:ToolsBridge.previous!="";pressed=>{ToolsBridge.restore-text();}}
+                            Action { label: @tr("Nuvra" => "Clear"); available:ToolsBridge.source-text!="";pressed => { ToolsBridge.previous=ToolsBridge.source-text;ToolsBridge.source-text = ""; ToolsBridge.count(""); } }
+                        }
                     }
                 }
                 Panel {
@@ -280,8 +305,11 @@ export component ToolsPage inherits Rectangle {
                         spacing: 12px;
                         Label { text: @tr("Nuvra" => "Result"); color: Theme.c392923; font-weight: 600; }
                         TextEdit { text: ToolsBridge.result-text; read-only: true; wrap: word-wrap; }
-                        Label { text: ToolsBridge.result-text != "" ? "✓" : ""; }
+                        Label { text: ToolsBridge.result-text != "" ? Theme.terms[9]+"  "+ToolsBridge.result-length : ""; }
+                        HorizontalLayout {spacing:8px;
+                        Action {label:@tr("Nuvra" => "Use result");available:ToolsBridge.result-text!="";pressed=>{ToolsBridge.apply-result();}}
                         Action { label: @tr("Nuvra" => "Copy"); active: true; available: ToolsBridge.result-text != ""; pressed => { ToolsBridge.copy-result(); } }
+                        }
                     }
                 }
             }

@@ -24,6 +24,12 @@ Drag a file over Nuvra to open the fox folder. Move away to cancel. When a new f
 
 ## Find your tools
 
+Press **Ctrl + P** or click the magnifying glass to search workspaces, settings and actions. Try “JSON”, “theme” or “QR”. Move with the arrow keys, press Enter to choose or Esc to cancel. Search runs locally on tool labels and aliases. It never scans your clipboard or documents.
+
+![Search tools](docs/media/finder.png)
+
+In **Text**, choose **Use result** to run another transformation on the output. Undo restores the previous input after applying a result or clearing the editor. In **QR**, generate a code and choose **Copy** to put the image on the clipboard.
+
 Hover over a toolbar icon for its name and shortcut. The gear opens Settings. The fox changes expression and shows a short action badge as you work. The animation switch also controls the fox.
 
 ![Fox action previews](docs/media/fox.gif)
@@ -103,4 +109,4 @@ cargo test --locked
 cargo run --release --locked
 ~~~
 
-Windows x64 is the first test target. macOS and Linux builds still need native verification. See the [roadmap](docs/ROADMAP.md) for platform work and planned tools.
+Windows x64 is the packaged release target. [Desktop checks](https://github.com/boranseasonnew/nuvra/actions/workflows/check.yml) builds and tests the development source on Ubuntu and macOS (Apple Silicon and Intel) for branch pushes and pull requests. The UI checks use sample data and save screen captures for seven days. Manual runs also cover Windows x64 and ARM64. Native capture, OCR, tray integration, global shortcuts and signed updates are Windows features. See the [roadmap](docs/ROADMAP.md) for platform work and planned tools.

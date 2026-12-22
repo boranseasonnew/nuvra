@@ -2,7 +2,7 @@ name: Desktop checks
 
 on:
   push:
-    branches: [main, 'dev/**']
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-latest","windows-latest","windows-11-arm"]' || '["ubuntu-24.04","macos-latest"]') }}
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-latest","macos-15-intel","windows-latest","windows-11-arm"]' || '["ubuntu-24.04","macos-latest","macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -45,7 +45,8 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             target
-          key: nuvra-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', '.github/workflows/check.yml') }}
+          key: nuvra-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml') }}
+          restore-keys: nuvra-${{ runner.os }}-${{ runner.arch }}-
       - name: Build
         run: cargo +${{ env.TOOLCHAIN }} build --locked
       - name: Test
@@ -63,13 +64,13 @@ jobs:
           else
             ./target/debug/nuvra
           fi
-          for screen in page{0..9} section{0..5}; do
+          for screen in page{0..9} section{0..5} finder; do
             test -s "$NUVRA_TEST_SNAPSHOTS/$screen.png"
           done
       - uses: actions/upload-artifact@v4
         if: always() && runner.os != 'Windows'
         with:
-          name: screens-${{ runner.os }}
+          name: screens-${{ runner.os }}-${{ runner.arch }}
           path: ${{ runner.temp }}/nuvra-screens/*.png
           if-no-files-found: ignore
           retention-days: 7

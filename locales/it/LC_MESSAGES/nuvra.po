@@ -634,3 +634,11 @@ msgstr "Finestra"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Nascondi"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Cerca strumenti"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Usa risultato"

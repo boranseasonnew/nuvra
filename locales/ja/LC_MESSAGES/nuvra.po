@@ -634,3 +634,11 @@ msgstr "ウィンドウ"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "自動的に隠す"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "ツールを検索"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "結果を使う"

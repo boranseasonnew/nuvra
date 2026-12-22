@@ -2,6 +2,7 @@
 mod canvas;
 mod clipboard;
 mod desktop;
+mod finder;
 mod media;
 mod motion;
 #[cfg(windows)]
@@ -26,7 +27,11 @@ fn main() -> Result<(), slint::PlatformError> {
     #[cfg(windows)]
     let path = std::env::current_exe().ok();
     let window = AppWindow::new()?;
+    // On X11 the process must retain ownership after a copy operation.
+    #[cfg(target_os = "linux")]
+    let _clipboard_owner = arboard::Clipboard::new().ok();
     window.set_version(env!("CARGO_PKG_VERSION").into());
+    finder::setup(&window);
     status::setup(&window);
     let flush_canvas = canvas::setup(&window);
 
@@ -81,7 +86,11 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
             let Some(ui) = weak.upgrade() else { return };
             let page = ui.get_page();
             let frame = ui.window().take_snapshot().unwrap();
-            let path = std::path::Path::new(&dir).join(format!("page{page}.png"));
+            let path = std::path::Path::new(&dir).join(if ui.get_searching() {
+                "finder.png".to_string()
+            } else {
+                format!("page{page}.png")
+            });
             image::save_buffer(
                 path,
                 frame.as_bytes(),
@@ -150,6 +159,14 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 t.set_preview(logo);
             }
             if page == 4 {
+                let t = ui.global::<ToolsBridge>();
+                let original = t.get_source_text();
+                let cleaned = t.get_result_text();
+                t.invoke_apply_result();
+                assert_eq!(t.get_source_text(), cleaned);
+                assert!(t.get_result_text().is_empty());
+                t.invoke_restore_text();
+                assert_eq!(t.get_source_text(), original);
                 let motion = ui.get_motion();
                 ui.set_motion(false);
                 ui.invoke_dropped("assets/nuvra.png".into());
@@ -162,6 +179,7 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 let tools = ui.global::<ToolsBridge>();
                 tools
                     .set_source_text("https://example.org/ideas?utm_source=share&view=grid".into());
+                tools.invoke_count(tools.get_source_text());
                 tools.invoke_transform(5);
                 assert_eq!(
                     tools.get_result_text().as_str(),
@@ -201,6 +219,13 @@ fn smoke_test(window: &AppWindow) -> Option<slint::Timer> {
                 ui.set_quick(true);
             }
             if page == 9 {
+                if !ui.get_searching() {
+                    ui.invoke_show_finder();
+                    return;
+                }
+                ui.invoke_run_command(13);
+                assert_eq!((ui.get_page(), ui.get_section()), (7, 2));
+                assert!(!ui.get_searching());
                 std::fs::write(
                     std::path::Path::new(&dir).join("desktop-check.txt"),
                     format!(

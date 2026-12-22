@@ -76,6 +76,7 @@ component Fox inherits Rectangle {
 }
 
 component Shortcut inherits Rectangle {
+    in property <bool> alternative;
     in property <string> label;
 
     in property <int> idx;
@@ -91,7 +92,7 @@ component Shortcut inherits Rectangle {
             Rectangle {
                 width: 48px; height: 48px; border-radius: 16px;
                 background: Theme.dark ? #3b3839 : [#ffe2cc,#d7f1e8,#ece6ff,#fff0c7][root.idx];
-                Glyph { idx: [6,7,8,2][root.idx]; }
+                Glyph { idx: root.alternative ? [3,7,4,2][root.idx] : [6,7,8,2][root.idx]; }
             }
             Rectangle {horizontal-stretch: 1;}
             Path {width: 14px; height: 14px; commands: "M3 17L17 3M5 3H17V15";viewbox-width:20;viewbox-height:20;stroke:Theme.c715d52;stroke-width:1.6px;}
@@ -137,7 +138,7 @@ export component AppWindow inherits Window {
     in-out property <bool> clear-disk;
     in-out property <bool> clips-only;
     in-out property <int> section;
-    property <[string]> categories:[@tr("Nuvra" => "Appearance"),"Windows",@tr("Nuvra" => "Shortcuts"),@tr("Nuvra" => "Clipboard"),@tr("Nuvra" => "Canvas"),"Nuvra"];
+    property <[string]> categories:[@tr("Nuvra" => "Appearance"),root.platform,@tr("Nuvra" => "Shortcuts"),@tr("Nuvra" => "Clipboard"),@tr("Nuvra" => "Canvas"),"Nuvra"];
     in-out property <bool> startup;
     in-out property <bool> close-tray;
     in-out property <bool> follow-theme;
@@ -173,8 +174,8 @@ export component AppWindow inherits Window {
     in-out property <float> beat <=> Theme.beat;
     changed page => {root.menu=false;if ClipboardBridge.inspected>0 {ClipboardBridge.inspect(0);}Theme.tip="";root.motion-event(10 + [0,1,2,3,4,5,0,9,7,0][root.page]);}
     property <bool> selecting:ToolsBridge.capturing;
-    changed selecting => {if root.selecting {keys.focus();}}
-    changed compact => {root.motion-event(20);}
+    changed selecting => {if root.selecting {root.searching=false;keys.focus();}}
+    changed compact => {root.searching=false;root.motion-event(20);}
     in-out property <bool> motion <=> Theme.motion;
     in-out property <bool> compact;
     in-out property <float> lift;
@@ -188,6 +189,8 @@ export component AppWindow inherits Window {
     in-out property <bool> dark <=> Theme.dark;
     in-out property <bool> hotkey;
     in-out property <bool> tray;
+    in-out property <string> platform;
+    in-out property <bool> windows;
     in-out property <bool> desktop;
     in-out property <string> pref-note;
     callback toggle-hotkey(); in-out property <int> shortcut;
@@ -195,7 +198,7 @@ export component AppWindow inherits Window {
     callback hide-to-tray();
     callback dropped(string);
     public function clip-popup() {root.page=1;root.clips-only=true;ClipboardBridge.filter-index=0;ClipboardBridge.refresh();if !root.compact {root.toggle-compact();}keys.focus();}
-    public function activate() {if root.compact {root.toggle-compact();}root.quick = true; keys.focus();}
+    public function activate() {root.searching=false;if root.compact {root.toggle-compact();}root.quick = true; keys.focus();}
     changed width => {Theme.screen=root.width;}
     init => {Theme.screen=root.width; Palette.color-scheme = root.dark ? ColorScheme.dark : ColorScheme.light; }
     changed dark => { Palette.color-scheme = root.dark ? ColorScheme.dark : ColorScheme.light; }
@@ -214,6 +217,34 @@ export component AppWindow inherits Window {
     in-out property <string> feedback: "0 / 256";
     callback stash(int); callback drag-files(int);
     in-out property <bool> quick: false;
+    in-out property <bool> searching;
+    in-out property <string> query;
+    in-out property <int> cursor;
+    pure callback find-commands([string],string,bool)->[int];
+    property <string> settings-label:@tr("Nuvra" => "Settings");
+    property <[string]> commands:[
+        names[1],names[2],names[3],names[4],names[5],@tr("Nuvra" => "QR code"),settings-label,names[0],
+        @tr("Nuvra" => "Open image"),@tr("Nuvra" => "Paste image"),@tr("Nuvra" => "Choose files"),
+        @tr("Nuvra" => "Add from clipboard"),categories[0],categories[2],settings-label+"  /  "+categories[3],
+        settings-label+"  /  "+categories[4],@tr("Nuvra" => "Mini window"),@tr("Nuvra" => "Capture")];
+    property <[int]> results:root.searching ? root.find-commands(root.commands,root.query,root.windows) : [];
+    property <int> first-visible:max(0, min(root.cursor - 3,root.results.length - 7));
+    public function show-finder() {
+        if root.compact || root.first-run || root.selecting {return;}
+        root.menu=false;root.quick=false;root.query="";root.cursor=0;root.searching=true;
+    }
+    function dismiss() {root.searching=false;keys.focus();}
+    public function run-command(id:int) {
+        if id<0 || id>=root.commands.length {return;}
+        root.dismiss();
+        if id<=7 {root.page=[1,2,3,4,5,8,7,0][id];return;}
+        if id==8 || id==9 {root.page=3;if !ToolsBridge.busy {ToolsBridge.pick(id==9);}return;}
+        if id==10 {root.page=5;root.stash(-1);return;}
+        if id==11 {root.page=1;ClipboardBridge.capture();return;}
+        if id<=15 {root.page=7;root.section=[0,2,3,4][id - 12];return;}
+        if id==16 {root.toggle-compact();return;}
+        root.page=3;ToolsBridge.snip();
+    }
     forward-focus: keys;
     keys := FocusScope {
         key-pressed(ev) => {
@@ -223,6 +254,8 @@ export component AppWindow inherits Window {
             if ToolsBridge.capturing {if ev.text==Key.Escape {ToolsBridge.finish-snip(false);} return accept;}
             if root.compact { if ev.text == Key.Escape {root.toggle-compact();return accept;} return reject; }
             if ev.text == Key.Escape && root.quick { root.quick = false; return accept; }
+            if ev.modifiers.control && (ev.text=="p" || ev.text=="P") {root.show-finder();return accept;}
+            if root.searching {if ev.text==Key.Escape {root.dismiss();}return accept;}
             if ev.modifiers.control && ev.modifiers.shift && (ev.text=="v" || ev.text=="V") {root.clip-popup();return accept;}
             if ev.modifiers.control && (ev.text == "k" || ev.text == "K") {root.quick = !root.quick; return accept;}
             if ev.modifiers.control && !ev.modifiers.shift && !ev.modifiers.alt {
@@ -286,10 +319,13 @@ export component AppWindow inherits Window {
             }
             HorizontalLayout {padding-left:26px;padding-right:18px;spacing:5px;
             Rectangle {
-                width: 158px;
+                width: 148px;
                 Fox {x:0px;}
                 Text {x:66px;text:"Nuvra";font-weight:800;font-family:Theme.heading;font-size:23px;color:Theme.c392923;}
                 TouchArea {mouse-cursor:pointer;clicked=>{root.page=6;}}
+            }
+            Rectangle {width:44px;
+                IconButton {icon:58;side:44px;label:@tr("Nuvra" => "Search tools")+"   Ctrl+P";pressed=>{root.show-finder();}}
             }
             Rectangle {horizontal-stretch:1;}
             Rectangle {
@@ -343,13 +379,21 @@ export component AppWindow inherits Window {
                 }
                 HorizontalLayout {
                     Text {text:@tr("Nuvra" => "Quick tools");font-family:Theme.heading;font-size:21px;font-weight:700;color:Theme.c392923;horizontal-stretch:1;}
-                    Text {text:" ";color:Theme.c226548;font-size:13px;font-weight:600;}
+                    Rectangle {width:232px;height:40px;border-radius:12px;background:find-hit.has-hover ? Theme.ceee9e5 : Theme.cfffdfb;
+                        border-width:1px;border-color:Theme.ceae2da;
+                        Glyph {idx:58;x:12px;ink:Theme.c715d52;}
+                        Text {x:42px;width:122px;text:@tr("Nuvra" => "Search tools");overflow:elide;color:Theme.c715d52;font-size:14px;}
+                        Text {x:parent.width - 60px;text:"Ctrl + P";font-size:12px;font-weight:600;color:Theme.c715d52;}
+                        accessible-role:button;accessible-label:@tr("Nuvra" => "Search tools");accessible-action-default=>{root.show-finder();}
+                        find-hit:=TouchArea {mouse-cursor:pointer;clicked=>{root.show-finder();}}
+                    }
                 }
                 HorizontalLayout {
                     min-height:130px;max-height:148px;vertical-stretch:1;spacing:16px;
                     for title[i] in [@tr("Nuvra" => "Capture"),@tr("Nuvra" => "QR code"),@tr("Nuvra" => "Extract text"),@tr("Nuvra" => "Canvas")]: Shortcut {
-                        idx:i;label:title;
-                        pick=>{if i==0 {ToolsBridge.snip();} else if i==1 {root.page=8;} else if i==2 {root.page=3;if !ToolsBridge.busy && ToolsBridge.filename=="" {ToolsBridge.pick(false);}} else {root.page=2;}}
+                        idx:i;alternative:!root.windows;
+                        label:!root.windows && i==0 ? @tr("Nuvra" => "Open image") : !root.windows && i==2 ? @tr("Nuvra" => "Text") : title;
+                        pick=>{if !root.windows && i==0 {root.run-command(8);}else if !root.windows && i==2 {root.page=4;}else if i==0 {ToolsBridge.snip();} else if i==1 {root.page=8;} else if i==2 {root.page=3;if !ToolsBridge.busy && ToolsBridge.filename=="" {ToolsBridge.pick(false);}} else {root.page=2;}}
                     }
                 }
                 HorizontalLayout { height:28px;spacing:10px;
@@ -365,7 +409,7 @@ export component AppWindow inherits Window {
             if root.page==8: ToolsPage {mode:2;}
             if root.page == 1: ClipboardPage {limit:[20,40,100,200][root.capacity];}
             if root.page == 2: CanvasPage {}
-            if root.page == 3 || root.page == 4: ToolsPage { mode: root.page - 3; }
+            if root.page == 3 || root.page == 4: ToolsPage {windows:root.windows; mode: root.page - 3; }
             if root.page == 7: HorizontalLayout {
                 padding-left:36px;padding-right:36px;padding-bottom:32px;padding-top:18px;spacing:36px;
                 VerticalLayout {width:248px;spacing:5px;
@@ -411,20 +455,21 @@ export component AppWindow inherits Window {
                     }
                     if root.section==1:Rectangle {height:body1.preferred-height;border-radius:18px;background:Theme.cfffdfb;border-width:1px;border-color:Theme.ceae2da;
                         body1:=VerticalLayout {padding:22px;spacing:6px;
-                            Row {title:@tr("Nuvra" => "Launch at login");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Launch at login");available:root.desktop;checked:root.startup;pressed=>{root.set-startup(!root.startup);}}}}
-                            Row {title:@tr("Nuvra" => "Close to tray");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Close to tray");available:root.tray;checked:root.close-tray;pressed=>{root.close-tray=!root.close-tray;root.save-theme();}}}}
+                            if root.windows:Row {title:@tr("Nuvra" => "Launch at login");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Launch at login");available:root.desktop;checked:root.startup;pressed=>{root.set-startup(!root.startup);}}}}
+                            if root.windows:Row {title:@tr("Nuvra" => "Close to tray");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Close to tray");available:root.tray;checked:root.close-tray;pressed=>{root.close-tray=!root.close-tray;root.save-theme();}}}}
                             Row {title:@tr("Nuvra" => "Remember window");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Remember window");available:true;checked:root.remember;pressed=>{root.remember=!root.remember;root.save-theme();}}}}
                             Row {title:@tr("Nuvra" => "Snap mini window");Action {width:135px;label:@tr("Nuvra" => "Auto-hide");active:root.hide-edge;available:root.snap;pressed=>{root.hide-edge=!root.hide-edge;root.save-theme();}}Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Snap mini window");available:true;checked:root.snap;pressed=>{root.snap=!root.snap;root.save-theme();}}}}
                             Row {title:@tr("Nuvra" => "Mini on file hover");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Mini on file hover");available:true;checked:root.auto-mini;pressed=>{root.auto-mini=!root.auto-mini;root.save-theme();}}}}
-                            HorizontalLayout {spacing:12px;height:40px;Action {label:@tr("Nuvra" => "Hide to tray");available:root.tray;pressed=>{if root.tray {root.hide-to-tray();}}}Action {label:@tr("Nuvra" => "Quit");pressed=>{root.exit-app();}}}
+                            HorizontalLayout {spacing:12px;height:40px;if root.windows:Action {label:@tr("Nuvra" => "Hide to tray");available:root.tray;pressed=>{if root.tray {root.hide-to-tray();}}}Action {label:@tr("Nuvra" => "Quit");pressed=>{root.exit-app();}}}
                         }
                     }
                     if root.section==2:Rectangle {height:body2.preferred-height;border-radius:18px;background:Theme.cfffdfb;border-width:1px;border-color:Theme.ceae2da;
                         body2:=VerticalLayout {padding:20px;spacing:4px;
-                            Row {title:@tr("Nuvra" => "Global shortcut")+"  →  "+@tr("Nuvra" => "Clipboard");Rectangle {width:54px;Toggle {label:@tr("Nuvra" => "Clipboard");checked:root.clip-key;pressed=>{root.clip-key=!root.clip-key;root.save-theme();}}}}
-                            Row {title:@tr("Nuvra" => "Global shortcut");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Global shortcut");available:root.desktop;checked:root.hotkey;pressed=>{root.toggle-hotkey();}}}}
-                            Row {title:"Nuvra";Rectangle {width:175px;ComboBox {width:100%;enabled:!root.hotkey;model:["Ctrl + Alt","Ctrl + Shift","Alt + Shift"];current-index:root.modifier;selected(v)=>{root.modifier=self.current-index;root.save-theme();}}}Rectangle {width:100px;ComboBox {width:100%;enabled:!root.hotkey;model:["N", "Q", "J", "K", "V", "X", "A", "B", "C", "D", "E", "F", "G", "H", "I", "L", "M", "O", "P", "R", "S", "T", "U", "W", "Y", "Z", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];current-index:root.shortcut;selected(v)=>{root.shortcut=self.current-index;root.save-theme();}}}}
-                            Text {text:@tr("Nuvra" => "Disable the shortcut before changing its keys.");color:Theme.c715d52;wrap:word-wrap;font-size:14px;}
+                            if root.windows:Row {title:@tr("Nuvra" => "Global shortcut")+"  →  "+@tr("Nuvra" => "Clipboard");Rectangle {width:54px;Toggle {label:@tr("Nuvra" => "Clipboard");checked:root.clip-key;pressed=>{root.clip-key=!root.clip-key;root.save-theme();}}}}
+                            if root.windows:Row {title:@tr("Nuvra" => "Global shortcut");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Global shortcut");available:root.desktop;checked:root.hotkey;pressed=>{root.toggle-hotkey();}}}}
+                            if root.windows:Row {title:"Nuvra";Rectangle {width:175px;ComboBox {width:100%;enabled:!root.hotkey;model:["Ctrl + Alt","Ctrl + Shift","Alt + Shift"];current-index:root.modifier;selected(v)=>{root.modifier=self.current-index;root.save-theme();}}}Rectangle {width:100px;ComboBox {width:100%;enabled:!root.hotkey;model:["N", "Q", "J", "K", "V", "X", "A", "B", "C", "D", "E", "F", "G", "H", "I", "L", "M", "O", "P", "R", "S", "T", "U", "W", "Y", "Z", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];current-index:root.shortcut;selected(v)=>{root.shortcut=self.current-index;root.save-theme();}}}}
+                            if root.windows:Text {text:@tr("Nuvra" => "Disable the shortcut before changing its keys.");color:Theme.c715d52;wrap:word-wrap;font-size:14px;}
+                            Row {title:@tr("Nuvra" => "Search tools");Text {height:46px;vertical-alignment:center;text:"Ctrl + P";font-family:"JetBrains Mono";color:Theme.c392923;}}
                             Row {title:@tr("Nuvra" => "Quick tools")+"    /    "+@tr("Nuvra" => "Clipboard");Text {height:58px;vertical-alignment:center;text:"Ctrl + K    /    Ctrl + Shift + V";font-family:"JetBrains Mono";color:Theme.c392923;}}
                             HorizontalLayout {height:42px;spacing:12px;
                                 ComboBox {model:root.shortcut-names;current-index:root.key-action;selected(v)=>{root.remap(self.current-index,-1);}}
@@ -442,7 +487,7 @@ export component AppWindow inherits Window {
                                 LineEdit {text <=> root.group-c;placeholder-text:"C";}
                                 Action {width:90px;label:@tr("Nuvra" => "Save");pressed=>{root.save-theme();}}
                             }
-                            Row {title:@tr("Nuvra" => "Encrypted text history");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Encrypted text history");available:root.desktop;checked:root.encrypted;pressed=>{root.encrypted=!root.encrypted;root.clear-disk=!root.encrypted;root.save-theme();root.sync-history();root.clear-disk=false;}}}}
+                            if root.windows:Row {title:@tr("Nuvra" => "Encrypted text history");Rectangle {width:54px;height:58px;Toggle {label:@tr("Nuvra" => "Encrypted text history");available:root.desktop;checked:root.encrypted;pressed=>{root.encrypted=!root.encrypted;root.clear-disk=!root.encrypted;root.save-theme();root.sync-history();root.clear-disk=false;}}}}
                             Text {text:"Windows DPAPI · "+@tr("Nuvra" => "Turning this off deletes saved history.");color:Theme.c715d52;wrap:word-wrap;font-size:14px;}
                             Row {title:@tr("Nuvra" => "Expire unpinned items");Rectangle {width:160px;ComboBox {width:100%;model:[@tr("Nuvra" => "Off"),"5 min","1 h","24 h","7 d"];current-index:root.expire;selected(v)=>{root.expire=self.current-index;root.save-theme();root.sync-history();}}}}
                             Row {title:@tr("Nuvra" => "Ignore apps");Rectangle {width:46%;LineEdit {width:100%;text <=> root.ignored;placeholder-text:"app.exe, other.exe";accepted(v)=>{root.save-theme();}}}Rectangle {width:82px;Action {label:@tr("Nuvra" => "Save");active:true;pressed=>{root.save-theme();}}}}
@@ -457,13 +502,13 @@ export component AppWindow inherits Window {
                     }
                     if root.section==5:Rectangle {height:body5.preferred-height;border-radius:18px;background:Theme.cfffdfb;border-width:1px;border-color:Theme.ceae2da;
                         body5:=VerticalLayout {padding:22px;spacing:6px;
-                            Row {title:@tr("Nuvra" => "Check at startup");Rectangle {width:54px;Toggle {checked:root.auto-check;available:root.desktop;label:@tr("Nuvra" => "Check at startup");pressed=>{root.auto-check=!root.auto-check;root.save-theme();}}}}
+                            if root.windows:Row {title:@tr("Nuvra" => "Check at startup");Rectangle {width:54px;Toggle {checked:root.auto-check;available:root.desktop;label:@tr("Nuvra" => "Check at startup");pressed=>{root.auto-check=!root.auto-check;root.save-theme();}}}}
                             Row {title:"Nuvra";Text {height:58px;vertical-alignment:center;text:root.version;color:Theme.c715d52;}}
-                            HorizontalLayout {spacing:12px;height:40px;Action {label:@tr("Nuvra" => "Get update");active:true;available:root.desktop && !root.updating && root.update-state!=5;pressed=>{root.update-check(true);}}if root.update-state==5:Action {label:@tr("Nuvra" => "Restart")+(root.confirm-restart?"?":"");pressed=>{if root.confirm-restart {root.restarting=true;root.exit-app();}else{root.confirm-restart=true;}}}
+                            HorizontalLayout {spacing:12px;height:40px;if root.windows:Action {label:@tr("Nuvra" => "Get update");active:true;available:root.desktop && !root.updating && root.update-state!=5;pressed=>{root.update-check(true);}}if root.update-state==5:Action {label:@tr("Nuvra" => "Restart")+(root.confirm-restart?"?":"");pressed=>{if root.confirm-restart {root.restarting=true;root.exit-app();}else{root.confirm-restart=true;}}}
                             Action {label:"Slint";pressed=>{root.page=6;}}}
                             if root.update-state==3:Rectangle {height:6px;background:Theme.ceee9e5;border-radius:3px;Rectangle {x:0px;width:parent.width * root.update-percent / 100;border-radius:3px;background:#178876;}}
                             if root.release-notes!="":TextEdit {text:root.release-notes;read-only:true;wrap:word-wrap;height:132px;}
-                            Text {text:["GitHub   ·   Windows x64   ·   Ed25519","GitHub …",@tr("Nuvra" => "No updates available"),"GitHub   ↓ "+root.update-percent+"%","Ed25519   ✓ …",@tr("Nuvra" => "Installed. Reopen Nuvra to use the new version."),"Ed25519   ·   "+@tr("Nuvra" => "Failed"),"GitHub   ·   "+@tr("Nuvra" => "Failed"),@tr("Nuvra" => "Update available")][root.update-state];color:root.update-state>=6 ? Theme.c99512a : Theme.c715d52;wrap:word-wrap;font-size:14px;}
+                            if root.windows:Text {text:["GitHub   ·   Windows x64   ·   Ed25519","GitHub …",@tr("Nuvra" => "No updates available"),"GitHub   ↓ "+root.update-percent+"%","Ed25519   ✓ …",@tr("Nuvra" => "Installed. Reopen Nuvra to use the new version."),"Ed25519   ·   "+@tr("Nuvra" => "Failed"),"GitHub   ·   "+@tr("Nuvra" => "Failed"),@tr("Nuvra" => "Update available")][root.update-state];color:root.update-state>=6 ? Theme.c99512a : Theme.c715d52;wrap:word-wrap;font-size:14px;}
                         }
                     }
                     Text {text:Theme.status(root.pref-note);color:Theme.c226548;overflow:elide;font-size:14px;}
@@ -601,6 +646,52 @@ export component AppWindow inherits Window {
         x:clamp(Theme.tx - self.width / 2,4px,root.width - self.width - 4px);
         y:Theme.ty > root.height - 38px ? Theme.ty - 78px : Theme.ty;
         caption:=Text {text:Theme.tip;color:white;font-size:12px;horizontal-alignment:center;}
+    }
+    if root.searching: Rectangle {
+        background:#10101980;
+        TouchArea {clicked=>{root.dismiss();}}
+        Rectangle {
+            width:592px;height:136px + max(1,min(7,root.results.length)) * 52px;y:root.height * 0.12;
+            border-radius:20px;background:Theme.cfffdfb;border-color:Theme.ceae2da;border-width:1px;
+            drop-shadow-blur:36px;drop-shadow-offset-y:10px;drop-shadow-color:#00000035;
+            TouchArea {scroll-event(e)=>{
+                root.cursor=clamp(root.cursor + (e.delta-y<0 ? 1 : -1),0,max(0,root.results.length - 1));
+                return accept;
+            }}
+            Glyph {idx:58;x:22px;y:24px;ink:Theme.c99512a;}
+            field:=LineEdit {
+                x:56px;y:14px;width:472px;height:42px;
+                placeholder-text:@tr("Nuvra" => "Search tools");text <=> root.query;
+                init=>{self.focus();}
+                edited(s)=>{root.cursor=0;}
+                key-pressed(e)=>{
+                    if e.text==Key.Escape {root.dismiss();return accept;}
+                    if e.text==Key.DownArrow || e.text==Key.UpArrow {
+                        root.cursor=mod(root.cursor + root.results.length + (e.text==Key.DownArrow ? 1 : -1),max(1,root.results.length));
+                        return accept;
+                    }
+                    if e.text==Key.Return {if root.results.length>0 {root.run-command(root.results[root.cursor]);}return accept;}
+                    return reject;
+                }
+            }
+            IconButton {x:536px;y:15px;icon:57;label:@tr("Nuvra" => "Close");pressed=>{root.dismiss();}}
+            Rectangle {y:70px;height:1px;background:Theme.ceae2da;}
+            if root.results.length==0:Text {y:76px;height:52px;horizontal-alignment:center;text:@tr("Nuvra" => "No matches found");color:Theme.c715d52;}
+            for id[i] in root.results:Rectangle {
+                visible:i>=root.first-visible && i<root.first-visible + 7;
+                x:12px;y:78px + (i - root.first-visible) * 52px;height:48px;width:parent.width - 24px;border-radius:12px;
+                background:i==root.cursor ? Theme.cffdec2 : hover.has-hover ? Theme.ceee9e5 : transparent;
+                accessible-role:button;accessible-label:root.commands[id];accessible-action-default=>{root.run-command(id);}
+                Glyph {x:14px;idx:[1,2,3,4,5,7,9,0,3,3,5,1,45,48,1,2,10,6][id];ink:i==root.cursor ? Theme.c99512a : Theme.c715d52;}
+                Text {x:54px;width:parent.width - 150px;text:root.commands[id];overflow:elide;color:Theme.c392923;font-size:15px;font-weight:i==root.cursor?700:500;}
+                Text {x:parent.width - 98px;width:80px;horizontal-alignment:right;color:Theme.c715d52;font-size:13px;
+                    text:id<=5 || id==7 ? "Ctrl + "+root.key-labels[id==7?0:id+1] : i==root.cursor?"Enter":"";}
+                hover:=TouchArea {mouse-cursor:pointer;clicked=>{root.run-command(id);}}
+            }
+            Rectangle {y:parent.height - 44px;height:1px;background:Theme.ceae2da;}
+            Text {x:24px;y:parent.height - 44px;height:44px;vertical-alignment:center;color:Theme.c715d52;font-size:13px;text:(root.results.length==0 ? 0 : root.cursor+1)+" / "+root.results.length;}
+            Text {x:parent.width - 330px;width:306px;y:parent.height - 44px;height:44px;vertical-alignment:center;horizontal-alignment:right;color:Theme.c715d52;font-size:13px;text:"↑  ↓      Enter  ·  "+@tr("Nuvra" => "Open")+"        Esc  ·  "+@tr("Nuvra" => "Close");}
+        }
     }
     if ToolsBridge.capturing: Rectangle {
         background:#141416;

@@ -134,6 +134,16 @@ pub fn setup(ui: &AppWindow) {
         w.set_key_choice(i32::from(m[i as usize] - b'0'));
     });
     ui.set_first_run(!testing && settings.is_null());
+    ui.set_windows(cfg!(windows));
+    ui.set_platform(
+        match std::env::consts::OS {
+            "windows" => "Windows",
+            "macos" => "macOS",
+            "linux" => "Linux",
+            os => os,
+        }
+        .into(),
+    );
     ui.set_custom_frame(cfg!(windows));
     if testing && std::env::var_os("NUVRA_WELCOME").is_some() {
         ui.set_first_run(true);
@@ -392,7 +402,6 @@ pub fn setup(ui: &AppWindow) {
         }
         EventResult::Propagate
     });
-    #[cfg(windows)]
     {
         let weak = ui.as_weak();
         let _ = slint::spawn_local(async move {
@@ -405,6 +414,7 @@ pub fn setup(ui: &AppWindow) {
                         if ui.get_remember() {
                             geometry(&ui, false);
                         }
+                        #[cfg(windows)]
                         win::install(
                             &ui,
                             !testing && settings["hotkey"].as_bool().unwrap_or(false),

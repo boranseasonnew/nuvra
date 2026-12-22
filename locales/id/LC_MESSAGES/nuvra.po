@@ -634,3 +634,11 @@ msgstr "Jendela"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Sembunyikan"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Cari alat"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Gunakan hasil"

@@ -634,3 +634,11 @@ msgstr "Okno"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Autoukrywanie"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Szukaj narzędzi"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Użyj wyniku"

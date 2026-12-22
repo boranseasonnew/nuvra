@@ -634,3 +634,11 @@ msgstr "Ventana"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Ocultar auto"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Buscar herramientas"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Usar resultado"

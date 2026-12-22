@@ -634,3 +634,11 @@ msgstr "Venster"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Verbergen"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Tools zoeken"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Resultaat gebruiken"

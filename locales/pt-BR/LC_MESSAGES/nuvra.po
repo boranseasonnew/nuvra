@@ -634,3 +634,11 @@ msgstr "Janela"
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr "Ocultar auto"
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr "Buscar ferramentas"
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr "Usar resultado"

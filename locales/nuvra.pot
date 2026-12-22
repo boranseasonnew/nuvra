@@ -634,3 +634,11 @@ msgstr ""
 msgctxt "Nuvra"
 msgid "Auto-hide"
 msgstr ""
+
+msgctxt "Nuvra"
+msgid "Search tools"
+msgstr ""
+
+msgctxt "Nuvra"
+msgid "Use result"
+msgstr ""
